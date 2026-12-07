@@ -1,4 +1,7 @@
 # 자격 인사이트 관리자 화면(Pages CMS) 설정 — build.mjs 가 자동 생성합니다. 직접 고치지 마세요.
+settings:
+  commit:
+    identity: user
 media:
   input: assets/uploads
   output: /assets/uploads

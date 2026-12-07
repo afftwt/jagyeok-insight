@@ -1196,6 +1196,8 @@ addEventListener('scroll',on,{passive:true});on();})();
 
   // 관리자 화면(Pages CMS) 설정: 종목 목록을 data/certs.json 에서 자동 반영
   const pagesYml = {
+    // 편집자(팀원)의 이름·이메일을 저장 기록(커밋)에 남깁니다. 기본값(app)이면 초대한 팀원의 저장이 앱 이름으로만 남아요.
+    settings: { commit: { identity: 'user' } },
     media: { input: 'assets/uploads', output: '/assets/uploads' },
     content: [{
       name: 'columns', label: '자격 칼럼', type: 'collection', path: 'content/columns',
