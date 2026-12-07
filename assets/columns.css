@@ -27,17 +27,6 @@
 .art-meta i{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:13px}
 .art-meta b{color:#fff;font-weight:700}
 .art-meta .dot{width:3px;height:3px;border-radius:50%;background:#6d7895}
-.art-byline{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 20px 12px 12px;box-shadow:0 10px 26px rgba(0,0,0,.18);max-width:100%}
-.art-byline .ab-photo{flex:none;display:block;width:52px;height:52px}
-.art-byline img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block}
-.art-byline .ab-text{min-width:0}
-.art-byline b{display:block;color:#1b1f29;font-size:15.5px;line-height:1.4}
-.art-byline b a{color:inherit}
-.art-byline b a:hover{text-decoration:underline;text-underline-offset:3px}
-.art-byline b span{font-weight:600;font-size:13.5px;color:var(--muted)}
-.art-byline .ab-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;font-size:13.5px;color:#5f6675}
-.art-byline .ab-meta .dot{width:3px;height:3px;border-radius:50%;background:#a3abbd}
-@media(max-width:600px){.art-byline .ab-meta .dot{display:none}.art-byline .ab-meta{gap:2px 12px}.art-byline{padding-right:16px}}
 
 /* ---------- 글: 레이아웃 ---------- */
 .art-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:34px;align-items:start;margin-top:26px}

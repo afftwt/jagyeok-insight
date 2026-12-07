@@ -1141,6 +1141,7 @@ ${siteFooter(R)}
     const mg = managerOf(author);
     const firstCert = rel[0];
     const consultHref = `${R}consult/?${firstCert ? `cert=${encodeURIComponent(firstCert.name)}&` : ''}from=column`;
+    const authorCard = mg ? `<div class="art-author has-cta"><a class="aa-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"></a><div class="aa-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a> <span style="font-weight:600;color:var(--muted);font-size:13.5px">· ${esc(mg.title)} ${mg.years}년 차</span></b>${x.mentorNote ? `<p class="aa-note">“${esc(x.mentorNote)}”</p>` : esc(mg.intro)}</div><a class="btn aa-cta" href="${R}consult/?manager=${encodeURIComponent(mg.name)}${firstCert ? `&cert=${encodeURIComponent(firstCert.name)}` : ''}&from=column-author">이 멘토에게 상담 받기</a></div>` : `<div class="art-author"><i>${esc(author.slice(0, 1))}</i><div><b>${esc(author)}</b>${esc(x.authorBio || '자격 인사이트 상담팀 · 응시자격 설계와 시험 준비를 상담합니다.')}</div></div>`;
     const tocLinks = tocItems.map(t => `<a href="#${t.id}">${t.text}</a>`).join('');
     write(`columns/${x.slug}/index.html`, `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1160,16 +1161,17 @@ ${navCols(R)}
   ${(rel.length || x.category.length) ? `<div class="chips" style="margin-top:16px">${x.category.map(n => `<span class="chip">${esc(n)}</span>`).join('')}${rel.map(c => `<a class="chip" href="${R}certs/${c.slug}/">${c.name}</a>`).join('')}</div>` : ''}
   <h1>${esc(x.title)}</h1>
   ${x.description ? `<p class="dek">${esc(x.description)}</p>` : ''}
-  ${mg ? `<div class="art-byline"><a class="ab-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="52" height="52"></a><div class="ab-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a><span> · ${esc(mg.title)} ${mg.years}년 차</span></b><div class="ab-meta"><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div></div></div>` : `<div class="art-meta"><b>${esc(author)}</b><span class="dot"></span><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>`}
+  <div class="art-meta">${mg ? '' : `<b>${esc(author)}</b><span class="dot"></span>`}<span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>
 </div></section>
 <main class="wrap">
   <div class="art-layout">
     <div>
+      ${authorCard}
       ${x.cover ? `<img class="art-cover" src="${esc(x.cover)}" alt="">` : ''}
       ${tocItems.length > 1 ? `<div class="toc-mobile"><details><summary>목차 (${tocItems.length})</summary>${tocLinks}</details></div>` : ''}
       ${summary.length ? `<div class="art-summary"><b>3줄 요약</b><ul>${summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
       <article class="art note" id="art">${html}</article>
-      ${mg ? `<div class="art-author has-cta"><a class="aa-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"></a><div class="aa-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a> <span style="font-weight:600;color:var(--muted);font-size:13.5px">· ${esc(mg.title)} ${mg.years}년 차</span></b>${x.mentorNote ? `<p class="aa-note">“${esc(x.mentorNote)}”</p>` : esc(mg.intro)}</div><a class="btn aa-cta" href="${R}consult/?manager=${encodeURIComponent(mg.name)}${firstCert ? `&cert=${encodeURIComponent(firstCert.name)}` : ''}&from=column-author">이 멘토에게 상담 받기</a></div>` : `<div class="art-author"><i>${esc(author.slice(0, 1))}</i><div><b>${esc(author)}</b>${esc(x.authorBio || '자격 인사이트 상담팀 · 응시자격 설계와 시험 준비를 상담합니다.')}</div></div>`}
+      ${authorCard}
     </div>
     <aside class="art-side">
       ${tocItems.length > 1 ? `<div class="toc-box" id="toc" role="navigation" aria-label="목차"><b>목차</b>${tocLinks}</div>` : ''}
