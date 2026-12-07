@@ -68,6 +68,47 @@ const FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncact
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // 모든 페이지 상단 오른쪽의 카카오톡 문의 버튼 (휴대폰 폭에서는 하단 고정 바가 대신하므로 CSS 로 숨김)
 const HDR_KAKAO = `<a class="btn btn-kakao hdr-kakao" href="${esc(cfg.site.kakaoChat || '#')}" target="_blank" rel="noopener">카카오톡 문의</a>`;
+
+// ---- 칼럼 블록 문법 ("성적증명서 노트") ------------------------------------
+// 본문에 ::: 종류 제목 ... ::: 로 쓰면 정해진 모양의 HTML 로 바뀌고, faq·steps 는 구조화 데이터(FAQPage·HowTo)로도 나갑니다.
+// 종류: answer(직답) facts(핵심 수치) define(정의) steps(절차) warn(주의) case(사례) memo(멘토 메모) source(출처) faq(질문·답변)
+const NOTE_TYPES = new Set(['answer', 'facts', 'define', 'steps', 'warn', 'case', 'memo', 'source', 'faq']);
+const mdPlain = t => String(t).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+function noteBlocks(body) {
+  const out = { html: [], faq: [], howto: [] };
+  const blk = t => marked.parse(t);
+  const render = (type, head, inner) => {
+    const parts = head.split('|').map(t => t.trim());
+    if (type === 'answer') return `<aside class="nb nb-answer"><span class="nb-stamp">${esc(head || '결론')}</span><div class="nb-body">${blk(inner)}</div></aside>`;
+    if (type === 'facts') {
+      const cells = inner.split('\n').map(l => l.split('|').map(t => t.trim())).filter(c => c[0] && c[1]);
+      return `<div class="nb nb-facts">${cells.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span>${c[2] ? `<small>${esc(c[2])}</small>` : ''}</div>`).join('')}</div>`;
+    }
+    if (type === 'define') return `<div class="nb nb-define"><span class="nb-tag">정의</span><p class="nb-title">${esc(head)}</p>${blk(inner)}</div>`;
+    if (type === 'steps') {
+      const items = inner.split('\n').map(l => l.match(/^\s*\d+[.)]\s+(.*)$/)).filter(Boolean).map(m => mdPlain(m[1]));
+      if (items.length) out.howto.push({ name: parts[0] || '절차', steps: items });
+      return `<div class="nb nb-steps"><p class="nb-title">${esc(parts[0] || '순서')}${parts[1] ? `<em>${esc(parts[1])}</em>` : ''}</p>${blk(inner)}</div>`;
+    }
+    if (type === 'warn') return `<aside class="nb nb-warn"><span class="nb-tag">${esc(head || '주의')}</span>${blk(inner)}</aside>`;
+    if (type === 'case') return `<div class="nb nb-case"><span class="nb-tag">${esc(parts[0] || '사례')}</span>${parts[1] ? `<p class="nb-title">${esc(parts[1])}</p>` : ''}${blk(inner)}</div>`;
+    if (type === 'memo') return `<aside class="nb nb-memo"><span class="nb-tag">멘토 메모${head ? ` · ${esc(head)}` : ''}</span>${blk(inner)}</aside>`;
+    if (type === 'source') return `<div class="nb nb-source">${blk(inner)}</div>`;
+    if (type === 'faq') {
+      const qa = inner.split(/^Q\.\s*/m).map(t => t.trim()).filter(Boolean).map(t => { const [q, ...r] = t.split('\n'); return [q.trim(), r.join('\n').replace(/^\s*A\.\s*/, '').trim()]; }).filter(([q, a]) => q && a);
+      qa.forEach(([q, a]) => out.faq.push([mdPlain(q), mdPlain(a)]));
+      return `<dl class="nb nb-faq">${qa.map(([q, a]) => `<dt><i>Q</i>${marked.parseInline(q)}</dt><dd><i>A</i><div>${blk(a)}</div></dd>`).join('')}</dl>`;
+    }
+    return '';
+  };
+  const src = String(body).replace(/\r\n/g, '\n').replace(/^:::[ \t]*([a-z]+)[ \t]*([^\n]*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, type, head, inner) => {
+    if (!NOTE_TYPES.has(type)) return m;
+    return `\n@@NB${out.html.push(render(type, head.trim(), inner.trim())) - 1}@@\n`;
+  });
+  out.src = src;
+  out.fill = html => html.replace(/<p>@@NB(\d+)@@<\/p>/g, (_, i) => out.html[+i]);
+  return out;
+}
 const fmt = n => Number(n).toLocaleString('ko-KR');
 const avg = a => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
@@ -1077,7 +1118,8 @@ ${siteFooter(R)}
     const desc = x.description || x.body.replace(/[#>*_`\[\]()!-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
     // 본문: 소제목(h2·h3)에 목차용 id, 표는 가로 스크롤 상자로 감싸기
     const toc = [];
-    let html = marked.parse(x.body).replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_, tag, inner) => {
+    const nb = noteBlocks(x.body);
+    let html = nb.fill(marked.parse(nb.src)).replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_, tag, inner) => {
       const id = `s${toc.length + 1}`;
       if (tag === 'h2') toc.push({ id, text: inner.replace(/<[^>]+>/g, '') });
       else toc.push({ id, text: null });
@@ -1100,7 +1142,10 @@ ${siteFooter(R)}
 ${headTags({ title, desc, path, type: 'article', image: x.cover ? (x.cover.startsWith('http') ? x.cover : SITE + x.cover) : undefined })}
 ${crumbLd([['홈', '/'], ['자격 칼럼', '/columns/'], [x.title, path]])}
 ${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.date, dateModified: x.updated ? new Date(x.updated).toISOString().slice(0, 10) : x.date, author: mg ? { '@type': 'Person', name: mg.name, jobTitle: mg.title, url: `${SITE}/managers/#${mg.id}` } : { '@type': 'Organization', name: author }, publisher: { '@type': 'Organization', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path), ...(x.cover ? { image: x.cover.startsWith('http') ? x.cover : SITE + x.cover } : {}) })}
+${nb.faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: nb.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : ''}
+${nb.howto.map(h => ld({ '@context': 'https://schema.org', '@type': 'HowTo', name: h.name, step: h.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) })).join('\n')}
 ${headCommon(R)}
+<link rel="stylesheet" href="${R}assets/column-note.css">
 </head><body>
 ${navCols(R)}
 <div class="read-bar" id="read-bar"></div>
@@ -1117,7 +1162,7 @@ ${navCols(R)}
       ${x.cover ? `<img class="art-cover" src="${esc(x.cover)}" alt="">` : ''}
       ${tocItems.length > 1 ? `<div class="toc-mobile"><details><summary>목차 (${tocItems.length})</summary>${tocLinks}</details></div>` : ''}
       ${summary.length ? `<div class="art-summary"><b>3줄 요약</b><ul>${summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
-      <article class="art" id="art">${html}</article>
+      <article class="art note" id="art">${html}</article>
       ${mg ? `<a class="art-author" href="${R}managers/#${mg.id}"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"><div><b>${esc(mg.name)} 멘토 <span style="font-weight:600;color:var(--muted);font-size:13.5px">· ${esc(mg.title)} ${mg.years}년 차</span></b>${esc(x.authorBio || mg.intro)}<span style="display:block;margin-top:4px;color:#c24e0c;font-weight:700;font-size:13.5px">멘토 소개 보기 →</span></div></a>` : `<div class="art-author"><i>${esc(author.slice(0, 1))}</i><div><b>${esc(author)}</b>${esc(x.authorBio || '자격 인사이트 상담팀 · 응시자격 설계와 시험 준비를 상담합니다.')}</div></div>`}
     </div>
     <aside class="art-side">

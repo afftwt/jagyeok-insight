@@ -1,0 +1,133 @@
+/* 자격 칼럼 고정 스타일: "성적증명서 노트"
+   종이 노트 위에 성적증명서를 펼쳐 놓고 부족한 학점을 짚어 주는 상담 장면을 글의 모양으로 옮겼습니다.
+   본문은 마크다운, 아래 블록은 ::: 문법으로 씁니다 (build.mjs 의 noteBlocks). 칼럼 글 페이지에서만 불러옵니다. */
+
+.art.note{
+  --paper:#fffdf9; --paper-line:#e6dfce; --paper-deep:#f4efe2; --ink:#1b1f29; --stamp:#d9541a;
+  --memo:#fff3bf; --memo-line:#ecd98a; --warn:#b4372a; --warn-bg:#fdf1ee;
+  background:var(--paper) radial-gradient(circle at 22px 50%,#ece6d6 5.5px,transparent 6.5px) left top/46px 190px repeat-y;
+  border:1px solid var(--paper-line);border-radius:10px;
+  padding:34px 48px 44px 78px;
+  box-shadow:0 1px 0 #fff inset,0 12px 30px rgba(60,48,20,.06);
+  font-variant-numeric:tabular-nums;
+}
+.art.note::before{
+  content:"certinsight · 확인 노트";display:block;
+  font-size:12px;font-weight:700;letter-spacing:.14em;color:#9a8f74;
+  border-bottom:1px dashed #d8cfb9;padding-bottom:12px;margin-bottom:28px;
+}
+
+/* ---------- 소제목: § 번호 ---------- */
+.art.note{counter-reset:sec}
+.art.note h2{counter-increment:sec;margin:54px 0 18px;padding-top:0;font-size:25px;color:var(--ink)}
+.art.note h2::before{
+  content:"§ " counter(sec,decimal-leading-zero);position:static;display:block;width:auto;height:auto;background:none;border-radius:0;
+  font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--stamp);margin-bottom:6px;
+}
+.art.note > h2:first-of-type{margin-top:6px}
+.art.note h3{color:var(--ink);font-size:19px}
+.art.note h3::before{background:var(--stamp);border-radius:50%}
+.art.note strong{background:linear-gradient(transparent 60%,#ffe7a8 60%)}
+.art.note a{color:#b8470f}
+.art.note ol > li::before{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;width:22px;height:22px}
+.art.note ul > li::before{border-radius:2px;width:6px;height:6px;top:.85em;background:var(--stamp)}
+.art.note hr{background:none;border-top:1px dashed #d8cfb9;height:0}
+.art.note blockquote{background:var(--paper-deep);border:0;border-left:3px solid var(--ink);border-radius:0 8px 8px 0;color:#3a3427;padding:16px 20px}
+.art.note blockquote::before{display:none}
+
+/* ---------- 표: 성적증명서 ---------- */
+.art.note .tbl-wrap{border:1px solid #cfc6ae;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.art.note table{font-size:15px;min-width:480px}
+.art.note th{background:var(--paper-deep);color:var(--ink);border-bottom:2px solid var(--ink);font-size:13.5px;letter-spacing:.02em;padding:11px 14px}
+.art.note td{border-top:0;border-bottom:1px dotted #cdc4ab;padding:12px 14px}
+.art.note tbody tr:last-child td{border-bottom:0}
+.art.note tbody tr:nth-child(even) td{background:transparent}
+.art.note td:first-child{background:#fbf8ef!important;border-right:1px solid #e6dfce;color:var(--ink)}
+
+/* ---------- 블록 공통 ---------- */
+.nb{margin:28px 0}
+.nb p{margin:0 0 10px}
+.nb p:last-child,.nb ul:last-child,.nb ol:last-child{margin-bottom:0}
+.nb-tag{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.04em;border-radius:5px;padding:3px 9px;margin-bottom:10px}
+.nb-title{font-weight:800;color:var(--ink);font-size:17.5px;line-height:1.5;margin:0 0 8px!important}
+
+/* 직답: 도장 찍힌 결론 */
+.nb-answer{position:relative;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:22px 24px 20px 24px;margin:6px 0 30px}
+.nb-answer .nb-stamp{
+  position:absolute;right:18px;top:-15px;transform:rotate(-4deg);
+  background:var(--paper);color:var(--stamp);border:2px solid var(--stamp);border-radius:6px;
+  font-weight:900;font-size:14px;letter-spacing:.14em;padding:3px 12px 3px 14px;
+}
+.nb-answer .nb-body{font-size:18px;line-height:1.85;color:var(--ink);font-weight:500}
+.nb-answer .nb-body p{margin-bottom:10px}
+
+/* 핵심 수치: 계산 칸 */
+.nb-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid #cfc6ae;border-radius:8px;background:#fff;overflow:hidden}
+.nb-facts > div{padding:16px 16px 14px;border-left:1px solid #e6dfce;display:flex;flex-direction:column;gap:3px}
+.nb-facts > div:first-child{border-left:0}
+.nb-facts b{font-size:27px;line-height:1.2;color:var(--ink);letter-spacing:-.5px;font-weight:900}
+.nb-facts span{font-size:13.5px;font-weight:700;color:#4a4636}
+.nb-facts small{font-size:12.5px;color:#8a8266}
+
+/* 정의 */
+.nb-define{background:var(--paper-deep);border-radius:8px;padding:18px 22px;border-top:3px solid var(--ink)}
+.nb-define .nb-tag{background:var(--ink);color:#fff}
+
+/* 절차: 체크 칸 */
+.nb-steps{border:1px solid #cfc6ae;border-radius:10px;background:#fff;padding:20px 24px}
+.nb-steps .nb-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px dashed #d8cfb9;margin-bottom:12px!important}
+.nb-steps .nb-title em{font-size:13px;font-weight:600;color:#8a8266;font-style:normal;background:none!important;padding:0!important}
+.nb-steps ol{margin-bottom:0}
+.nb-steps li{margin:12px 0;padding-left:36px}
+.nb-steps ol > li::before{width:24px;height:24px;border-radius:5px;font-size:13px}
+
+/* 주의 */
+.nb-warn{background:var(--warn-bg);border:1px solid #efcdc6;border-left:5px solid var(--warn);border-radius:0 10px 10px 0;padding:16px 22px 16px 20px}
+.nb-warn .nb-tag{background:var(--warn);color:#fff}
+.nb-warn p{color:#4a2a25}
+
+/* 사례 */
+.nb-case{background:#fff;border:1px solid #cfc6ae;border-radius:10px;padding:18px 22px 16px;position:relative}
+.nb-case::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;background:var(--stamp);border-radius:0 3px 3px 0}
+.nb-case .nb-tag{background:#fff1e8;color:#b8470f}
+.nb-case + .nb-case{margin-top:14px}
+
+/* 멘토 메모 */
+.nb-memo{position:relative;background:var(--memo);border:1px solid var(--memo-line);border-radius:4px 4px 10px 4px;padding:20px 24px 16px;transform:rotate(-.4deg);box-shadow:2px 4px 0 rgba(120,100,20,.12)}
+.nb-memo::before{content:"";position:absolute;left:50%;top:-9px;width:70px;height:18px;margin-left:-35px;background:rgba(255,255,255,.65);border:1px solid #ece3b8;transform:rotate(1.5deg)}
+.nb-memo .nb-tag{background:rgba(0,0,0,.07);color:#5b4a0c}
+.nb-memo p{color:#3d3410}
+
+/* 출처줄: 표 바로 아래에 붙이는 한 줄 */
+.nb-source{margin:-14px 0 28px;font-size:13px;line-height:1.65;color:#8a8266}
+.nb-source p{margin:0;font-size:13px}
+.nb-source p::before{content:"※ "}
+.nb-source a{color:#8a6f2a}
+
+/* 질문·답변 */
+.nb-faq{margin:28px 0}
+.nb-faq dt{display:flex;gap:12px;align-items:flex-start;font-weight:800;color:var(--ink);font-size:17.5px;line-height:1.55;padding:18px 0 8px;border-top:1px dashed #d8cfb9}
+.nb-faq dt:first-child{border-top:0;padding-top:4px}
+.nb-faq dd{margin:0;display:flex;gap:12px;align-items:flex-start;padding-bottom:10px}
+.nb-faq i{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;line-height:1;margin-top:1px}
+.nb-faq dt i{background:var(--ink);color:#fff}
+.nb-faq dd i{background:#fff1e8;color:#b8470f;border:1px solid #f4cdb3}
+.nb-faq dd > div{flex:1;min-width:0}
+.nb-faq dd p{margin:0 0 8px}
+
+/* ---------- 휴대폰 ---------- */
+@media(max-width:700px){
+  .art.note{background:var(--paper);padding:24px 20px 32px;border-radius:10px}
+  .art.note::before{margin-bottom:20px}
+  .art.note h2{font-size:21.5px;margin-top:42px}
+  .nb-answer{padding:20px 18px 18px}
+  .nb-answer .nb-body{font-size:16.5px}
+  .nb-facts{grid-template-columns:1fr 1fr}
+  .nb-facts > div:nth-child(odd){border-left:0}
+  .nb-facts > div:nth-child(n+3){border-top:1px solid #e6dfce}
+  .nb-facts b{font-size:23px}
+  .nb-facts > div:last-child:nth-child(odd){grid-column:1/-1;border-left:0}
+  .nb-steps,.nb-case,.nb-define{padding-left:18px;padding-right:18px}
+  .nb-memo{transform:none}
+  .nb-faq dt,.nb-faq dd{gap:10px}
+}
