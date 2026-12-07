@@ -16,6 +16,21 @@
 
 ## 자격 종목 상세
 - [산업안전기사](https://xn--i89an39a22eoa2j285e.kr/certs/industrial-safety-engineer/)
+- [산업안전산업기사](https://xn--i89an39a22eoa2j285e.kr/certs/industrial-safety-industrial-engineer/)
+- [건설안전기사](https://xn--i89an39a22eoa2j285e.kr/certs/construction-safety-engineer/)
+- [건설안전산업기사](https://xn--i89an39a22eoa2j285e.kr/certs/construction-safety-industrial-engineer/)
+- [전기기사](https://xn--i89an39a22eoa2j285e.kr/certs/electrical-engineer/)
+- [전기산업기사](https://xn--i89an39a22eoa2j285e.kr/certs/electrical-industrial-engineer/)
+- [전기공사기사](https://xn--i89an39a22eoa2j285e.kr/certs/electrical-construction-engineer/)
+- [전기공사산업기사](https://xn--i89an39a22eoa2j285e.kr/certs/electrical-construction-industrial-engineer/)
+- [소방설비기사(전기)](https://xn--i89an39a22eoa2j285e.kr/certs/fire-protection-engineer-electrical/)
+- [소방설비기사(기계)](https://xn--i89an39a22eoa2j285e.kr/certs/fire-protection-engineer-mechanical/)
+- [소방설비산업기사(전기)](https://xn--i89an39a22eoa2j285e.kr/certs/fire-protection-industrial-engineer-electrical/)
+- [소방설비산업기사(기계)](https://xn--i89an39a22eoa2j285e.kr/certs/fire-protection-industrial-engineer-mechanical/)
+- [소방시설관리사](https://xn--i89an39a22eoa2j285e.kr/certs/fire-facility-manager/)
+- [정보처리기사](https://xn--i89an39a22eoa2j285e.kr/certs/information-processing-engineer/)
+- [위험물산업기사](https://xn--i89an39a22eoa2j285e.kr/certs/hazardous-materials-industrial-engineer/)
+- [식물보호기사](https://xn--i89an39a22eoa2j285e.kr/certs/plant-protection-engineer/)
 
 ## 최근 칼럼
 - [소방설비기사 따면 1급 소방안전관리자? 선임 조건 한 번에 정리](https://xn--i89an39a22eoa2j285e.kr/columns/fire-engineer-safety-manager/)
