@@ -1090,14 +1090,9 @@ ${(() => {
   const fieldOfCol = x => [...new Set([...x.certs.map(s => certBySlug(s)?.field), ...COL_CATS.filter(k => x.category.includes(k.name)).map(k => k.id)].filter(Boolean))];
   const used = [...cfg.fields, ...COL_CATS].filter(fl => COLUMNS.some(x => fieldOfCol(x).includes(fl.id)));
   const attrs = x => `data-f="${fieldOfCol(x).join(' ')}" data-t="${esc((x.title + ' ' + (x.description || '') + ' ' + x.certs.map(certName).join(' ') + ' ' + x.category.join(' ')).toLowerCase())}"`;
-  const [top, ...rest] = COLUMNS;
-  const topRel = colChips(top);
-  const feature = `<a class="col-feature" href="${R}columns/${top.slug}/" ${attrs(top)}>
-    ${top.cover ? `<img src="${esc(top.cover)}" alt="">` : `<div class="ph"><span>${esc(top.title)}</span></div>`}
-    <div class="in"><span class="new">최신 칼럼</span>${topRel.length ? `<div class="chips">${topRel.map(n => `<span class="chip">${n}</span>`).join('')}</div>` : ''}<h2>${esc(top.title)}</h2><p>${esc(top.description || '')}</p><span class="meta">${top.date} · ${esc(top.author || '자격 인사이트 편집팀')}</span><span class="go">읽어 보기 →</span></div></a>`;
+  const rest = COLUMNS;
   const filters = used.length > 1 ? `<div class="col-filter" role="tablist" aria-label="분야별 보기"><button type="button" class="on" data-f="">전체 <small>${COLUMNS.length}</small></button>${used.map(fl => `<button type="button" data-f="${fl.id}" style="--fc:${fl.color}"><span class="dot" style="background:${fl.color}"></span>${fl.name} <small>${COLUMNS.filter(x => fieldOfCol(x).includes(fl.id)).length}</small></button>`).join('')}</div>` : '';
-  return `${feature}
-${filters}
+  return `${filters}
 <div class="col-list" id="col-list">${rest.map(x => card(R, x).replace('<a class="col-card"', `<a class="col-card" ${attrs(x)}`)).join('')}</div>
 <p class="col-none" id="col-none" hidden>찾는 칼럼이 없어요. 다른 단어로 검색하거나 <a href="${R}consult/?from=columns-search">무료 상담</a>으로 바로 물어보세요.</p>
 <script>
@@ -1165,7 +1160,7 @@ ${navCols(R)}
   ${(rel.length || x.category.length) ? `<div class="chips" style="margin-top:16px">${x.category.map(n => `<span class="chip">${esc(n)}</span>`).join('')}${rel.map(c => `<a class="chip" href="${R}certs/${c.slug}/">${c.name}</a>`).join('')}</div>` : ''}
   <h1>${esc(x.title)}</h1>
   ${x.description ? `<p class="dek">${esc(x.description)}</p>` : ''}
-  <div class="art-meta"><b>${esc(author)}</b><span class="dot"></span><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>
+  ${mg ? `<div class="art-byline"><a class="ab-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="52" height="52"></a><div class="ab-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a><span> · ${esc(mg.title)} ${mg.years}년 차</span></b><div class="ab-meta"><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div></div></div>` : `<div class="art-meta"><b>${esc(author)}</b><span class="dot"></span><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>`}
 </div></section>
 <main class="wrap">
   <div class="art-layout">
