@@ -27,7 +27,7 @@ form.addEventListener('submit', async e => {
   const err = form.querySelector('.qerr'), btn = form.querySelector('button[type=submit]');
   const fd = new FormData(form);
   const digits = String(fd.get('phone') || '').replace(/[^0-9]/g, '');
-  const fail = m => { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = '무료 상담 신청하기'; };
+  const fail = m => { err.textContent = m; err.hidden = false; btn.disabled = false; btn.textContent = '무료로 확인받기'; };
   if (digits.length < 9 || digits.length > 11) return fail('연락처를 정확히 입력해 주세요.');
   if (fd.get('agree') !== 'Y') return fail('개인정보 수집·이용에 동의해 주세요.');
   err.hidden = true; btn.disabled = true; btn.textContent = '전송 중…';

@@ -964,9 +964,9 @@ ${FOOTER_CSS(R)}
       <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="agree"><input type="checkbox" name="agree" value="Y"> <span>상담을 위한 개인정보 수집·이용에 동의합니다. 수집 항목: 이름, 연락처, 관심 자격, 최종 학력, 연락 희망 시간, 문의 내용 · 이용 목적: 상담 연락 · 보유 기간: 상담 종료 후 1년. <a href="${R}privacy/">개인정보처리방침</a></span></label>
       <p class="qerr" role="alert" hidden></p>
-      <button class="btn" type="submit">무료 상담 신청하기</button>
+      <button class="btn" type="submit">무료로 확인받기</button>
       <div class="cl-or"><span>또는</span></div>
-      <a class="btn btn-kakao cl-kakao" href="${esc(cfg.site.kakaoChat || '#')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡으로 바로 문의</a>
+      <a class="btn btn-kakao cl-kakao" href="${esc(cfg.site.kakaoChat || '#')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡으로 바로 물어보기</a>
     </form>
     <div class="cl-done" id="cf-done" hidden><b>상담 신청이 접수되었어요</b><p>담당 멘토가 확인 후 남겨 주신 연락처로 연락드릴게요.</p><a class="btn btn-line" href="${R}eligibility/">기다리는 동안 응시자격 자가진단 해 보기</a></div>
   </div>
