@@ -7,7 +7,7 @@ summary: |
   소프트웨어 설계 과목은 소프트웨어 개발 과목으로 통합돼요.
   합격 기준(과목당 40점, 평균 60점)과 필답형 실기는 그대로예요.
 date: 2026-12-02
-author: 자격 인사이트 편집팀
+author: 박가영 멘토
 certs:
   - information-processing-engineer
 draft: true

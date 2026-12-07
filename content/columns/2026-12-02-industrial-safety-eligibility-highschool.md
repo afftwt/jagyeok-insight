@@ -3,11 +3,11 @@ title: 고졸도 산업안전기사 볼 수 있을까? 학점은행제로 응시
 slug: industrial-safety-eligibility-highschool
 description: 고졸은 학력만으로 산업안전기사에 응시할 수 없지만, 학점은행제로 106학점을 인정받으면 대학졸업예정자로 봅니다. 법령 기준과 신청 순서를 정리했습니다.
 date: 2026-12-07
-author: 자격 인사이트 편집팀
+author: 노희진 멘토
 certs:
   - industrial-safety-engineer
   - industrial-safety-industrial-engineer
-draft: true
+draft: false
 ---
 
 :::answer 결론
