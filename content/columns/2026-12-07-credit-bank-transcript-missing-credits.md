@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 부족한 학점, 하나씩 나눠 보면 보여요. 차근차근 함께 확인해요!
 category:
   - 학점은행제
-draft: true
+draft: false
 certs: []
 ---
 :::answer 결론
