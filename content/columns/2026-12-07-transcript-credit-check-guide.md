@@ -4,6 +4,8 @@ slug: transcript-credit-check-guide
 description: 성적증명서에서 확인할 항목과 학점은행제 학습구분(전공필수·전공선택·교양·일반선택), 학위 취득 기준을 국가평생교육진흥원 기준으로 정리했습니다.
 date: 2026-12-07
 author: 조재희 멘토
+category:
+  - 학점은행제
 draft: false
 ---
 

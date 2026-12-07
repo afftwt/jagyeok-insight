@@ -24,7 +24,7 @@ const COLUMNS = (fs.existsSync('content/columns') ? fs.readdirSync('content/colu
     const slug = String(meta.slug || f.replace(/\.md$/, '')).trim().toLowerCase().replace(/[^a-z0-9가-힣-]+/g, '-').replace(/^-+|-+$/g, '');
     const d = meta.date ? new Date(meta.date) : fs.statSync(`content/columns/${f}`).mtime;
     const date = isNaN(d) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
-    return { ...meta, slug, file: f, date, body: m ? m[2] : raw, certs: [].concat(meta.certs || []).filter(Boolean) };
+    return { ...meta, slug, file: f, date, body: m ? m[2] : raw, certs: [].concat(meta.certs || []).filter(Boolean), category: [].concat(meta.category || []).filter(Boolean) };
   })
   .filter(c => c.title && (!c.draft || process.env.INCLUDE_DRAFTS))
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -122,6 +122,8 @@ const avg = a => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 const field = id => cfg.fields.find(f => f.id === id);
 const certBySlug = slug => cfg.certs.find(c => c.slug === slug);
+// 칼럼 카테고리: 종목과 무관하게 글에 직접 지정하는 분류 (목록의 분야 필터와 칩에 함께 나옵니다)
+const COL_CATS = [{ id: 'credit', name: '학점은행제', color: '#c24e0c' }];
 const isReady = c => Boolean(c.content?.ready);
 
 // 종목별 통계 → 공통 모양
@@ -1047,9 +1049,10 @@ ${siteFooter(R)}
 // 3-0f) 자격 칼럼 (목록 + 글) ----------------------------------------------
 {
   const certName = s => certBySlug(s)?.name;
+  const colChips = x => [...x.category, ...x.certs.map(certName).filter(Boolean)].slice(0, 3);
   const navCols = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'columns')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
   const headCommon = R => `${FONT}\n<link rel="stylesheet" href="${R}assets/hub.css">\n${FOOTER_CSS(R)}\n<link rel="stylesheet" href="${R}assets/elig.css">\n<link rel="stylesheet" href="${R}assets/columns.css">`;
-  const card = (R, x) => `<a class="col-card" href="${R}columns/${x.slug}/">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<div class="ph"><span>${esc(x.title)}</span></div>`}<div class="in">${x.certs.length ? `<div class="chips">${x.certs.map(certName).filter(Boolean).slice(0, 3).map(n => `<span class="chip">${n}</span>`).join('')}</div>` : ''}<h2>${esc(x.title)}</h2><p>${esc(x.description || '')}</p><span class="meta">${x.date} · ${esc(x.author || '자격 인사이트 편집팀')}</span></div></a>`;
+  const card = (R, x) => `<a class="col-card" href="${R}columns/${x.slug}/">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<div class="ph"><span>${esc(x.title)}</span></div>`}<div class="in">${colChips(x).length ? `<div class="chips">${colChips(x).map(n => `<span class="chip">${n}</span>`).join('')}</div>` : ''}<h2>${esc(x.title)}</h2><p>${esc(x.description || '')}</p><span class="meta">${x.date} · ${esc(x.author || '자격 인사이트 편집팀')}</span></div></a>`;
 
   // 임시저장으로 돌리거나 지운 칼럼의 옛 페이지 정리
   if (fs.existsSync('columns')) for (const d of fs.readdirSync('columns', { withFileTypes: true }))
@@ -1084,11 +1087,11 @@ ${navCols(R)}
 <main class="wrap col-main">
 ${(() => {
   if (!COLUMNS.length) return `<div class="col-empty"><b>첫 칼럼을 준비하고 있어요</b><p>곧 응시자격·공부법·시험 소식을 정리한 글이 올라와요. 그 전에 아래에서 바로 확인해 보세요.</p><div class="col-empty-links"><a href="${R}eligibility/">응시자격 자가진단</a><a href="${R}appointment/">선임 기준</a><a href="${R}schedule/">시험일정</a></div></div>`;
-  const fieldOfCol = x => [...new Set(x.certs.map(s => certBySlug(s)?.field).filter(Boolean))];
-  const used = cfg.fields.filter(fl => COLUMNS.some(x => fieldOfCol(x).includes(fl.id)));
-  const attrs = x => `data-f="${fieldOfCol(x).join(' ')}" data-t="${esc((x.title + ' ' + (x.description || '') + ' ' + x.certs.map(certName).join(' ')).toLowerCase())}"`;
+  const fieldOfCol = x => [...new Set([...x.certs.map(s => certBySlug(s)?.field), ...COL_CATS.filter(k => x.category.includes(k.name)).map(k => k.id)].filter(Boolean))];
+  const used = [...cfg.fields, ...COL_CATS].filter(fl => COLUMNS.some(x => fieldOfCol(x).includes(fl.id)));
+  const attrs = x => `data-f="${fieldOfCol(x).join(' ')}" data-t="${esc((x.title + ' ' + (x.description || '') + ' ' + x.certs.map(certName).join(' ') + ' ' + x.category.join(' ')).toLowerCase())}"`;
   const [top, ...rest] = COLUMNS;
-  const topRel = top.certs.map(certName).filter(Boolean).slice(0, 3);
+  const topRel = colChips(top);
   const feature = `<a class="col-feature" href="${R}columns/${top.slug}/" ${attrs(top)}>
     ${top.cover ? `<img src="${esc(top.cover)}" alt="">` : `<div class="ph"><span>${esc(top.title)}</span></div>`}
     <div class="in"><span class="new">최신 칼럼</span>${topRel.length ? `<div class="chips">${topRel.map(n => `<span class="chip">${n}</span>`).join('')}</div>` : ''}<h2>${esc(top.title)}</h2><p>${esc(top.description || '')}</p><span class="meta">${top.date} · ${esc(top.author || '자격 인사이트 편집팀')}</span><span class="go">읽어 보기 →</span></div></a>`;
@@ -1159,7 +1162,7 @@ ${navCols(R)}
 <div class="read-bar" id="read-bar"></div>
 <section class="hero art-hero"><div class="wrap">
   <div class="crumb"><a href="${R}">홈</a> › <a href="${R}columns/">자격 칼럼</a></div>
-  ${rel.length ? `<div class="chips" style="margin-top:16px">${rel.map(c => `<a class="chip" href="${R}certs/${c.slug}/">${c.name}</a>`).join('')}</div>` : ''}
+  ${(rel.length || x.category.length) ? `<div class="chips" style="margin-top:16px">${x.category.map(n => `<span class="chip">${esc(n)}</span>`).join('')}${rel.map(c => `<a class="chip" href="${R}certs/${c.slug}/">${c.name}</a>`).join('')}</div>` : ''}
   <h1>${esc(x.title)}</h1>
   ${x.description ? `<p class="dek">${esc(x.description)}</p>` : ''}
   <div class="art-meta"><b>${esc(author)}</b><span class="dot"></span><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>
@@ -1211,6 +1214,7 @@ addEventListener('scroll',on,{passive:true});on();})();
         { name: 'mentorNote', label: '멘토의 한마디', type: 'string', description: '글 맨 아래 멘토 카드에 나와요. 이 글과 관련된 응원 한두 문장(60자 이내)을 멘토 말투로 적어 주세요. 예: 꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요! (작성자가 멘토일 때만 보여요. 합격 보장 표현은 쓰지 않아요)' },
         { name: 'authorBio', label: '작성자 소개 (편집팀 글용)', type: 'string', description: '작성자가 편집팀일 때만 쓰여요. 멘토 글은 위의 멘토의 한마디를 써 주세요.' },
         { name: 'certs', label: '관련 자격', type: 'select', options: { multiple: true, values: cfg.certs.map(c => ({ value: c.slug, label: c.name })) }, description: '고른 자격의 상세 페이지에 이 칼럼이 함께 나와요.' },
+        { name: 'category', label: '카테고리', type: 'select', options: { multiple: true, values: COL_CATS.map(k => k.name) }, description: '관련 자격이 없거나 학점은행제 제도를 다루는 글이면 "학점은행제"를 고르세요. 칼럼 목록의 분류 버튼과 글 위쪽 태그에 나와요.' },
         { name: 'cover', label: '대표 이미지', type: 'image', description: '가로형(16:9)을 권장해요. 없으면 제목 카드가 자동으로 만들어져요.' },
         { name: 'draft', label: '임시저장(사이트에 안 보이게)', type: 'boolean', default: true },
         { name: 'body', label: '본문 (마크다운)', type: 'code', options: { language: 'markdown' }, required: true, description: '칼럼 작성 프롬프트(tools/column-prompt.md)로 만든 마크다운을 그대로 붙여 넣으세요. :::answer 같은 블록이 깨지지 않도록 이 칸은 마크다운 입력입니다.' },

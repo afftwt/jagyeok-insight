@@ -41,6 +41,9 @@ for (const f of files) {
   if (isMentor && !meta.mentorNote) add('멘토가 작성자인데 멘토의 한마디(mentorNote)가 없습니다. 카드에 멘토 소개 문구가 대신 나옵니다', false);
   if (meta.mentorNote && !isMentor) add('멘토의 한마디(mentorNote)는 작성자가 멘토일 때만 화면에 나옵니다', false);
   if (meta.mentorNote && [...String(meta.mentorNote)].length > 80) add(`멘토의 한마디가 ${[...String(meta.mentorNote)].length}자입니다 (60자 이내 권장)`, false);
+  const CATS = ['학점은행제'];
+  for (const k of [].concat(meta.category || [])) if (!CATS.includes(k)) add(`카테고리 "${k}" 는 쓸 수 없습니다 (${CATS.join(', ')} 중에서 고르세요)`);
+  if (![].concat(meta.certs || []).length && ![].concat(meta.category || []).length) add('관련 자격이 없는 글은 카테고리(학점은행제)를 지정해야 칼럼 목록에서 분류됩니다');
   if (meta.summary) add('3줄 요약(summary)은 직답 블록과 겹칩니다. 새 형식에서는 비워 두세요', false);
 
   // 블록 구조
