@@ -8,7 +8,7 @@ import YAML from 'yaml';
 const STRICT = process.argv.includes('--strict');
 const ONLY = process.argv.slice(2).find(a => !a.startsWith('--'));
 const DIR = 'content/columns';
-const BLOCKS = new Set(['answer', 'facts', 'define', 'steps', 'warn', 'case', 'memo', 'source', 'faq']);
+const BLOCKS = new Set(['answer', 'facts', 'define', 'steps', 'warn', 'case', 'memo', 'source', 'cta', 'faq']);
 // 보장·과장 표현: 상담에서도 쓰지 않는 말입니다
 const BANNED = ['합격시켜', '책임지고 합격', '최저가', '최단기', '100% 합격', '100%합격', '무조건 합격', '합격 보장', '합격을 보장', '확실히 합격', '반드시 합격', '누구나 합격'];
 const LEFTOVERS = ['[확인 필요]', '[확인필요]', 'TODO', '(예시)', '[예시]', 'OO%', '00.0%', '0000년'];
@@ -45,7 +45,7 @@ for (const f of files) {
 
   // 블록 구조
   const lines = body.split('\n');
-  const found = { answer: 0, faq: 0, source: 0 };
+  const found = { answer: 0, faq: 0, source: 0, cta: 0 };
   let open = null, faqQ = 0, faqA = 0, firstContent = null;
   lines.forEach((line, i) => {
     const n = i + 1;
@@ -57,6 +57,7 @@ for (const f of files) {
       if (!BLOCKS.has(o[1])) add(`${n}행: 알 수 없는 블록 ":::${o[1]}" (${[...BLOCKS].join(', ')} 중에서 쓰세요)`);
       open = { type: o[1], line: n };
       if (found[o[1]] !== undefined) found[o[1]]++;
+      if (o[1] === 'cta') for (const sl of o[2].split(',').map(t => t.trim()).filter(Boolean)) if (!certSlugs.has(sl)) add(`${n}행: :::cta 의 종목 "${sl}" 가 data/certs.json 에 없습니다`);
       if (o[1] === 'faq') { faqQ = 0; faqA = 0; }
     } else if (closeLine) {
       if (!open) add(`${n}행: 닫는 ":::" 가 있는데 열린 블록이 없습니다`);
@@ -71,6 +72,10 @@ for (const f of files) {
   if (found.answer !== 1) add(`:::answer 직답 블록이 ${found.answer}개입니다 (정확히 1개)`);
   if (found.faq < 1) add(':::faq 질문·답변 블록이 없습니다');
   if (found.source < 1) add(':::source 출처 블록이 없습니다');
+  if (found.cta < 1) add(':::cta 본문 중간 버튼 블록이 없습니다 (종목 페이지로 이어지는 버튼을 1~2개 넣으세요)');
+  if (found.cta > 3) add(`:::cta 가 ${found.cta}개입니다 (1~2개 권장)`, false);
+  const firstH2 = lines.findIndex(l => /^## /.test(l)), firstCta = lines.findIndex(l => /^:::[ \t]*cta\b/.test(l));
+  if (firstCta >= 0 && firstH2 >= 0 && firstCta < firstH2) add(':::cta 는 첫 소제목(##) 뒤에 넣으세요. 직답과 핵심 수치 바로 아래에는 두지 않습니다', false);
 
   // 직답 길이 (어절 수)
   const ans = body.match(/^:::[ \t]*answer[^\n]*\n([\s\S]*?)\n:::[ \t]*$/m);

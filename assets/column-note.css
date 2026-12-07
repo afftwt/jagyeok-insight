@@ -104,6 +104,14 @@
 .nb-source p::before{content:"※ "}
 .nb-source a{color:#8a6f2a}
 
+/* 본문 중간 버튼: 해당 종목 페이지로 */
+.nb-cta{display:flex;gap:14px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:18px 22px;box-shadow:4px 4px 0 var(--paper-deep)}
+.nb-cta-text{flex:1 1 280px;min-width:0}
+.nb-cta-text p{margin:0;font-weight:600;color:var(--ink);font-size:16px;line-height:1.7}
+.nb-cta-btns{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.art.note .nb-cta .btn{color:#fff;text-decoration:none;font-size:14.5px;padding:11px 18px}
+.art.note .nb-cta .nb-cta-sub{font-size:14px;font-weight:700;color:#b8470f;text-decoration:underline;text-underline-offset:3px}
+
 /* 질문·답변 */
 .nb-faq{margin:28px 0}
 .nb-faq dt{display:flex;gap:12px;align-items:flex-start;font-weight:800;color:var(--ink);font-size:17.5px;line-height:1.55;padding:18px 0 8px;border-top:1px dashed #d8cfb9}
@@ -129,5 +137,8 @@
   .nb-facts > div:last-child:nth-child(odd){grid-column:1/-1;border-left:0}
   .nb-steps,.nb-case,.nb-define{padding-left:18px;padding-right:18px}
   .nb-memo{transform:none}
+  .nb-cta{padding:16px 18px}
+  .nb-cta-btns{width:100%}
+  .art.note .nb-cta .btn{flex:1 1 100%;text-align:center}
   .nb-faq dt,.nb-faq dd{gap:10px}
 }

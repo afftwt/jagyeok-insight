@@ -71,10 +71,10 @@ const HDR_KAKAO = `<a class="btn btn-kakao hdr-kakao" href="${esc(cfg.site.kakao
 
 // ---- 칼럼 블록 문법 ("성적증명서 노트") ------------------------------------
 // 본문에 ::: 종류 제목 ... ::: 로 쓰면 정해진 모양의 HTML 로 바뀌고, faq·steps 는 구조화 데이터(FAQPage·HowTo)로도 나갑니다.
-// 종류: answer(직답) facts(핵심 수치) define(정의) steps(절차) warn(주의) case(사례) memo(멘토 메모) source(출처) faq(질문·답변)
-const NOTE_TYPES = new Set(['answer', 'facts', 'define', 'steps', 'warn', 'case', 'memo', 'source', 'faq']);
+// 종류: answer(직답) facts(핵심 수치) define(정의) steps(절차) warn(주의) case(사례) memo(멘토 메모) source(출처) cta(본문 중간 버튼) faq(질문·답변)
+const NOTE_TYPES = new Set(['answer', 'facts', 'define', 'steps', 'warn', 'case', 'memo', 'source', 'cta', 'faq']);
 const mdPlain = t => String(t).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
-function noteBlocks(body) {
+function noteBlocks(body, ctx = {}) {
   const out = { html: [], faq: [], howto: [] };
   const blk = t => marked.parse(t);
   const render = (type, head, inner) => {
@@ -94,6 +94,14 @@ function noteBlocks(body) {
     if (type === 'case') return `<div class="nb nb-case"><span class="nb-tag">${esc(parts[0] || '사례')}</span>${parts[1] ? `<p class="nb-title">${esc(parts[1])}</p>` : ''}${blk(inner)}</div>`;
     if (type === 'memo') return `<aside class="nb nb-memo"><span class="nb-tag">멘토 메모${head ? ` · ${esc(head)}` : ''}</span>${blk(inner)}</aside>`;
     if (type === 'source') return `<div class="nb nb-source">${blk(inner)}</div>`;
+    if (type === 'cta') {
+      const slugs = head ? head.split(',').map(t => t.trim()).filter(Boolean) : [];
+      const picked = (slugs.length ? slugs.map(s => certBySlug(s)) : (ctx.certs || []).slice(0, 1)).filter(Boolean).slice(0, 3);
+      const R0 = ctx.R || '';
+      const consult = `${R0}consult/?${picked[0] ? `cert=${encodeURIComponent(picked[0].name)}&` : ''}from=column-mid`;
+      const main = picked.length ? picked.map(c => `<a class="btn" href="${R0}certs/${c.slug}/">${esc(c.name)} 시험 정보 보기 →</a>`).join('') : `<a class="btn" href="${R0}eligibility/">응시자격 자가진단 →</a>`;
+      return `<aside class="nb nb-cta"><div class="nb-cta-text">${blk(inner)}</div><div class="nb-cta-btns">${main}<a class="nb-cta-sub" href="${consult}">무료 상담 신청</a></div></aside>`;
+    }
     if (type === 'faq') {
       const qa = inner.split(/^Q\.\s*/m).map(t => t.trim()).filter(Boolean).map(t => { const [q, ...r] = t.split('\n'); return [q.trim(), r.join('\n').replace(/^\s*A\.\s*/, '').trim()]; }).filter(([q, a]) => q && a);
       qa.forEach(([q, a]) => out.faq.push([mdPlain(q), mdPlain(a)]));
@@ -1118,7 +1126,7 @@ ${siteFooter(R)}
     const desc = x.description || x.body.replace(/[#>*_`\[\]()!-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
     // 본문: 소제목(h2·h3)에 목차용 id, 표는 가로 스크롤 상자로 감싸기
     const toc = [];
-    const nb = noteBlocks(x.body);
+    const nb = noteBlocks(x.body, { R, certs: x.certs.map(certBySlug).filter(Boolean) });
     let html = nb.fill(marked.parse(nb.src)).replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_, tag, inner) => {
       const id = `s${toc.length + 1}`;
       if (tag === 'h2') toc.push({ id, text: inner.replace(/<[^>]+>/g, '') });
