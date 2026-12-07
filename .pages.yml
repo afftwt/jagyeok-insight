@@ -64,10 +64,15 @@ content:
             - 조재희 멘토
             - 자격 인사이트 편집팀
         description: 멘토를 고르면 글 아래에 멘토 명함이 붙고, 멘토 소개 페이지에도 이 글이 연결돼요.
-      - name: authorBio
-        label: 작성자 소개
+      - name: mentorNote
+        label: 멘토의 한마디
         type: string
-        description: "예: 학점은행제 응시자격 상담 5년 차"
+        description: "글 맨 아래 멘토 카드에 나와요. 이 글과 관련된 응원 한두 문장(60자 이내)을 멘토 말투로 적어 주세요. 예:
+          꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요! (작성자가 멘토일 때만 보여요. 합격 보장 표현은 쓰지 않아요)"
+      - name: authorBio
+        label: 작성자 소개 (편집팀 글용)
+        type: string
+        description: 작성자가 편집팀일 때만 쓰여요. 멘토 글은 위의 멘토의 한마디를 써 주세요.
       - name: certs
         label: 관련 자격
         type: select

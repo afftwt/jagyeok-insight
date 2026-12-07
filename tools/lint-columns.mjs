@@ -10,7 +10,7 @@ const ONLY = process.argv.slice(2).find(a => !a.startsWith('--'));
 const DIR = 'content/columns';
 const BLOCKS = new Set(['answer', 'facts', 'define', 'steps', 'warn', 'case', 'memo', 'source', 'faq']);
 // 보장·과장 표현: 상담에서도 쓰지 않는 말입니다
-const BANNED = ['최저가', '최단기', '100% 합격', '100%합격', '무조건 합격', '합격 보장', '합격을 보장', '확실히 합격', '반드시 합격', '누구나 합격'];
+const BANNED = ['합격시켜', '책임지고 합격', '최저가', '최단기', '100% 합격', '100%합격', '무조건 합격', '합격 보장', '합격을 보장', '확실히 합격', '반드시 합격', '누구나 합격'];
 const LEFTOVERS = ['[확인 필요]', '[확인필요]', 'TODO', '(예시)', '[예시]', 'OO%', '00.0%', '0000년'];
 const certSlugs = new Set((JSON.parse(fs.readFileSync('data/certs.json', 'utf8')).certs || []).map(c => c.slug));
 
@@ -37,6 +37,10 @@ for (const f of files) {
   if (!meta.date || isNaN(new Date(meta.date))) add('발행일(date)이 없거나 형식이 잘못됐습니다 (예: 2026-12-07)');
   if (!meta.author) add('작성자(author)가 없습니다');
   for (const c of [].concat(meta.certs || [])) if (!certSlugs.has(c)) add(`관련 자격 "${c}" 가 data/certs.json 에 없습니다`);
+  const isMentor = /멘토$/.test(String(meta.author || ''));
+  if (isMentor && !meta.mentorNote) add('멘토가 작성자인데 멘토의 한마디(mentorNote)가 없습니다. 카드에 멘토 소개 문구가 대신 나옵니다', false);
+  if (meta.mentorNote && !isMentor) add('멘토의 한마디(mentorNote)는 작성자가 멘토일 때만 화면에 나옵니다', false);
+  if (meta.mentorNote && [...String(meta.mentorNote)].length > 80) add(`멘토의 한마디가 ${[...String(meta.mentorNote)].length}자입니다 (60자 이내 권장)`, false);
   if (meta.summary) add('3줄 요약(summary)은 직답 블록과 겹칩니다. 새 형식에서는 비워 두세요', false);
 
   // 블록 구조
@@ -83,7 +87,7 @@ for (const f of files) {
   // 남은 표시, 금지 표현, 표기
   const text = body;
   for (const w of LEFTOVERS) if (text.includes(w) || String(meta.title || '').includes(w)) add(`"${w}" 표시가 남아 있습니다. 확인한 값으로 바꾸세요`);
-  for (const w of BANNED) if (text.includes(w) || String(meta.description || '').includes(w)) add(`보장·과장 표현 "${w}" 은 쓰지 않습니다`);
+  for (const w of BANNED) if (text.includes(w) || String(meta.description || '').includes(w) || String(meta.mentorNote || '').includes(w)) add(`보장·과장 표현 "${w}" 은 쓰지 않습니다`);
   if (/자격인사이트(?!\.kr)/.test(text)) add('브랜드는 "자격 인사이트"로 띄어 씁니다', false);
   if (/cert ?insight|Cert Insight|CertInsight|certInsight/.test(text.replace(/certinsight/g, ''))) add('영문 브랜드는 소문자 한 단어 "certinsight"만 씁니다', false);
   if (!/\d{4}년 \d{1,2}월/.test(text)) add('"2026년 12월 확인"처럼 기준 시점(연·월)이 본문에 없습니다', false);

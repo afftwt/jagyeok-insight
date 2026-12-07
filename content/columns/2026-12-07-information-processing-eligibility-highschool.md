@@ -7,7 +7,7 @@ description: >-
 date: 2026-12-07
 updated: 2026-12-07
 author: 박가영 멘토
-authorBio: 학점은행제 응시자격 상담 7년 차
+mentorNote: 꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요!
 certs:
   - information-processing-engineer
 draft: false

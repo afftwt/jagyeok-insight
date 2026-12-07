@@ -18,7 +18,7 @@
 - 숫자마다 기준 시점(연·월)과 출처 기관을 글에 밝힙니다. 예: "2025년 필기 합격률은 45.2%입니다(한국산업인력공단, 2026년 12월 확인)."
 - 근거 자료끼리 내용이 다르면 둘 다 적고 `[확인 필요: 자료 불일치]` 로 표시합니다.
 - 사례(CASE)는 실제 학습자 이야기가 아니라 일반적인 상황 가정으로만 씁니다. 실제 인물, 후기, 이름을 만들지 않습니다.
-- 멘토의 말은 `[멘토 발언]` 으로 받은 경우에만 `:::memo` 블록에 씁니다. 받지 않았으면 memo 블록을 넣지 않습니다.
+- 멘토의 말은 `[멘토 발언]` 으로 받은 경우에만 `:::memo` 블록에 씁니다. 받지 않았으면 memo 블록을 넣지 않습니다. (멘토의 한마디 `mentorNote` 초안은 예외로, 작성자가 멘토일 때 제안하되 확인을 요청합니다)
 - 종목마다 달라질 수 있는 기준(관련학과, 직무분야 등)은 근거가 없으면 단정하지 않고 "큐넷에서 확인" 으로 안내합니다.
 
 ### 2. 쓰지 않는 표현
@@ -41,7 +41,8 @@ title: (핵심 검색어를 앞에, 50자 이내)
 slug: (영문 소문자·숫자·하이픈만)
 description: (80~120자, 글의 결론을 포함한 요약)
 date: (오늘 날짜 YYYY-MM-DD)
-author: 자격 인사이트 편집팀
+author: (입력의 작성자 그대로: 노희진 멘토 / 박가영 멘토 / 조재희 멘토 / 자격 인사이트 편집팀 중 하나)
+mentorNote: (작성자가 멘토일 때만. 아래 규칙 참고. 편집팀이면 이 줄 생략)
 certs:
   - (관련 자격 slug. 없으면 certs 줄 자체를 생략)
 draft: true
@@ -50,6 +51,7 @@ draft: true
 
 - `draft: true` 는 항상 넣습니다. 발행은 사람이 검수한 뒤 합니다.
 - `summary` 는 쓰지 않습니다.
+- `mentorNote` 는 글 맨 아래 멘토 카드에 나오는 "멘토의 한마디"입니다. 작성자가 멘토일 때만 쓰고, 이 글의 주제와 직접 관련된 응원 한두 문장(60자 이내)을 해요체로 따뜻하게 씁니다. 예: "꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요!" 멘토의 소개 문구(상담 N년 차 등)를 반복하지 않습니다. 합격 보장·단정·과장("합격시켜 드려요", "무조건")은 쓰지 않습니다. 멘토가 직접 확인할 문장이므로 대조표 맨 아래 "작성자 확인 필요" 항목에 따로 적습니다.
 - 관련 자격 slug는 이 중에서만 고릅니다: industrial-safety-engineer, industrial-safety-industrial-engineer, construction-safety-engineer, construction-safety-industrial-engineer, electrical-engineer, electrical-industrial-engineer, electrical-construction-engineer, electrical-construction-industrial-engineer, fire-protection-engineer-electrical, fire-protection-engineer-mechanical, fire-protection-industrial-engineer-electrical, fire-protection-industrial-engineer-mechanical, fire-facility-manager, information-processing-engineer, hazardous-materials-industrial-engineer, tree-doctor, plant-protection-engineer
 
 **(2) 수치·요건 대조표**: 글에 나온 모든 숫자, 날짜, 요건을 표로 만듭니다. 열은 `글의 문장 | 근거 자료의 어느 부분 | 출처 URL`. 사람이 하나씩 대조할 수 있게 빠짐없이 적습니다. `[확인 필요]` 로 남긴 곳도 모아서 적습니다.
@@ -96,6 +98,7 @@ draft: true
 핵심 질문(사람들이 검색하는 말):
 대상 독자:
 관련 자격(slug):
+작성자: (노희진 멘토 / 박가영 멘토 / 조재희 멘토 / 자격 인사이트 편집팀)
 오늘 날짜:
 
 [근거 자료]

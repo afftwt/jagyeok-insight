@@ -89,6 +89,7 @@
 .art-author{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0;font-size:14px;color:#384054}
 .art-author b{display:block;color:#1b1f29;font-size:15.5px;margin-bottom:2px}
 .art-author .aa-text{flex:1;min-width:0}
+.art-author .aa-note{margin:4px 0 0;font-size:15px;line-height:1.65;color:#2b3142}
 .art-author b a{color:inherit}
 .art-author b a:hover{text-decoration:underline;text-underline-offset:3px}
 .art-author .aa-cta{flex:none;font-size:14px;padding:10px 16px;white-space:nowrap}

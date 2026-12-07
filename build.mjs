@@ -1163,7 +1163,7 @@ ${navCols(R)}
       ${tocItems.length > 1 ? `<div class="toc-mobile"><details><summary>목차 (${tocItems.length})</summary>${tocLinks}</details></div>` : ''}
       ${summary.length ? `<div class="art-summary"><b>3줄 요약</b><ul>${summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
       <article class="art note" id="art">${html}</article>
-      ${mg ? `<div class="art-author has-cta"><a class="aa-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"></a><div class="aa-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a> <span style="font-weight:600;color:var(--muted);font-size:13.5px">· ${esc(mg.title)} ${mg.years}년 차</span></b>${esc(x.authorBio || mg.intro)}</div><a class="btn aa-cta" href="${R}consult/?manager=${encodeURIComponent(mg.name)}${firstCert ? `&cert=${encodeURIComponent(firstCert.name)}` : ''}&from=column-author">이 멘토에게 상담 받기</a></div>` : `<div class="art-author"><i>${esc(author.slice(0, 1))}</i><div><b>${esc(author)}</b>${esc(x.authorBio || '자격 인사이트 상담팀 · 응시자격 설계와 시험 준비를 상담합니다.')}</div></div>`}
+      ${mg ? `<div class="art-author has-cta"><a class="aa-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"></a><div class="aa-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a> <span style="font-weight:600;color:var(--muted);font-size:13.5px">· ${esc(mg.title)} ${mg.years}년 차</span></b>${x.mentorNote ? `<p class="aa-note">“${esc(x.mentorNote)}”</p>` : esc(mg.intro)}</div><a class="btn aa-cta" href="${R}consult/?manager=${encodeURIComponent(mg.name)}${firstCert ? `&cert=${encodeURIComponent(firstCert.name)}` : ''}&from=column-author">이 멘토에게 상담 받기</a></div>` : `<div class="art-author"><i>${esc(author.slice(0, 1))}</i><div><b>${esc(author)}</b>${esc(x.authorBio || '자격 인사이트 상담팀 · 응시자격 설계와 시험 준비를 상담합니다.')}</div></div>`}
     </div>
     <aside class="art-side">
       ${tocItems.length > 1 ? `<div class="toc-box" id="toc" role="navigation" aria-label="목차"><b>목차</b>${tocLinks}</div>` : ''}
@@ -1200,7 +1200,8 @@ addEventListener('scroll',on,{passive:true});on();})();
         { name: 'date', label: '발행일', type: 'date', required: true },
         { name: 'updated', label: '수정일', type: 'date', description: '내용을 크게 고쳤을 때만 넣어 주세요.' },
         { name: 'author', label: '작성자', type: 'select', required: true, default: '자격 인사이트 편집팀', options: { values: [...MANAGERS.map(m => `${m.name} 멘토`), '자격 인사이트 편집팀'] }, description: '멘토를 고르면 글 아래에 멘토 명함이 붙고, 멘토 소개 페이지에도 이 글이 연결돼요.' },
-        { name: 'authorBio', label: '작성자 소개', type: 'string', description: '예: 학점은행제 응시자격 상담 5년 차' },
+        { name: 'mentorNote', label: '멘토의 한마디', type: 'string', description: '글 맨 아래 멘토 카드에 나와요. 이 글과 관련된 응원 한두 문장(60자 이내)을 멘토 말투로 적어 주세요. 예: 꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요! (작성자가 멘토일 때만 보여요. 합격 보장 표현은 쓰지 않아요)' },
+        { name: 'authorBio', label: '작성자 소개 (편집팀 글용)', type: 'string', description: '작성자가 편집팀일 때만 쓰여요. 멘토 글은 위의 멘토의 한마디를 써 주세요.' },
         { name: 'certs', label: '관련 자격', type: 'select', options: { multiple: true, values: cfg.certs.map(c => ({ value: c.slug, label: c.name })) }, description: '고른 자격의 상세 페이지에 이 칼럼이 함께 나와요.' },
         { name: 'cover', label: '대표 이미지', type: 'image', description: '가로형(16:9)을 권장해요. 없으면 제목 카드가 자동으로 만들어져요.' },
         { name: 'draft', label: '임시저장(사이트에 안 보이게)', type: 'boolean', default: true },
