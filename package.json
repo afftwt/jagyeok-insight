@@ -5,7 +5,8 @@
   "description": "자격 인사이트 사이트 생성기",
   "scripts": {
     "build": "node build.mjs --release",
-    "collect": "node collect.mjs"
+    "collect": "node collect.mjs",
+    "lint:columns": "node tools/lint-columns.mjs"
   },
   "dependencies": {
     "marked": "^15.0.0",

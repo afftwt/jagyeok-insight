@@ -30,6 +30,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check columns (blocks publishing broken posts)
+        run: node tools/lint-columns.mjs
       - run: node build.mjs --release
       - name: Commit generated pages
         run: |
