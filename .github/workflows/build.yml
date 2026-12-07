@@ -33,6 +33,8 @@ jobs:
       - name: Check columns (blocks publishing broken posts)
         run: node tools/lint-columns.mjs
       - run: node build.mjs --release
+      - name: Update column history (used by the topic prompt)
+        run: node tools/list-columns.mjs
       - name: Commit generated pages
         run: |
           git config user.name "github-actions[bot]"
