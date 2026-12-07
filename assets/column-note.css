@@ -61,6 +61,34 @@
 .nb-answer .nb-body{font-size:18px;line-height:1.85;color:var(--ink);font-weight:500}
 .nb-answer .nb-body p{margin-bottom:10px}
 
+/* 결론 도장: 화면에 보이면 '꽝' 찍히는 효과 (JS가 없거나 움직임 줄이기 설정이면 그냥 보입니다) */
+.art.note.stamp-ready .nb-answer:not(.stamped) .nb-stamp{opacity:0}
+.nb-answer .nb-stamp::after{content:"";position:absolute;inset:-3px;border:2px solid var(--stamp);border-radius:8px;opacity:0;pointer-events:none}
+.nb-answer.stamped{animation:nbThud .6s ease-out .12s}
+.nb-answer.stamped .nb-stamp{animation:nbStamp .6s cubic-bezier(.2,.8,.25,1) .12s both}
+.nb-answer.stamped .nb-stamp::after{animation:nbInk .7s ease-out .12s both}
+@keyframes nbStamp{
+  0%{opacity:0;transform:rotate(-14deg) scale(2.6)}
+  55%{opacity:1;transform:rotate(-4deg) scale(.9)}
+  72%{transform:rotate(-4deg) scale(1.07)}
+  100%{opacity:1;transform:rotate(-4deg) scale(1)}
+}
+@keyframes nbThud{
+  0%,48%{transform:none}
+  56%{transform:translateY(3px)}
+  66%{transform:translateY(-1px)}
+  100%{transform:none}
+}
+@keyframes nbInk{
+  0%,50%{opacity:0;transform:scale(1)}
+  58%{opacity:.55;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.35,1.6)}
+}
+@media(prefers-reduced-motion:reduce){
+  .art.note.stamp-ready .nb-answer .nb-stamp{opacity:1}
+  .nb-answer.stamped,.nb-answer.stamped .nb-stamp,.nb-answer.stamped .nb-stamp::after{animation:none}
+}
+
 /* 핵심 수치: 계산 칸 */
 .nb-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid #cfc6ae;border-radius:8px;background:#fff;overflow:hidden}
 .nb-facts > div{padding:16px 16px 14px;border-left:1px solid #e6dfce;display:flex;flex-direction:column;gap:3px}

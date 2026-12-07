@@ -1184,6 +1184,7 @@ ${navCols(R)}
 </main>
 ${siteFooter(R)}
 <script>
+(()=>{const art=document.getElementById('art');if(!art||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const boxes=[...art.querySelectorAll('.nb-answer')];if(!boxes.length)return;art.classList.add('stamp-ready');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('stamped');io.unobserve(e.target)}}),{threshold:.55});boxes.forEach(b=>io.observe(b))})();
 (()=>{const bar=document.getElementById('read-bar'),art=document.getElementById('art');
 const links=[...document.querySelectorAll('#toc a')];const heads=links.map(a=>document.getElementById(a.hash.slice(1)));
 function on(){const r=art.getBoundingClientRect(),h=r.height-innerHeight;bar.style.width=Math.min(100,Math.max(0,-r.top/(h>0?h:1)*100))+'%';
