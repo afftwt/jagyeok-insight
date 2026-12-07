@@ -73,3 +73,6 @@ nav.gnb .drop a.on b{color:var(--accent,#f26b1d)}
 nav.gnb{gap:28px!important}
 @media(max-width:1100px){nav.gnb{gap:20px!important}}
 nav.gnb .caret{margin-left:3px!important;font-size:10px!important;color:#9aa1b1;position:relative;top:-1px}
+/* 상단 카카오톡 문의 버튼: 휴대폰 폭에서는 하단 고정 바가 대신해 숨김 */
+.hdr-kakao{font-size:14px;padding:9px 14px}
+@media(max-width:960px){.hdr-kakao{display:none!important}}

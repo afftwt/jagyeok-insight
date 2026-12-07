@@ -83,6 +83,10 @@
   .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
   .hero .proof{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0;font-size:14px;color:#c9d2e8}
   .hero .proof b{color:#fff}
+  .hero .voice{margin:16px 0 0;padding:12px 16px;border-left:3px solid #ffb27f;background:rgba(255,255,255,.08);border-radius:0 10px 10px 0}
+  .hero .voice blockquote{margin:0;font-size:15px;line-height:1.55;color:#fff}
+  .hero .voice figcaption{margin-top:6px;font-size:13px;color:#c9d2e8}
+  .hdr-kakao{font-size:14px;padding:9px 14px}
   .quick{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
   .quick h3{margin:0 0 2px;font-size:19px}
   .quick .qs{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
@@ -186,7 +190,7 @@
 </head>
 <body>
 
-<div class="mock-bar"><div class="wrap">메인페이지 구성 확인용 목업입니다. 기획 메모는 주소 끝에 ?memo 가 있을 때만 보입니다.</div></div>
+
 
 <header><div class="wrap">
   <a class="logo" href="./"><img src="./assets/brand/logo.webp" alt="자격 인사이트" width="673" height="189"></a>
@@ -195,9 +199,10 @@
 <div class="mcol"><a class="mhub" href="./certs/#fire"><span class="dot" style="background:#c73b2b"></span>소방<small>5개 자격</small></a><a href="./certs/fire-protection-engineer-electrical/">소방설비기사(전기)</a><a href="./certs/fire-protection-engineer-mechanical/">소방설비기사(기계)</a><a href="./certs/fire-protection-industrial-engineer-electrical/">소방설비산업기사(전기)</a><a href="./certs/fire-protection-industrial-engineer-mechanical/">소방설비산업기사(기계)</a><a href="./certs/fire-facility-manager/">소방시설관리사</a></div>
 <div class="mcol"><a class="mhub" href="./certs/#it"><span class="dot" style="background:#6b4fc8"></span>정보통신<small>1개 자격</small></a><a href="./certs/information-processing-engineer/">정보처리기사</a></div>
 <div class="mcol"><a class="mhub" href="./certs/#chem"><span class="dot" style="background:#b26a00"></span>화학·위험물<small>1개 자격</small></a><a href="./certs/hazardous-materials-industrial-engineer/">위험물산업기사</a></div>
-<div class="mcol"><a class="mhub" href="./certs/#agri"><span class="dot" style="background:#0f7a73"></span>농림·수목<small>2개 자격</small></a><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div><div class="mpromo"><b>분야별로 비교해 보세요</b><p>분야별 허브에서 자격증과 시험 정보를 확인할 수 있어요.</p><a class="btn btn-navy" href="./certs/">자격증 전체 보기</a><div class="memo" style="margin:14px 0 0"><b>드롭다운</b> · 중분류 이름은 자격증 허브(/certs/)의 해당 탭으로, 소분류는 종목 상세로 연결됩니다. data/certs.json 에서 자동 생성됩니다.</div></div></div></div></div><a href="./eligibility/">응시자격</a><div class="has-drop"><a class="dtrigger" href="./appointment/" aria-haspopup="true">데이터<span class="caret">▾</span></a><div class="drop"><a href="./appointment/"><b>선임 기준</b><span>내 자격증으로 선임될 수 있는 곳</span></a><a href="./schedule/"><b>시험일정</b><span>회차별 접수·시험·발표 일정</span></a><a href="./jobs/"><b>취업·연봉</b><span>분야별 취업처와 연봉 분포</span></a></div></div><a href="./columns/">자격 칼럼</a><a href="./notices/">공지사항</a><a href="./managers/">담당 멘토</a><a href="./reviews/">학습자 후기</a></nav>
+<div class="mcol"><a class="mhub" href="./certs/#agri"><span class="dot" style="background:#0f7a73"></span>농림·수목<small>2개 자격</small></a><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div><div class="mpromo"><b>분야별로 비교해 보세요</b><p>분야별 허브에서 자격증과 시험 정보를 확인할 수 있어요.</p><a class="btn btn-navy" href="./certs/">자격증 전체 보기</a></div></div></div></div><a href="./eligibility/">응시자격</a><div class="has-drop"><a class="dtrigger" href="./appointment/" aria-haspopup="true">데이터<span class="caret">▾</span></a><div class="drop"><a href="./appointment/"><b>선임 기준</b><span>내 자격증으로 선임될 수 있는 곳</span></a><a href="./schedule/"><b>시험일정</b><span>회차별 접수·시험·발표 일정</span></a><a href="./jobs/"><b>취업·연봉</b><span>분야별 취업처와 연봉 분포</span></a></div></div><a href="./columns/">자격 칼럼</a><a href="./notices/">공지사항</a><a href="./managers/">담당 멘토</a><a href="./reviews/">학습자 후기</a></nav>
   <div class="hdr-cta">
     <a class="btn btn-line" href="#schedule">일정 알림</a>
+    <a class="btn btn-kakao hdr-kakao" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡 문의</a>
     <a class="btn btn-accent" href="./consult/?from=header">무료 상담</a>
   </div>
 </div></header>
@@ -215,7 +220,7 @@
 
 <!-- HERO -->
 <div class="hero"><div class="wrap">
-  <div class="memo"><b>① 히어로 = 상담 제안</b> · 홈의 역할을 "정보 나열"에서 "우리가 해 줄 수 있는 것 + 상담 신청"으로 바꿨습니다. 오른쪽 간단 상담 신청은 3칸만 받아 부담을 줄입니다. 실제 구현 시 개인정보 수집·이용 동의와 처리방침 링크가 필수입니다.</div>
+  
   <div class="hero-grid">
     <div>
       <div class="eyebrow"><span>응시자격 설계</span><span>학점은행제</span><span>필기·실기 온라인 특강</span></div>
@@ -225,7 +230,8 @@
         <a class="btn btn-accent btn-lg" href="./consult/?from=home-hero">내 응시자격 무료로 확인하기</a>
         <a class="btn btn-ghost btn-lg" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡으로 바로 물어보기</a>
       </div>
-      <p class="proof"><b>누적 상담 63,792명</b><span>상담 무료</span><span>1:1 담당 멘토</span></p>
+      <p class="proof"><b>누적 상담 63,792명</b><span>멘토 3명이 7~8년간 직접 상담</span><span>상담 무료</span></p>
+      <figure class="voice"><blockquote>“그때마다 카톡으로 물어보면 자세하게 알려주셔서 정말 편하게 진행했던 것 같아요”</blockquote><figcaption>고졸에서 학사까지 마친 학습자 후기</figcaption></figure>
     </div>
     <form class="quick" id="apply" onsubmit="return applyForm(event)">
       <div class="fields">
@@ -255,7 +261,7 @@
 
 <!-- PAINS -->
 <section><div class="wrap">
-  <div class="memo"><b>② 고민 → 해결</b> · 방문자가 자기 상황을 고르게 해서 "그래서 상담이 필요하다"를 이해시키는 섹션. 세 카드가 각각 학점은행제 / 온라인 특강 / 맞춤 로드맵 상품으로 이어집니다.</div>
+  
   <div class="sec-head"><div><h2>이런 고민, 상담으로 해결해 드려요</h2><p>지금 상황에 가까운 것을 골라 보세요</p></div></div>
   <div class="pains">
     <a class="pain" href="./consult/?from=home-pain">
@@ -284,7 +290,7 @@
 
 <!-- STEPS -->
 <section class="alt"><div class="wrap">
-  <div class="memo"><b>③ 상담 진행 과정</b> · 상담 후 무엇을 받는지 미리 보여 줘 신청 부담을 낮춥니다.</div>
+  
   <div class="sec-head"><div><h2>상담은 이렇게 진행돼요</h2><p>신청부터 합격까지 한 명의 담당 멘토가 함께해요</p></div></div>
   <ol class="steps">
     <li><b>상담 신청</b><span>관심 자격과 연락처만 남기면 담당 멘토가 연락드려요.</span></li>
@@ -296,7 +302,7 @@
 
 <!-- LECTURES -->
 <section id="lectures"><div class="wrap">
-  <div class="memo"><b>④ 온라인 특강 상담 가능 종목</b> · 제휴 교육기관 이름은 드러내지 않고 "우리 사이트를 통해 특강 상담이 가능하다"만 보여 줍니다. 버튼을 누르면 관심 자격이 미리 선택된 상담 신청으로 이동합니다.</div>
+  
   <div class="sec-head"><div><h2>필기·실기 온라인 특강 상담 가능 종목</h2><p>수험생이 많이 찾는 기사·전문 자격 중심으로 준비했어요</p></div></div>
   <div class="lects" id="lectList"></div>
   <p class="lnote">특강은 제휴 교육기관의 온라인 강의로 제공되며, 종목별 커리큘럼과 수강 조건은 상담 시 안내해 드립니다.</p>
@@ -304,7 +310,7 @@
 
 <!-- EXPLORE -->
 <section class="alt"><div class="wrap">
-  <div class="memo"><b>⑤ 사이트 둘러보기</b> · 홈에는 상단 메뉴 6개를 한 줄 설명으로만 보여 주고, 실제 정보는 각 허브에서 보게 합니다.</div>
+  
   <div class="sec-head"><div><h2>자격 인사이트 둘러보기</h2><p>더 자세한 정보는 메뉴별 페이지에서 확인하세요</p></div></div>
   <div class="explore">
     <a class="ex" href="./certs/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>자격증</b><span>안전·전기·소방 등 6개 분야 자격 정보</span></span><span class="arr">›</span></a>
@@ -318,7 +324,7 @@
 
 <!-- CTA -->
 <section id="consult"><div class="wrap">
-  <div class="memo"><b>⑥ 마지막 상담 유도 + 신뢰 정보</b> · 페이지 끝에서 한 번 더 상담으로 연결하고, 민간 서비스 고지로 공공기관 오해를 막습니다.</div>
+  
   <div class="cta">
     <div><h2>지금 내 조건으로 가능한지, 무료로 확인해 보세요</h2><p>응시자격 진단부터 학점 설계, 특강 안내까지 한 번의 상담으로</p></div>
     <div class="acts"><a class="btn btn-accent" href="./consult/?from=home-cta">내 응시자격 무료로 확인하기</a><a class="btn btn-ghost" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡으로 바로 물어보기</a></div>
@@ -331,7 +337,7 @@
 </div></section>
 
 <footer class="site-footer"><div class="wrap">
-  <div class="memo"><b>⑨ 푸터</b> · 모든 페이지에 전체 자격 목록을 일반 텍스트 링크로 넣어 검색엔진이 모든 종목 페이지를 찾게 합니다.</div>
+  
   <div class="fgrid">
 <div><h5>안전</h5><a href="./certs/industrial-safety-engineer/">산업안전기사</a><a href="./certs/industrial-safety-industrial-engineer/">산업안전산업기사</a><a href="./certs/construction-safety-engineer/">건설안전기사</a><a href="./certs/construction-safety-industrial-engineer/">건설안전산업기사</a></div>
 <div><h5>전기</h5><a href="./certs/electrical-engineer/">전기기사</a><a href="./certs/electrical-industrial-engineer/">전기산업기사</a><a href="./certs/electrical-construction-engineer/">전기공사기사</a><a href="./certs/electrical-construction-industrial-engineer/">전기공사산업기사</a></div>

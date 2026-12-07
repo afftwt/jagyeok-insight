@@ -66,6 +66,8 @@ const asOf = (stats.fetchedAt || new Date().toISOString()).slice(0, 10);
 const FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// 모든 페이지 상단 오른쪽의 카카오톡 문의 버튼 (휴대폰 폭에서는 하단 고정 바가 대신하므로 CSS 로 숨김)
+const HDR_KAKAO = `<a class="btn btn-kakao hdr-kakao" href="${esc(cfg.site.kakaoChat || '#')}" target="_blank" rel="noopener">카카오톡 문의</a>`;
 const fmt = n => Number(n).toLocaleString('ko-KR');
 const avg = a => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1);
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
@@ -236,7 +238,7 @@ ${FONT}
 <link rel="stylesheet" href="${R}assets/hub.css">
 ${FOOTER_CSS(R)}
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'certs')}<div class="headercta"><a class="btn btn-line" href="#" aria-disabled="true" onclick="return false">일정 알림</a><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'certs')}<div class="headercta">${HDR_KAKAO}<a class="btn btn-line" href="#" aria-disabled="true" onclick="return false">일정 알림</a><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap"><div class="crumb"><a href="${R}">홈</a> › 자격증</div><h1>국가기술자격증 한눈에 보기</h1><p>안전·전기·소방부터 정보통신·위험물·농림까지, 분야별 자격증 정보를 확인하세요.</p>
 <div class="categories" id="categories">${cfg.fields.map((f, i) => `<button class="category" data-i="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 24 24" fill="none" stroke="${f.color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${f.icon}</svg><strong>${f.name} 분야</strong><small>${cfg.certs.filter(c => c.field === f.id).length}개 자격증 →</small></button>`).join('')}</div></div></section>
 <div class="tabbar"><div class="wrap tabs" role="tablist" aria-label="자격증 분야" id="tabs">${cfg.fields.map((f, i) => `<button role="tab" id="tab-${f.id}" aria-controls="panel-${f.id}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-i="${i}">${f.name}</button>`).join('')}</div></div>
@@ -367,7 +369,7 @@ ${FOOTER_CSS(R)}
 <header><div class="wrap">
   <a class="logo" href="${R}">${LOGO(R)}</a>
   ${GNB(R, 'certs', c.slug)}
-  <div class="hdr-cta"><a class="btn btn-accent" href="${R}consult/?cert=${encodeURIComponent(c.name)}&from=cert-header">무료 상담</a></div>
+  <div class="hdr-cta">${HDR_KAKAO}<a class="btn btn-accent" href="${R}consult/?cert=${encodeURIComponent(c.name)}&from=cert-header">무료 상담</a></div>
 </div></header>
 
 <div class="top"><div class="wrap">
@@ -479,7 +481,7 @@ ${FONT}
 ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/elig.css">
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'eligibility')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'eligibility')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap">
   <div class="memo"><b>응시자격 페이지</b> · ${ready ? '검수 완료 → 검색 노출(index).' : '검수 전이라 noindex 상태입니다. 아래 항목을 팀에서 확인한 뒤 data/certs.json 의 site.eligibilityReady 를 true 로 바꾸면 검색에 노출됩니다.'}<br>확인할 것: ${review}</div>
   <div class="crumb"><a href="${R}">홈</a> › 응시자격</div>
@@ -586,7 +588,7 @@ ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/elig.css">
 <link rel="stylesheet" href="${R}assets/appoint.css">
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'appointment')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'appointment')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap">
   <div class="memo"><b>선임 기준 페이지</b> · ${ready ? '검수 완료 → 검색 노출(index).' : '검수 전이라 noindex 상태입니다. 아래 항목을 확인한 뒤 data/certs.json 의 site.appointReady 를 true 로 바꾸면 검색에 노출됩니다.'}<br>확인할 것: ${review}</div>
   <div class="crumb"><a href="${R}">홈</a> › 선임 기준</div>
@@ -745,7 +747,7 @@ ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/elig.css">
 <link rel="stylesheet" href="${R}assets/schedule.css">
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'schedule')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'schedule')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap">
   <div class="memo"><b>시험일정 페이지</b> · data/schedule.json(공공데이터포털 국가자격 시험일정 API)로 자동 생성. node collect.mjs → node build.mjs 로 갱신하면 새 회차가 자동으로 추가됩니다. 상태 배지(완료·진행 중·D-day)는 방문자 기기의 오늘 날짜로 계산돼요.</div>
   <div class="crumb"><a href="${R}">홈</a> › 시험일정</div>
@@ -846,7 +848,7 @@ ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/appoint.css">
 <style>.job-card h2{display:flex;align-items:center;gap:10px}.job-card .dot{width:12px;height:12px}.job-card .certs{font-size:14px;color:var(--muted);margin:0 0 14px}.job-card .certs a{text-decoration:underline}.job-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.job-cols h3{font-size:15.5px;margin:0 0 8px;color:var(--field)}.job-cols ul{margin:0 0 6px;padding-left:20px;font-size:14.5px;color:#384054}.job-cols li{margin:4px 0}.job-cols p{font-size:14.5px;color:#384054;margin:0 0 14px}.job-cols p a{text-decoration:underline;font-weight:700}.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}.pay div{background:#f3f5f9;border-radius:10px;padding:10px 12px}.pay div.mid{background:var(--field-soft);outline:1px solid var(--field)}.pay span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}.pay b{font-size:17px;color:var(--ink,#1b1f29)}.pay .mid b{color:var(--field)}.pay-answer{margin:0 0 10px!important}.pay-src{font-size:12.5px!important;color:var(--muted)!important;margin:0!important}.pending-pay{border:1px dashed #cfd5e0;border-radius:10px;padding:10px 12px;background:#fafbfc;color:var(--muted)!important;font-size:13.5px!important}@media(max-width:960px){.job-cols{grid-template-columns:1fr}}</style>
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'jobs')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'jobs')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap">
   <div class="memo"><b>취업·연봉 페이지</b> · ${ready ? '검수 완료 → 검색 노출(index).' : '연봉 수치 추가와 검수 전이라 noindex 상태입니다. data/certs.json 의 site.jobsReady 를 true 로 바꾸면 검색에 노출됩니다.'}<br>확인할 것: ${review}</div>
   <div class="crumb"><a href="${R}">홈</a> › 취업·연봉</div>
@@ -935,7 +937,7 @@ ${FOOTER_CSS(R)}
 @media(max-width:960px){.cl-grid,.cl-steps{grid-template-columns:1fr}.cl-hero h1{font-size:27px}}
 </style>
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta"><a class="btn" href="#cf">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="#cf">무료 상담</a></div></div></header>
 <section class="cl-hero"><div class="wrap cl-grid">
   <div>
     <div class="memo"><b>상담 신청 랜딩</b> · 사이트의 모든 "무료 상담" 버튼이 이 페이지로 연결됩니다. 어느 버튼에서 왔는지는 주소의 ?from= 값으로 시트의 "신청 페이지" 칸에 남아요. 검색 노출은 하지 않아요(noindex).</div>
@@ -994,7 +996,7 @@ ${siteFooter(R)}
 // 3-0f) 자격 칼럼 (목록 + 글) ----------------------------------------------
 {
   const certName = s => certBySlug(s)?.name;
-  const navCols = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'columns')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
+  const navCols = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'columns')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
   const headCommon = R => `${FONT}\n<link rel="stylesheet" href="${R}assets/hub.css">\n${FOOTER_CSS(R)}\n<link rel="stylesheet" href="${R}assets/elig.css">\n<link rel="stylesheet" href="${R}assets/columns.css">`;
   const card = (R, x) => `<a class="col-card" href="${R}columns/${x.slug}/">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : `<div class="ph"><span>${esc(x.title)}</span></div>`}<div class="in">${x.certs.length ? `<div class="chips">${x.certs.map(certName).filter(Boolean).slice(0, 3).map(n => `<span class="chip">${n}</span>`).join('')}</div>` : ''}<h2>${esc(x.title)}</h2><p>${esc(x.description || '')}</p><span class="meta">${x.date} · ${esc(x.author || '자격 인사이트 편집팀')}</span></div></a>`;
 
@@ -1197,7 +1199,7 @@ addEventListener('scroll',on,{passive:true});on();})();
 // 행정절차·개강반 안내 등 수시 공지. 관리자 화면(Pages CMS)의 "공지사항"에서 쓰면 GitHub Action이 다시 빌드합니다.
 {
   const headCommon = R => `${FONT}\n<link rel="stylesheet" href="${R}assets/hub.css">\n${FOOTER_CSS(R)}\n<link rel="stylesheet" href="${R}assets/elig.css">\n<link rel="stylesheet" href="${R}assets/columns.css">\n<link rel="stylesheet" href="${R}assets/notices.css">`;
-  const header = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'notices')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
+  const header = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'notices')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
   const plainOf = md => String(md || '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)|[#>*_`|]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
   const descOf = x => x.description || plainOf(x.body).slice(0, 110);
   const catCls = c => ({ '공지': 'c0', '행정절차': 'c1', '개강반 안내': 'c2', '이벤트': 'c3' }[c] || 'c0');
@@ -1292,7 +1294,7 @@ ${siteFooter(R)}
 // 실제 학습자에게 게시 동의를 받은 후기만 올립니다. 관리자 화면(Pages CMS)의 "학습자 후기"에서 "게시 동의 받음"을 켜야 사이트에 나와요.
 {
   const headCommon = R => `${FONT}\n<link rel="stylesheet" href="${R}assets/hub.css">\n${FOOTER_CSS(R)}\n<link rel="stylesheet" href="${R}assets/elig.css">\n<link rel="stylesheet" href="${R}assets/columns.css">\n<link rel="stylesheet" href="${R}assets/notices.css">\n<link rel="stylesheet" href="${R}assets/reviews.css">`;
-  const header = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'reviews')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
+  const header = R => `<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'reviews')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>`;
   const plainOf = md => String(md || '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)|[#>*_`|]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
   const certOf = x => certBySlug(x.cert);
   const fieldOf = x => certOf(x) && field(certOf(x).field);
@@ -1405,7 +1407,7 @@ ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/elig.css">
 <style>.dp-principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dp-principles div{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.dp-principles b{display:block;font-size:15.5px;margin-bottom:4px;color:var(--navy)}.dp-principles span{font-size:13.5px;color:var(--muted);line-height:1.6}.el-table td:first-child{font-weight:700;color:#1b1f29}.el-sec ul{margin:0;padding-left:20px;font-size:14.5px;color:#384054}.el-sec li{margin:6px 0;line-height:1.7}.el-sec p{font-size:14.5px;color:#384054;line-height:1.75}@media(max-width:960px){.dp-principles{grid-template-columns:1fr 1fr}.el-table{display:block;overflow-x:auto}}@media(max-width:600px){.dp-principles{grid-template-columns:1fr}}</style>
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap">
   <div class="crumb"><a href="${R}">홈</a> › 데이터 정책</div>
   <h1>데이터 정책</h1>
@@ -1525,7 +1527,7 @@ html.bc-export .bc{border-radius:0;box-shadow:none;width:760px;height:422px;aspe
 @media(max-width:700px){.bc{grid-template-columns:1fr;aspect-ratio:auto}.bc::before{left:0;right:0;top:auto;bottom:auto;width:auto;height:6px}.bc-photo img{aspect-ratio:4/3;object-position:center 22%}.bc-photo{position:relative}.bc::before{top:calc((100vw - 40px) * .75)}.bc-main{padding:22px 22px 18px}.bc-name{margin-top:14px}.bc-intro{-webkit-line-clamp:unset}.bc-foot{flex-direction:column;gap:2px;margin-top:14px}.mg-how{grid-template-columns:1fr}.bc-actions .btn{width:100%}}
 </style>
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'managers')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, 'managers')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap">
   <div class="crumb"><a href="${R}">홈</a> › 담당 멘토</div>
   <h1>담당 멘토 소개</h1>
@@ -1589,7 +1591,7 @@ ${FONT}
 ${FOOTER_CSS(R)}
 <style>.pv-wrap{max-width:860px}.pv-lead{font-size:15.5px;color:#384054}.pv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:14px 0}.pv h2{font-size:18px;margin:0 0 10px}.pv p,.pv li{font-size:14.5px;color:#384054}.pv ul{padding-left:20px;margin:6px 0}.pv table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.pv th,.pv td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.pv th{background:#f3f5f9;width:32%;font-weight:700;color:#384054}.pv a{text-decoration:underline}</style>
 </head><body>
-<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta"><a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap pv-wrap"><div class="crumb"><a href="${R}">홈</a> › 개인정보처리방침</div><h1>개인정보처리방침</h1><p>시행일 ${esc(BIZ.privacyEffective)}</p></div></section>
 <main class="wrap pv-wrap">
 ${body}

@@ -4,7 +4,7 @@
   "type": "module",
   "description": "자격 인사이트 사이트 생성기",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs --release",
     "collect": "node collect.mjs"
   },
   "dependencies": {

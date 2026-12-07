@@ -69,6 +69,10 @@
   .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
   .hero .proof{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0;font-size:14px;color:#c9d2e8}
   .hero .proof b{color:#fff}
+  .hero .voice{margin:16px 0 0;padding:12px 16px;border-left:3px solid #ffb27f;background:rgba(255,255,255,.08);border-radius:0 10px 10px 0}
+  .hero .voice blockquote{margin:0;font-size:15px;line-height:1.55;color:#fff}
+  .hero .voice figcaption{margin-top:6px;font-size:13px;color:#c9d2e8}
+  .hdr-kakao{font-size:14px;padding:9px 14px}
   .quick{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
   .quick h3{margin:0 0 2px;font-size:19px}
   .quick .qs{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
@@ -179,6 +183,7 @@
   {{GNB}}
   <div class="hdr-cta">
     <a class="btn btn-line" href="#schedule">일정 알림</a>
+    <a class="btn btn-kakao hdr-kakao" href="{{KAKAO}}" target="_blank" rel="noopener">카카오톡 문의</a>
     <a class="btn btn-accent" href="{{ROOT}}consult/?from=header">무료 상담</a>
   </div>
 </div></header>
@@ -206,7 +211,8 @@
         <a class="btn btn-accent btn-lg" href="{{ROOT}}consult/?from=home-hero">내 응시자격 무료로 확인하기</a>
         <a class="btn btn-ghost btn-lg" href="{{KAKAO}}" target="_blank" rel="noopener">카카오톡으로 바로 물어보기</a>
       </div>
-      <p class="proof"><b>누적 상담 63,792명</b><span>상담 무료</span><span>1:1 담당 멘토</span></p>
+      <p class="proof"><b>누적 상담 63,792명</b><span>멘토 3명이 7~8년간 직접 상담</span><span>상담 무료</span></p>
+      <figure class="voice"><blockquote>“그때마다 카톡으로 물어보면 자세하게 알려주셔서 정말 편하게 진행했던 것 같아요”</blockquote><figcaption>고졸에서 학사까지 마친 학습자 후기</figcaption></figure>
     </div>
     <form class="quick" id="apply" onsubmit="return applyForm(event)">
       <div class="fields">
