@@ -111,7 +111,6 @@
 
 /* ---------- 목록 페이지 (2차 디자인) ---------- */
 .col-hero{padding:30px 0 42px!important;position:relative;overflow:hidden}
-.col-hero::after{content:"";position:absolute;right:-80px;top:-90px;width:320px;height:320px;border-radius:50%;border:44px solid rgba(242,107,29,.18);pointer-events:none}
 .col-hero-in{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:end;margin-top:14px;position:relative;z-index:1}
 .col-hero .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:#ffb27f;background:rgba(242,107,29,.14);border-radius:999px;padding:4px 12px}
 .col-hero h1{font-size:38px;letter-spacing:-1px;margin:12px 0 8px}
