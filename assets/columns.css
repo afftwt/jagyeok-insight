@@ -88,6 +88,11 @@
 .art-cover{width:100%;border-radius:18px;aspect-ratio:16/9;object-fit:cover;margin-bottom:18px}
 .art-author{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0;font-size:14px;color:#384054}
 .art-author b{display:block;color:#1b1f29;font-size:15.5px;margin-bottom:2px}
+.art-author .aa-text{flex:1;min-width:0}
+.art-author b a{color:inherit}
+.art-author b a:hover{text-decoration:underline;text-underline-offset:3px}
+.art-author .aa-cta{flex:none;font-size:14px;padding:10px 16px;white-space:nowrap}
+@media(max-width:600px){.art-author.has-cta{flex-wrap:wrap}.art-author.has-cta .aa-text{flex:1 1 calc(100% - 72px)}.art-author .aa-cta{width:100%}}
 .art-author i{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff9a5c);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:18px;flex:none}
 .art-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .art-rel a{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:block;background:#fff}
