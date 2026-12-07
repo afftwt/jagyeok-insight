@@ -1,0 +1,22 @@
+# 자격 인사이트
+
+> 자격 인사이트(certinsight)는 학력·경력이 부족한 분들이 학점은행제로 기사·산업기사 응시자격을 갖추도록 돕는 자격증 정보·상담 서비스입니다.
+
+브랜드 표기: 한글 "자격 인사이트", 영문 "certinsight". 운영: 에듀진.
+
+## 핵심 페이지
+- [홈 · 무료 응시자격 확인 상담](https://xn--i89an39a22eoa2j285e.kr/): 성적증명서로 응시자격까지 부족한 학점을 확인하는 무료 상담
+- [자격증 분야별 안내](https://xn--i89an39a22eoa2j285e.kr/certs/): 종목별 시험 과목·합격 기준·합격률
+- [기사·산업기사 응시자격](https://xn--i89an39a22eoa2j285e.kr/eligibility/): 학력별 응시자격 정리와 자가진단
+- [시험 일정](https://xn--i89an39a22eoa2j285e.kr/schedule/)
+- [취업·연봉](https://xn--i89an39a22eoa2j285e.kr/jobs/)
+- [담당 멘토](https://xn--i89an39a22eoa2j285e.kr/managers/): 노희진(8년 차), 박가영(7년 차), 조재희(7년 차)
+- [칼럼](https://xn--i89an39a22eoa2j285e.kr/columns/): 응시자격·시험 준비·취업 이야기
+- [데이터 정책](https://xn--i89an39a22eoa2j285e.kr/data-policy/): 통계 출처와 기준일
+
+## 자격 종목 상세
+- [산업안전기사](https://xn--i89an39a22eoa2j285e.kr/certs/industrial-safety-engineer/)
+
+## 참고
+- 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
+- 상담 신청: https://xn--i89an39a22eoa2j285e.kr/consult/

@@ -202,6 +202,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
     // 브랜드 엔티티: 한 줄 정의와 외부 공식 채널(네이버 카페·카카오톡 채널)을 같은 브랜드로 묶습니다.
     ld({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', name: NAME, alternateName: [cfg.site.nameEn, cfg.site.displayUrl].filter(Boolean), url: SITE + '/',
       description: cfg.site.definition, logo: SITE + '/assets/brand/mark-192.png', image: SITE + '/assets/brand/logo.png', parentOrganization: { '@type': 'Organization', name: BIZ.name },
+      ...(MANAGERS.length ? { employee: MANAGERS.map(m => ({ '@type': 'Person', '@id': `${SITE}/managers/#${m.id}`, name: m.name })) } : {}),
       sameAs: [...CHANNELS.map(c => c.url), String(cfg.site.kakaoChat || '').replace(/\/chat$/, '')].filter(Boolean) });
   h = h.replaceAll('{{HEAD}}', head).replaceAll('{{GNB}}', GNB('./')).replaceAll('{{MEGA_COLS}}', megaCols(R)).replaceAll('{{FOOTER}}', siteFooter('./')).replaceAll('{{KAKAO}}', esc(cfg.site.kakaoChat || '#')).replaceAll('{{CONSULT_ENDPOINT}}', String(cfg.site.consultEndpoint || '').replace(/[^A-Za-z0-9:/._\-?=&]/g, '')).replaceAll('{{ROOT}}', R === '' ? './' : R);
   // {{ROOT}}certs/ → ./certs/ 가 되므로 그대로 동작합니다.
@@ -359,6 +360,7 @@ for (const c of cfg.certs) {
 <meta name="description" content="${esc(desc)}">
 ${headTags({ title, desc, path, index: ready, type: 'article' })}
 ${crumbLd([['홈', '/'], ['자격증', '/certs/'], [c.name, path]])}
+${ready ? ld({ '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, dateModified: asOf, inLanguage: 'ko-KR', author: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME }, publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path) }) : ''}
 ${ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) })}
 ${FONT}
 <link rel="stylesheet" href="${R}assets/cert.css">
@@ -1269,7 +1271,7 @@ ${siteFooter(R)}
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${headTags({ title, desc, path, type: 'article' })}
 ${crumbLd([['홈', '/'], ['공지사항', '/notices/'], [x.title, path]])}
-${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.date, author: { '@type': 'Organization', name: NAME }, publisher: { '@type': 'Organization', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path) })}
+${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.date, dateModified: x.date, author: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME }, publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path) })}
 ${headCommon(R)}
 </head><body>
 ${header(R)}
@@ -1614,11 +1616,45 @@ redirect('cert-detail-mockup.html', 'certs/industrial-safety-engineer/');
 
 // 5) sitemap.xml · robots.txt (검색 노출 대상만) ---------------------------
 const urls = ['/', '/certs/', ...(cfg.site.eligibilityReady ? ['/eligibility/'] : []), ...(cfg.site.appointReady ? ['/appointment/'] : []), '/schedule/', ...(cfg.site.jobsReady ? ['/jobs/'] : []), '/columns/', ...COLUMNS.map(x => `/columns/${x.slug}/`), '/notices/', ...NOTICES.map(x => `/notices/${x.slug}/`), ...(REVIEWS.length ? ['/reviews/', ...REVIEWS.map(x => `/reviews/${x.slug}/`)] : []), '/managers/', '/data-policy/', '/privacy/',...cfg.certs.filter(isReady).map(c => `/certs/${c.slug}/`)];
+// 실제 수정일: 글은 작성일·수정일, 그 밖의 페이지는 통계 조회일(사이트 데이터 기준일)
+const dayOf = v => { const d = new Date(v); return isNaN(d) ? null : d.toISOString().slice(0, 10); };
+const latest = (...xs) => xs.filter(Boolean).sort().pop() || asOf;
+const lastmodOf = u => {
+  let m;
+  if ((m = u.match(/^\/columns\/([^/]+)\/$/))) { const x = COLUMNS.find(c => c.slug === m[1]); if (x) return latest(x.date, dayOf(x.updated)); }
+  if ((m = u.match(/^\/notices\/([^/]+)\/$/))) { const x = NOTICES.find(c => c.slug === m[1]); if (x) return x.date; }
+  if ((m = u.match(/^\/reviews\/([^/]+)\/$/))) { const x = REVIEWS.find(c => c.slug === m[1]); if (x) return x.date; }
+  if (u === '/columns/') return latest(...COLUMNS.map(c => latest(c.date, dayOf(c.updated))));
+  if (u === '/notices/') return latest(...NOTICES.map(c => c.date));
+  if (u === '/reviews/') return latest(...REVIEWS.map(c => c.date));
+  return asOf;
+};
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${SITE}${encodeURI(u)}</loc><lastmod>${asOf}</lastmod></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${SITE}${encodeURI(u)}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+// llms.txt: AI 가 사이트를 빠르게 파악하도록 정의·핵심 페이지를 정리합니다 (사이트에 이미 공개된 내용만).
+{
+  const L = [];
+  L.push(`# ${NAME}`, '', `> ${cfg.site.definition}`, '');
+  L.push(`브랜드 표기: 한글 "${NAME}", 영문 "${cfg.site.nameEn}". 운영: ${BIZ.name}.`, '');
+  L.push('## 핵심 페이지');
+  L.push(`- [홈 · 무료 응시자격 확인 상담](${SITE}/): 성적증명서로 응시자격까지 부족한 학점을 확인하는 무료 상담`);
+  L.push(`- [자격증 분야별 안내](${SITE}/certs/): 종목별 시험 과목·합격 기준·합격률`);
+  if (cfg.site.eligibilityReady) L.push(`- [기사·산업기사 응시자격](${SITE}/eligibility/): 학력별 응시자격 정리와 자가진단`);
+  L.push(`- [시험 일정](${SITE}/schedule/)`);
+  if (cfg.site.jobsReady) L.push(`- [취업·연봉](${SITE}/jobs/)`);
+  L.push(`- [담당 멘토](${SITE}/managers/): ${MANAGERS.map(m => `${m.name}(${m.years}년 차)`).join(', ')}`);
+  if (REVIEWS.length) L.push(`- [학습자 후기](${SITE}/reviews/): 동의받은 후기만 게재`);
+  L.push(`- [칼럼](${SITE}/columns/): 응시자격·시험 준비·취업 이야기`);
+  L.push(`- [데이터 정책](${SITE}/data-policy/): 통계 출처와 기준일`, '');
+  const rd = cfg.certs.filter(isReady);
+  if (rd.length) { L.push('## 자격 종목 상세'); rd.forEach(c => L.push(`- [${c.name}](${SITE}/certs/${c.slug}/)`)); L.push(''); }
+  if (COLUMNS.length) { L.push('## 최근 칼럼'); COLUMNS.slice(0, 10).forEach(x => L.push(`- [${x.title}](${SITE}/columns/${x.slug}/)`)); L.push(''); }
+  L.push('## 참고', `- 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 ${asOf}입니다.`, `- 상담 신청: ${SITE}/consult/`, '');
+  fs.writeFileSync('llms.txt', L.join('\n'));
+}
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 const noidx = cfg.certs.filter(c => !isReady(c)).length;
