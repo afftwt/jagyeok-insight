@@ -1154,7 +1154,7 @@ ${navCols(R)}
   ${rel.length ? `<div class="chips" style="margin-top:16px">${rel.map(c => `<a class="chip" href="${R}certs/${c.slug}/">${c.name}</a>`).join('')}</div>` : ''}
   <h1>${esc(x.title)}</h1>
   ${x.description ? `<p class="dek">${esc(x.description)}</p>` : ''}
-  <div class="art-meta"><i>${esc(author.slice(0, 1))}</i><b>${esc(author)}</b><span class="dot"></span><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>
+  <div class="art-meta"><b>${esc(author)}</b><span class="dot"></span><span>${x.date}${x.updated ? ` (수정 ${new Date(x.updated).toISOString().slice(0, 10)})` : ''}</span><span class="dot"></span><span>${minutes}분 읽기</span></div>
 </div></section>
 <main class="wrap">
   <div class="art-layout">
