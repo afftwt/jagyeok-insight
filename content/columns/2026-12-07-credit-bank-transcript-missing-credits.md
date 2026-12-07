@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 가진 자격증이 학점이 되는지, 하나씩 같이 확인해 봐요!
 category:
   - 학점은행제
-draft: true
+draft: false
 certs: []
 ---
 :::answer 결론
