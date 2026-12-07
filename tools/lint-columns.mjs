@@ -44,6 +44,7 @@ for (const f of files) {
   const CATS = ['학점은행제'];
   for (const k of [].concat(meta.category || [])) if (!CATS.includes(k)) add(`카테고리 "${k}" 는 쓸 수 없습니다 (${CATS.join(', ')} 중에서 고르세요)`);
   if (![].concat(meta.certs || []).length && ![].concat(meta.category || []).length) add('관련 자격이 없는 글은 카테고리(학점은행제)를 지정해야 칼럼 목록에서 분류됩니다');
+  if (body.includes('학점은행제') && ![].concat(meta.category || []).includes('학점은행제')) add('본문에 학점은행제 내용이 있으면 카테고리에 "학점은행제"를 추가해야 합니다 (종목 글도 마찬가지입니다)');
   if (meta.summary) add('3줄 요약(summary)은 직답 블록과 겹칩니다. 새 형식에서는 비워 두세요', false);
 
   // 블록 구조

@@ -10,6 +10,8 @@ author: 박가영 멘토
 mentorNote: 꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요!
 certs:
   - information-processing-engineer
+category:
+  - 학점은행제
 draft: false
 ---
 :::answer 결론

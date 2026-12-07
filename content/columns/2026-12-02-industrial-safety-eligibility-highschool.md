@@ -7,6 +7,8 @@ author: 노희진 멘토
 certs:
   - industrial-safety-engineer
   - industrial-safety-industrial-engineer
+category:
+  - 학점은행제
 draft: false
 ---
 
