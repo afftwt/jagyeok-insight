@@ -1196,7 +1196,7 @@ addEventListener('scroll',on,{passive:true});on();})();
         { name: 'title', label: '제목', type: 'string', required: true, description: '검색 결과에 나오는 제목이에요. 30~40자 안에서 핵심 검색어를 앞에 두세요.' },
         { name: 'slug', label: '주소(영문)', type: 'string', required: true, pattern: { regex: '^[a-z0-9-]+$', message: '영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요' }, description: '예: industrial-safety-eligibility-highschool → 자격인사이트.kr/columns/industrial-safety-eligibility-highschool/' },
         { name: 'description', label: '요약(검색 설명)', type: 'text', required: true, description: '검색 결과 제목 아래에 나오는 2문장 요약이에요. 80~120자를 권장해요.' },
-        { name: 'summary', label: '3줄 요약', type: 'text', description: '본문 위 요약 상자에 나와요. 한 줄에 한 문장씩, 2~4줄로 적어 주세요. AI 검색이 인용하기 좋은 핵심 문장이에요.' },
+        { name: 'summary', label: '3줄 요약', type: 'text', description: '새 형식(:::answer 직답 블록)으로 쓰는 글은 비워 두세요. 직답 블록과 내용이 겹쳐요. 예전 형식 글에만 써요.' },
         { name: 'date', label: '발행일', type: 'date', required: true },
         { name: 'updated', label: '수정일', type: 'date', description: '내용을 크게 고쳤을 때만 넣어 주세요.' },
         { name: 'author', label: '작성자', type: 'select', required: true, default: '자격 인사이트 편집팀', options: { values: [...MANAGERS.map(m => `${m.name} 멘토`), '자격 인사이트 편집팀'] }, description: '멘토를 고르면 글 아래에 멘토 명함이 붙고, 멘토 소개 페이지에도 이 글이 연결돼요.' },
@@ -1204,7 +1204,7 @@ addEventListener('scroll',on,{passive:true});on();})();
         { name: 'certs', label: '관련 자격', type: 'select', options: { multiple: true, values: cfg.certs.map(c => ({ value: c.slug, label: c.name })) }, description: '고른 자격의 상세 페이지에 이 칼럼이 함께 나와요.' },
         { name: 'cover', label: '대표 이미지', type: 'image', description: '가로형(16:9)을 권장해요. 없으면 제목 카드가 자동으로 만들어져요.' },
         { name: 'draft', label: '임시저장(사이트에 안 보이게)', type: 'boolean', default: true },
-        { name: 'body', label: '본문', type: 'rich-text', required: true },
+        { name: 'body', label: '본문 (마크다운)', type: 'code', options: { language: 'markdown' }, required: true, description: '칼럼 작성 프롬프트(tools/column-prompt.md)로 만든 마크다운을 그대로 붙여 넣으세요. :::answer 같은 블록이 깨지지 않도록 이 칸은 마크다운 입력입니다.' },
       ],
     }, {
       name: 'notices', label: '공지사항', type: 'collection', path: 'content/notices',

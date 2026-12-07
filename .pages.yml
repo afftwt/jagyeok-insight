@@ -43,7 +43,7 @@ content:
       - name: summary
         label: 3줄 요약
         type: text
-        description: 본문 위 요약 상자에 나와요. 한 줄에 한 문장씩, 2~4줄로 적어 주세요. AI 검색이 인용하기 좋은 핵심 문장이에요.
+        description: 새 형식(:::answer 직답 블록)으로 쓰는 글은 비워 두세요. 직답 블록과 내용이 겹쳐요. 예전 형식 글에만 써요.
       - name: date
         label: 발행일
         type: date
@@ -118,9 +118,13 @@ content:
         type: boolean
         default: true
       - name: body
-        label: 본문
-        type: rich-text
+        label: 본문 (마크다운)
+        type: code
+        options:
+          language: markdown
         required: true
+        description: 칼럼 작성 프롬프트(tools/column-prompt.md)로 만든 마크다운을 그대로 붙여 넣으세요. :::answer
+          같은 블록이 깨지지 않도록 이 칸은 마크다운 입력입니다.
   - name: notices
     label: 공지사항
     type: collection
