@@ -12,7 +12,8 @@ certs:
   - fire-protection-engineer-mechanical
   - fire-protection-engineer-electrical
 draft: false
-category: []
+category:
+  - 학점은행제
 ---
 :::answer 결론
 소방설비기사를 처음 준비한다면 전기분야를 먼저 공부하고 기계분야로 확장하는 순서를 추천합니다. 다만 기계공학이나 건축설비 관련 지식이 있다면 기계분야부터 시작하는 것도 좋은 방법입니다. 자신의 전공과 실무 경험, 취업 목표에 맞춰 취득 순서를 결정하는 것이 중요합니다.
