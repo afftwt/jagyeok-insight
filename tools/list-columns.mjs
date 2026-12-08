@@ -17,7 +17,7 @@ const rows = (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.endsWith('.
   try { meta = (m && YAML.parse(m[1])) || {}; } catch { /* 형식 오류는 칼럼 검사에서 알려 줍니다 */ }
   return {
     date: iso(meta.date), updated: iso(meta.updated), draft: meta.draft === true, author: meta.author || '',
-    certs: [...[].concat(meta.certs || []).map(c => certName[c] || c), ...[].concat(meta.category || [])].join(', '),
+    certs: [...[].concat(meta.certs || []).map(c => certName[c] || c), ...new Set([].concat(meta.category || []).concat(raw.slice(m ? m[0].length : 0).includes('학점은행제') ? ['학점은행제'] : []))].join(', '),
     title: meta.title || f, slug: meta.slug || '', description: meta.description || '',
   };
 }).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

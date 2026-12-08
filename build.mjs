@@ -24,7 +24,7 @@ const COLUMNS = (fs.existsSync('content/columns') ? fs.readdirSync('content/colu
     const slug = String(meta.slug || f.replace(/\.md$/, '')).trim().toLowerCase().replace(/[^a-z0-9가-힣-]+/g, '-').replace(/^-+|-+$/g, '');
     const d = meta.date ? new Date(meta.date) : fs.statSync(`content/columns/${f}`).mtime;
     const date = isNaN(d) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
-    return { ...meta, slug, file: f, date, body: m ? m[2] : raw, certs: [].concat(meta.certs || []).filter(Boolean), category: [].concat(meta.category || []).filter(Boolean) };
+    return { ...meta, slug, file: f, date, body: m ? m[2] : raw, certs: [].concat(meta.certs || []).filter(Boolean), category: [...new Set([].concat(meta.category || []).filter(Boolean).concat((m ? m[2] : raw).includes('학점은행제') ? ['학점은행제'] : []))] };
   })
   .filter(c => c.title && (!c.draft || process.env.INCLUDE_DRAFTS))
   .sort((a, b) => b.date.localeCompare(a.date));
