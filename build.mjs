@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { marked } from 'marked';
 import YAML from 'yaml';
+import { makeColumnImages } from './tools/column-images.mjs';
 
 const RELEASE = process.argv.includes('--release');
 const cfg = JSON.parse(fs.readFileSync('data/certs.json', 'utf8'));
@@ -1140,13 +1141,14 @@ ${siteFooter(R)}
     const author = x.author || '자격 인사이트 편집팀';
     const mg = managerOf(author);
     const firstCert = rel[0];
+    const img = makeColumnImages({ slug: x.slug, title: x.title, tags: colChips(x), mentor: mg });
     const consultHref = `${R}consult/?${firstCert ? `cert=${encodeURIComponent(firstCert.name)}&` : ''}from=column`;
     const authorCard = mg ? `<div class="art-author has-cta"><a class="aa-photo" href="${R}managers/#${mg.id}" aria-label="${esc(mg.name)} 멘토 소개"><img src="${R}assets/managers/${mg.id}-160.webp" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none"></a><div class="aa-text"><b><a href="${R}managers/#${mg.id}">${esc(mg.name)} 멘토</a> <span style="font-weight:600;color:var(--muted);font-size:13.5px">· ${esc(mg.title)} ${mg.years}년 차</span></b>${x.mentorNote ? `<p class="aa-note">“${esc(x.mentorNote)}”</p>` : esc(mg.intro)}</div><a class="btn aa-cta" href="${R}consult/?manager=${encodeURIComponent(mg.name)}${firstCert ? `&cert=${encodeURIComponent(firstCert.name)}` : ''}&from=column-author">이 멘토에게 상담 받기</a></div>` : `<div class="art-author"><i>${esc(author.slice(0, 1))}</i><div><b>${esc(author)}</b>${esc(x.authorBio || '자격 인사이트 상담팀 · 응시자격 설계와 시험 준비를 상담합니다.')}</div></div>`;
     const tocLinks = tocItems.map(t => `<a href="#${t.id}">${t.text}</a>`).join('');
     write(`columns/${x.slug}/index.html`, `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-${headTags({ title, desc, path, type: 'article', image: x.cover ? (x.cover.startsWith('http') ? x.cover : SITE + x.cover) : undefined })}
+${headTags({ title, desc, path, type: 'article', image: x.cover ? (x.cover.startsWith('http') ? x.cover : SITE + x.cover) : (img ? `${SITE}${img.og}?v=${img.v}` : undefined) })}
 ${crumbLd([['홈', '/'], ['자격 칼럼', '/columns/'], [x.title, path]])}
 ${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.date, dateModified: x.updated ? new Date(x.updated).toISOString().slice(0, 10) : x.date, author: mg ? { '@type': 'Person', name: mg.name, jobTitle: mg.title, url: `${SITE}/managers/#${mg.id}` } : { '@type': 'Organization', name: author }, publisher: { '@type': 'Organization', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path), ...(x.cover ? { image: x.cover.startsWith('http') ? x.cover : SITE + x.cover } : {}) })}
 ${nb.faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: nb.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : ''}
@@ -1674,23 +1676,26 @@ ${siteFooter(R)}
     const tags = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])].slice(0, 4).map(tagOf).join(' ');
     const head = `[자격 칼럼] ${x.title}`;
     const bodyText = [answerOf(x), '', `전체 내용 보기: ${url}`, ...(tags ? ['', tags] : [])].join('\n');
-    return { i, x, url, head, bodyText };
+    const tagList = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])].slice(0, 3);
+    const img = makeColumnImages({ slug: x.slug, title: x.title, tags: tagList, mentor: managerOf(x.author) });
+    return { i, x, url, head, bodyText, img };
   });
   const card = p => `<section class="kn-card">
   <div class="kn-meta">${p.x.date}${p.x.author ? ` · ${esc(p.x.author)}` : ''} · <a href="${R}columns/${p.x.slug}/" target="_blank" rel="noopener">칼럼 열어 보기</a></div>
   <h2>${esc(p.x.title)}</h2>
-  <div class="kn-row"><label for="t${p.i}">소식 제목</label><button type="button" class="kn-btn" data-copy="#t${p.i}">복사</button></div>
+  ${p.img ? `<div class="kn-img"><img src="${R}assets/og/${p.x.slug}-card.png?v=${p.img.v}" alt="" width="140" height="140" loading="lazy"><div><b>카드형 소식 이미지</b><span>1080×1080 (1:1)</span><a class="kn-btn" href="${R}assets/og/${p.x.slug}-card.png?v=${p.img.v}" download="${p.x.slug}-card.png">이미지 받기</a></div></div>` : ''}
+  <div class="kn-row"><label for="t${p.i}">소식 제목 <small>블로그형에서 사용</small></label><button type="button" class="kn-btn" data-copy="#t${p.i}">복사</button></div>
   <input id="t${p.i}" readonly value="${esc(p.head)}">
   <div class="kn-row"><label for="b${p.i}">본문 <small class="${p.bodyText.length > MAX ? 'over' : ''}">${p.bodyText.length.toLocaleString('ko-KR')} / ${MAX.toLocaleString('ko-KR')}자</small></label><button type="button" class="kn-btn" data-copy="#b${p.i}">복사</button></div>
   <textarea id="b${p.i}" readonly rows="7">${esc(p.bodyText)}</textarea>
-  <div class="kn-row"><label for="l${p.i}">첨부할 링크</label><button type="button" class="kn-btn" data-copy="#l${p.i}">복사</button></div>
+  <div class="kn-row"><label for="l${p.i}">링크</label><button type="button" class="kn-btn" data-copy="#l${p.i}">복사</button></div>
   <input id="l${p.i}" readonly value="${esc(p.url)}">
 </section>`;
   const css = '.kn-wrap{max-width:860px}.kn-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0}.kn-how h2{font-size:17px;margin:0 0 8px}.kn-how ol{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#384054;line-height:1.8}.kn-how p{margin:6px 0 0;font-size:13.5px;color:#5f6675;line-height:1.7}.kn-how a{color:#c24e0c;text-decoration:underline}'
     + '.kn-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}.kn-card h2{font-size:18px;margin:2px 0 12px;line-height:1.5}.kn-meta{font-size:13px;color:#5f6675}.kn-meta a{color:#c24e0c;text-decoration:underline}'
     + '.kn-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.kn-row label{font-weight:700;font-size:14px}.kn-row small{font-weight:600;color:#5f6675;margin-left:6px}.kn-row small.over{color:#b4372a}'
     + '.kn-card input,.kn-card textarea{width:100%;border:1px solid #cfd5e0;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;line-height:1.7;color:#1b1f29;background:#f9fafc;resize:vertical}'
-    + '.kn-btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}.kn-btn.ok{background:#1f7a4d}.kn-empty{background:#fff;border:1px dashed #cfd5e0;border-radius:14px;padding:30px;text-align:center;color:#5f6675}';
+    + '.kn-img{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.kn-img img{width:140px;height:140px;border-radius:12px;border:1px solid var(--line);flex:none}.kn-img b{display:block;font-size:14px}.kn-img span{display:block;font-size:13px;color:#5f6675;margin:2px 0 10px}.kn-img .kn-btn{display:inline-block;text-decoration:none}.kn-btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}.kn-btn.ok{background:#1f7a4d}.kn-empty{background:#fff;border:1px dashed #cfd5e0;border-radius:14px;padding:30px;text-align:center;color:#5f6675}';
   const js = "document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var el=document.querySelector(b.getAttribute('data-copy'));var done=function(){b.textContent='복사됨';b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)};var fb=function(){el.focus();el.select();try{document.execCommand('copy');done()}catch(_){}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(done,fb)}else{fb()}});";
   write('kakao-news/index.html', `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1704,9 +1709,10 @@ ${FOOTER_CSS(R)}
 <header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
 <section class="hero"><div class="wrap kn-wrap"><div class="crumb"><a href="${R}">홈</a> › 카카오톡 채널 소식 초안</div><h1>카카오톡 채널 소식 초안</h1><p>발행한 칼럼마다 소식에 붙여 넣을 글을 만들어 두었어요. 복사 버튼으로 가져가세요.</p></div></section>
 <main class="wrap kn-wrap">
-<div class="kn-how"><h2>올리는 방법 (블로그형 소식)</h2>
-<ol><li><a href="https://center-pf.kakao.com/" target="_blank" rel="noopener">카카오톡 채널 관리자센터</a> → 소식 → 새 소식 만들기에서 <b>블로그형</b>을 고릅니다.</li><li>아래 카드의 <b>소식 제목</b>과 <b>본문</b>을 복사해서 붙여 넣습니다.</li><li>첨부에서 <b>링크</b>를 고르고 <b>첨부할 링크</b>를 붙여 넣은 뒤 연결 상태를 확인합니다.</li><li>발행 옵션과 공개 설정(예약 발행)을 정하고 등록합니다.</li></ol>
-<p>발행 옵션의 <b>AI 콘텐츠 표시</b>는 팀에서 정한 기준대로 설정하세요. 본문은 최대 ${MAX.toLocaleString('ko-KR')}자, 링크는 1개까지 넣을 수 있어요. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
+<div class="kn-how"><h2>올리는 방법 (카드형 소식)</h2>
+<ol><li><a href="https://center-pf.kakao.com/" target="_blank" rel="noopener">카카오톡 채널 관리자센터</a> → 소식 → 새 소식 만들기에서 <b>카드형</b>을 고릅니다.</li><li>아래 카드에서 <b>이미지 받기</b>로 받은 이미지를 첨부합니다. 이 이미지가 소식의 대표 이미지와 목록 썸네일이 됩니다.</li><li><b>본문</b>을 복사해 붙여 넣고, <b>링크</b>를 복사해 링크 칸에 붙여 넣은 뒤 연결 상태를 확인합니다.</li><li>발행 옵션과 공개 설정(예약 발행)을 정하고 등록합니다.</li></ol>
+<p>블로그형으로 올릴 때는 <b>소식 제목</b>과 본문을 붙여 넣고, 첨부에서 <b>링크</b>를 고르세요(블로그형은 첨부를 한 가지만 고를 수 있어 이미지와 링크를 같이 쓸 수 없어요).</p>
+<p>발행 옵션의 <b>AI 콘텐츠 표시</b>는 팀에서 정한 기준대로 설정하세요. 본문은 최대 ${MAX.toLocaleString('ko-KR')}자, 링크는 1개까지 넣을 수 있어요. 소식 사진은 1:1 비율에 720×720px 이상을 권장해요. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
 ${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발행한 칼럼이 없어요.</div>'}
 </main>
 ${siteFooter(R)}
