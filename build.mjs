@@ -1660,6 +1660,60 @@ ${siteFooter(R)}
 </body></html>`);
 }
 
+// 3-1) 카카오톡 채널 소식 초안 (검색 제외, 사이트맵·메뉴에 넣지 않음) ---------------------
+// 소식 작성 화면에는 API 로 글을 올릴 수 없어서, 발행한 칼럼마다 붙여 넣을 제목·본문·링크를 복사 버튼과 함께 만들어 둡니다.
+{
+  const R = '../';
+  const title = `카카오톡 채널 소식 초안 | ${NAME}`;
+  const desc = '발행한 칼럼을 카카오톡 채널 소식에 올릴 때 붙여 넣는 글입니다.';
+  const MAX = 2200; // 카카오톡 채널 소식 본문 글자 수 제한
+  const answerOf = x => { const m = String(x.body).replace(/\r\n/g, '\n').match(/^:::[ \t]*answer[^\n]*\n([\s\S]*?)\n:::[ \t]*$/m); return m ? mdPlain(m[1]) : String(x.description || ''); };
+  const tagOf = t => '#' + String(t).replace(/[()·\s]/g, '');
+  const posts = COLUMNS.slice(0, 30).map((x, i) => {
+    const url = `${SITE}/columns/${x.slug}/`;
+    const tags = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])].slice(0, 4).map(tagOf).join(' ');
+    const head = `[자격 칼럼] ${x.title}`;
+    const bodyText = [answerOf(x), '', `전체 내용 보기: ${url}`, ...(tags ? ['', tags] : [])].join('\n');
+    return { i, x, url, head, bodyText };
+  });
+  const card = p => `<section class="kn-card">
+  <div class="kn-meta">${p.x.date}${p.x.author ? ` · ${esc(p.x.author)}` : ''} · <a href="${R}columns/${p.x.slug}/" target="_blank" rel="noopener">칼럼 열어 보기</a></div>
+  <h2>${esc(p.x.title)}</h2>
+  <div class="kn-row"><label for="t${p.i}">소식 제목</label><button type="button" class="kn-btn" data-copy="#t${p.i}">복사</button></div>
+  <input id="t${p.i}" readonly value="${esc(p.head)}">
+  <div class="kn-row"><label for="b${p.i}">본문 <small class="${p.bodyText.length > MAX ? 'over' : ''}">${p.bodyText.length.toLocaleString('ko-KR')} / ${MAX.toLocaleString('ko-KR')}자</small></label><button type="button" class="kn-btn" data-copy="#b${p.i}">복사</button></div>
+  <textarea id="b${p.i}" readonly rows="7">${esc(p.bodyText)}</textarea>
+  <div class="kn-row"><label for="l${p.i}">첨부할 링크</label><button type="button" class="kn-btn" data-copy="#l${p.i}">복사</button></div>
+  <input id="l${p.i}" readonly value="${esc(p.url)}">
+</section>`;
+  const css = '.kn-wrap{max-width:860px}.kn-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0}.kn-how h2{font-size:17px;margin:0 0 8px}.kn-how ol{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#384054;line-height:1.8}.kn-how p{margin:6px 0 0;font-size:13.5px;color:#5f6675;line-height:1.7}.kn-how a{color:#c24e0c;text-decoration:underline}'
+    + '.kn-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}.kn-card h2{font-size:18px;margin:2px 0 12px;line-height:1.5}.kn-meta{font-size:13px;color:#5f6675}.kn-meta a{color:#c24e0c;text-decoration:underline}'
+    + '.kn-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.kn-row label{font-weight:700;font-size:14px}.kn-row small{font-weight:600;color:#5f6675;margin-left:6px}.kn-row small.over{color:#b4372a}'
+    + '.kn-card input,.kn-card textarea{width:100%;border:1px solid #cfd5e0;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;line-height:1.7;color:#1b1f29;background:#f9fafc;resize:vertical}'
+    + '.kn-btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}.kn-btn.ok{background:#1f7a4d}.kn-empty{background:#fff;border:1px dashed #cfd5e0;border-radius:14px;padding:30px;text-align:center;color:#5f6675}';
+  const js = "document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var el=document.querySelector(b.getAttribute('data-copy'));var done=function(){b.textContent='복사됨';b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)};var fb=function(){el.focus();el.select();try{document.execCommand('copy');done()}catch(_){}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(done,fb)}else{fb()}});";
+  write('kakao-news/index.html', `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title><meta name="description" content="${esc(desc)}">
+${headTags({ title, desc, path: '/kakao-news/', index: false })}
+${FONT}
+<link rel="stylesheet" href="${R}assets/hub.css">
+${FOOTER_CSS(R)}
+<style>${css}</style>
+</head><body>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<section class="hero"><div class="wrap kn-wrap"><div class="crumb"><a href="${R}">홈</a> › 카카오톡 채널 소식 초안</div><h1>카카오톡 채널 소식 초안</h1><p>발행한 칼럼마다 소식에 붙여 넣을 글을 만들어 두었어요. 복사 버튼으로 가져가세요.</p></div></section>
+<main class="wrap kn-wrap">
+<div class="kn-how"><h2>올리는 방법 (블로그형 소식)</h2>
+<ol><li><a href="https://center-pf.kakao.com/" target="_blank" rel="noopener">카카오톡 채널 관리자센터</a> → 소식 → 새 소식 만들기에서 <b>블로그형</b>을 고릅니다.</li><li>아래 카드의 <b>소식 제목</b>과 <b>본문</b>을 복사해서 붙여 넣습니다.</li><li>첨부에서 <b>링크</b>를 고르고 <b>첨부할 링크</b>를 붙여 넣은 뒤 연결 상태를 확인합니다.</li><li>발행 옵션과 공개 설정(예약 발행)을 정하고 등록합니다.</li></ol>
+<p>발행 옵션의 <b>AI 콘텐츠 표시</b>는 팀에서 정한 기준대로 설정하세요. 본문은 최대 ${MAX.toLocaleString('ko-KR')}자, 링크는 1개까지 넣을 수 있어요. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
+${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발행한 칼럼이 없어요.</div>'}
+</main>
+${siteFooter(R)}
+<script>${js}</script>
+</body></html>`);
+}
+
 // 4) 옛 주소 → 새 주소 연결 페이지 ----------------------------------------
 const redirect = (file, to) => write(file, `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><title>${NAME}</title>
