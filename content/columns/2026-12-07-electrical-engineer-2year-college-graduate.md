@@ -8,8 +8,9 @@ date: 2026-12-07
 updated: 2026-12-07
 author: 노희진 멘토
 mentorNote: 대학에서 이수한 학점을 활용해 전기기사 응시자격을 갖출 수 있도록 함께 준비해 드릴게요!
+certs:
+  - electrical-engineer
 draft: false
-certs: []
 category: []
 ---
 :::answer 결론
