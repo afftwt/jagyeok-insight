@@ -1,0 +1,32 @@
+# 사이트 배포(GitHub Pages)가 끝나면 새로 만들어지거나 바뀐 페이지를 IndexNow 로 검색엔진에 알립니다.
+# 수동 실행(Run workflow)에서 all 을 켜면 sitemap 의 모든 주소를 알립니다.
+name: Notify IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'sitemap 의 모든 주소를 알립니다'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit changed URLs
+        run: node tools/indexnow.mjs ${{ inputs.all && '--all' || '' }}

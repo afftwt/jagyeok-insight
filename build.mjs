@@ -248,7 +248,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
   let h = fs.readFileSync('src/index.html', 'utf8');
   // 검색엔진 소유 확인 태그 (data/certs.json 의 site.verification)
   const V = cfg.site.verification || {};
-  const verify = [V.google && `<meta name="google-site-verification" content="${esc(V.google)}">`, V.naver && `<meta name="naver-site-verification" content="${esc(V.naver)}">`].filter(Boolean).join('\n');
+  const verify = [V.google && `<meta name="google-site-verification" content="${esc(V.google)}">`, V.naver && `<meta name="naver-site-verification" content="${esc(V.naver)}">`, V.bing && `<meta name="msvalidate.01" content="${esc(V.bing)}">`].filter(Boolean).join('\n');
   const head = headTags({ title, desc, path: '/' }) + '\n' + (verify ? verify + '\n' : '') + FOOTER_CSS('./') + '\n' +
     ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: NAME, alternateName: [cfg.site.nameEn, cfg.site.displayUrl].filter(Boolean), url: SITE + '/', inLanguage: 'ko-KR' }) + '\n' +
     // 브랜드 엔티티: 한 줄 정의와 외부 공식 채널(네이버 카페·카카오톡 채널)을 같은 브랜드로 묶습니다.
@@ -1774,6 +1774,8 @@ ${urls.map(u => `  <url><loc>${SITE}${encodeURI(u)}</loc><lastmod>${lastmodOf(u)
   fs.writeFileSync('llms.txt', L.join('\n'));
 }
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// IndexNow 소유 확인 파일: 주소가 곧 키 이름이고 내용도 키입니다 (공개되어도 되는 값). tools/indexnow.mjs 가 이 키로 새 글을 알립니다.
+if (/^[a-f0-9]{16,128}$/.test(cfg.site.indexNowKey || '')) fs.writeFileSync(`${cfg.site.indexNowKey}.txt`, cfg.site.indexNowKey);
 
 const noidx = cfg.certs.filter(c => !isReady(c)).length;
 console.log(`완료${RELEASE ? ' (release)' : ''}: 메인 1 · 허브 1 · 종목 ${cfg.certs.length}개 (검색 노출 ${cfg.certs.length - noidx}, 본문 작성 전 noindex ${noidx}) · sitemap ${urls.length}개 URL`);
