@@ -34,6 +34,7 @@
 - [식물보호기사](https://xn--i89an39a22eoa2j285e.kr/certs/plant-protection-engineer/)
 
 ## 최근 칼럼
+- [학점은행제 연 42학점 제한, 자격증도 포함될까?](https://xn--i89an39a22eoa2j285e.kr/columns/credit-bank-42-credit-limit-certificate/)
 - [전기기사 필기 합격 후 응시자격 서류를 제출하지 않으면?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-engineer-eligibility-document-deadline/)
 - [건설안전산업기사 응시자격, 고졸도 41학점으로 준비할 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-industrial-engineer-high-school-eligibility/)
 - [소방설비기사 전기와 기계 중 무엇을 먼저 따야 할까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-protection-engineer-electrical-vs-mechanical/)
@@ -43,7 +44,6 @@
 - [학점은행제 자격증 학점인정, 수업 대신 얼마나 채울 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/credit-bank-certificate-credits/)
 - [2년제 전문대 졸업자 전기기사 응시자격 갖추는 방법](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-engineer-2year-college-graduate/)
 - [위험물산업기사 필기와 실기는 어떻게 다를까?](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-materials-industrial-engineer-written-practical/)
-- [정보처리기사 응시자격, 비전공자도 가능할까? 고졸이면 학점은행제 106학점](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-eligibility-highschool/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
