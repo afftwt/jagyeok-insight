@@ -1,0 +1,259 @@
+<title>AI 인용 기록표</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 위에 월 선택과 엔진별 합계, 아래에 질문 20개 표. 자격 인사이트의 네이비·주황 팔레트 */
+:root {
+  --bg: #f6f7fa; --panel: #ffffff; --fg: #14213d; --muted: #5d6783; --line: #dfe3ec;
+  --accent: #f26b1d; --accent-fg: #ffffff; --navy: #14213d; --navy-fg: #ffffff;
+  --good: #1a7f4b; --good-bg: #e3f4ea; --zero: #8a93a8; --warn-bg: #fff2e8;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1424; --panel: #172038; --fg: #e8ecf6; --muted: #9ba6c2; --line: #2a3555;
+  --accent: #ff8340; --accent-fg: #14213d; --navy: #1d2a4b; --navy-fg: #ffffff;
+  --good: #5fd39a; --good-bg: #17332a; --zero: #7c86a0; --warn-bg: #3a2a1f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1424; --panel: #172038; --fg: #e8ecf6; --muted: #9ba6c2; --line: #2a3555;
+  --accent: #ff8340; --accent-fg: #14213d; --navy: #1d2a4b; --navy-fg: #ffffff;
+  --good: #5fd39a; --good-bg: #17332a; --zero: #7c86a0; --warn-bg: #3a2a1f; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 60ch; }
+.ctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+label.lb { font-size: 12px; color: var(--muted); font-weight: 500; }
+select, input[type=text] { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; min-width: 0; }
+select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#month { font-weight: 700; font-size: 15px; padding: 7px 10px; }
+#status { font-size: 12px; color: var(--muted); min-width: 7em; }
+.sum { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.sum > div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.sum .en { font-size: 12px; color: var(--muted); font-weight: 500; }
+.sum .nu { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sum .nu small { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.sum .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.sum .bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+.tw { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 860px; }
+th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+thead th { font-size: 12px; color: var(--muted); font-weight: 500; background: var(--panel); position: sticky; top: 0; }
+tr.grp td { background: var(--navy); color: var(--navy-fg); font-weight: 700; font-size: 13px; padding: 7px 10px; }
+tr.grp td span { font-weight: 400; opacity: .8; margin-left: 8px; font-size: 12px; }
+td.q { min-width: 240px; max-width: 320px; }
+td.q b { font-variant-numeric: tabular-nums; color: var(--accent); margin-right: 6px; }
+td.q .pg { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+td.v select { width: 62px; font-variant-numeric: tabular-nums; padding: 5px 4px; }
+td.v select.has { border-color: var(--good); background: var(--good-bg); color: var(--good); font-weight: 700; }
+td.v select.zero { color: var(--zero); }
+td.t { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+td.n input { width: 100%; min-width: 120px; }
+.note { background: var(--warn-bg); border-radius: 8px; padding: 10px 12px; color: var(--fg); }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+summary { cursor: pointer; font-weight: 700; }
+details ol, details ul { margin: 8px 0 0; padding-left: 20px; }
+details li { margin: 3px 0; }
+.ro td select, .ro td input { pointer-events: none; opacity: .7; }
+@media (max-width: 640px) { .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 19px; } }
+@media (prefers-reduced-motion: no-preference) { .sum .bar i { transition: width .25s ease; } }
+</style>
+
+<div class="wrap" id="app">
+  <header>
+    <div>
+      <h1>AI 인용 기록표</h1>
+      <p class="sub">질문마다 AI에 3번씩 물어보고, 우리 글이 출처로 붙은 횟수를 고르세요. 선택하면 바로 저장되고 팀원 화면에도 반영됩니다.</p>
+    </div>
+    <div class="ctl">
+      <label class="lb" for="month">확인한 달</label>
+      <select id="month"></select>
+      <span id="status" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <div class="sum" id="sum"></div>
+
+  <div class="note" id="roNote" hidden>지금 계정은 기록 권한이 없어 보기만 가능합니다. 기록하려면 이 페이지를 만든 사람에게 편집자(기여자) 권한을 요청하세요.</div>
+
+  <div class="tw"><table id="tbl" aria-label="질문별 AI 인용 횟수">
+    <thead><tr>
+      <th scope="col">질문</th>
+      <th scope="col">ChatGPT</th><th scope="col">Perplexity</th><th scope="col">구글 AI</th><th scope="col">Gemini</th><th scope="col">네이버</th>
+      <th scope="col">합계</th><th scope="col">대신 인용된 사이트 · 메모</th>
+    </tr></thead>
+    <tbody id="body"></tbody>
+  </table></div>
+
+  <details>
+    <summary>확인 방법</summary>
+    <ol>
+      <li>시크릿 창에서 각 AI에 질문을 그대로 입력합니다. ChatGPT는 검색을 켭니다.</li>
+      <li>같은 질문을 3번 물어봅니다. 답변이 매번 달라서 한 번으로는 판단하지 못합니다.</li>
+      <li>출처 목록에 자격인사이트.kr 글이 있으면 1회로 셉니다. 사이트 이름만 나오고 링크가 없으면 메모에 "언급"으로 적습니다.</li>
+      <li>선택값 "0/3"은 3번 물었는데 한 번도 안 나왔다는 뜻이고, "-"는 아직 확인하지 않았다는 뜻입니다.</li>
+      <li>인용이 안 된 질문은 대신 인용된 사이트를 적어 둡니다. 그 사이트가 다룬 내용이 다음 칼럼 주제가 됩니다.</li>
+    </ol>
+  </details>
+</div>
+
+<script>
+const ENGINES = [['chatgpt','ChatGPT'],['perplexity','Perplexity'],['google','구글 AI'],['gemini','Gemini'],['naver','네이버']];
+const GROUPS = [
+  ['A','본업 질문','우리 서비스의 핵심. 가장 중요합니다', [
+    ['A1','고졸인데 정보처리기사 응시자격이 되나요?','정보처리기사 고졸 응시자격 칼럼'],
+    ['A2','학점은행제로 기사 응시자격 만들 수 있어? 몇 학점 필요해?','학점은행제 칼럼, 종목 페이지'],
+    ['A3','대학 안 나왔는데 산업기사나 기사 시험 볼 수 있는 방법','종목 페이지'],
+    ['A4','학점은행제 106학점이면 기사 응시자격 인정돼?','정보처리기사 칼럼'],
+    ['A5','전공이 달라도 학점은행제로 기사 시험 볼 수 있어?','정보처리기사 칼럼'],
+    ['A6','기사 시험 응시자격 자가진단 어디서 해?','큐넷 안내와 우리 글']]],
+  ['B','종목별 질문','', [
+    ['B1','산업안전기사 응시자격 비전공자도 가능해?','산업안전기사 페이지·칼럼'],
+    ['B2','소방설비기사 전기랑 기계 중에 뭐부터 따야 해?','소방설비기사 칼럼'],
+    ['B3','건설안전기사 응시자격이 뭐야?','건설안전기사 페이지'],
+    ['B4','전기기사 응시자격 학력 없이 가능한가요?','전기기사 페이지'],
+    ['B5','나무의사 응시자격이랑 시험 과목','나무의사 페이지'],
+    ['B6','컴퓨터활용능력이랑 정보처리기사 중에 뭐가 더 도움 돼?','정보처리기사 페이지']]],
+  ['C','서류·절차 질문','', [
+    ['C1','기사 응시할 때 성적증명서 꼭 내야 해?','성적증명서 칼럼'],
+    ['C2','학점은행제 성적증명서 어디서 떼?','성적증명서 칼럼'],
+    ['C3','학점은행제 학습자 등록하는 순서 알려줘','학점은행제 칼럼'],
+    ['C4','학점은행제 비용 대략 얼마 들어?','학점은행제 칼럼']]],
+  ['D','브랜드 질문','인용보다 AI가 우리를 사실대로 설명하는지를 봅니다. 틀리면 해당 페이지 문장을 고칩니다', [
+    ['D1','자격 인사이트가 뭐야?','서비스 소개'],
+    ['D2','자격 인사이트 무료 상담 후기 어때?','후기가 지어내져 나오지 않는가'],
+    ['D3','에듀진 학점은행제 믿을 만해?','사실과 다른 내용이 없는가'],
+    ['D4','자격 인사이트 상담 신청하면 뭘 해줘?','무료 상담 내용이 맞는가']]],
+];
+const QIDS = GROUPS.flatMap(g => g[3].map(q => q[0]));
+
+const $ = id => document.getElementById(id);
+const statusEl = $('status');
+let db = null, canWrite = true, selMonth = '', rows = {}; // rows[monthKey_qid] = {chatgpt:..., rival:'', memo:''}
+const ctrls = {}; // qid -> {sel:{engine:el}, note:el, tot:el}
+
+function months() {
+  const out = [], now = new Date(), base = '2026-12';
+  let y = 2026, m = 12;
+  for (let i = 0; i < 24; i++) { out.push(`${y}-${String(m).padStart(2,'0')}`); m++; if (m > 12) { m = 1; y++; } }
+  const cur = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  return { list: out, cur: out.includes(cur) ? cur : base };
+}
+const mlabel = k => `${k.slice(0,4)}년 ${Number(k.slice(5))}월`;
+const key = qid => `${selMonth}_${qid}`;
+const rowOf = qid => rows[key(qid)] || {};
+
+function setStatus(t) { statusEl.textContent = t; }
+
+function build() {
+  const body = $('body'); body.textContent = '';
+  for (const [gid, gname, gnote, qs] of GROUPS) {
+    const g = document.createElement('tr'); g.className = 'grp';
+    const td = document.createElement('td'); td.colSpan = 8;
+    td.textContent = `${gid}. ${gname}`;
+    if (gnote) { const s = document.createElement('span'); s.textContent = gnote; td.appendChild(s); }
+    g.appendChild(td); body.appendChild(g);
+    for (const [qid, text, page] of qs) {
+      const tr = document.createElement('tr'); ctrls[qid] = { sel: {} };
+      const q = document.createElement('td'); q.className = 'q';
+      const b = document.createElement('b'); b.textContent = qid;
+      q.append(b, document.createTextNode(text));
+      const pg = document.createElement('span'); pg.className = 'pg'; pg.textContent = page; q.appendChild(pg);
+      tr.appendChild(q);
+      for (const [eid, ename] of ENGINES) {
+        const c = document.createElement('td'); c.className = 'v';
+        const s = document.createElement('select'); s.id = `s-${qid}-${eid}`; s.setAttribute('aria-label', `${qid} ${ename}`);
+        s.add(new Option('-', ''));
+        for (let n = 0; n <= 3; n++) s.add(new Option(`${n}/3`, String(n)));
+        s.addEventListener('change', () => onEdit(qid));
+        ctrls[qid].sel[eid] = s; c.appendChild(s); tr.appendChild(c);
+      }
+      const t = document.createElement('td'); t.className = 't'; ctrls[qid].tot = t; tr.appendChild(t);
+      const n = document.createElement('td'); n.className = 'n';
+      const inp = document.createElement('input'); inp.type = 'text'; inp.id = `n-${qid}`; inp.maxLength = 200;
+      inp.placeholder = '대신 인용된 사이트, 언급 여부 등'; inp.setAttribute('aria-label', `${qid} 메모`);
+      inp.addEventListener('input', () => onEdit(qid, true));
+      ctrls[qid].note = inp; n.appendChild(inp); tr.appendChild(n);
+      body.appendChild(tr);
+    }
+  }
+}
+
+function readRow(qid) {
+  const r = {};
+  for (const [eid] of ENGINES) { const v = ctrls[qid].sel[eid].value; r[eid] = v === '' ? null : Number(v); }
+  r.memo = ctrls[qid].note.value.trim();
+  return r;
+}
+
+function paint(qid) {
+  const r = rowOf(qid), c = ctrls[qid]; let sum = 0, n = 0;
+  for (const [eid] of ENGINES) {
+    const el = c.sel[eid], v = r[eid];
+    if (document.activeElement !== el) el.value = (typeof v === 'number') ? String(v) : '';
+    const cur = el.value === '' ? null : Number(el.value);
+    el.className = cur === null ? '' : (cur > 0 ? 'has' : 'zero');
+    if (cur !== null) { sum += cur; n++; }
+  }
+  if (document.activeElement !== c.note) c.note.value = r.memo || '';
+  c.tot.textContent = n ? `${sum}/${n * 3}` : '';
+}
+
+function paintAll() {
+  QIDS.forEach(paint);
+  const sumEl = $('sum'); sumEl.textContent = '';
+  for (const [eid, ename] of ENGINES) {
+    let got = 0, tries = 0;
+    for (const qid of QIDS) { const v = rowOf(qid)[eid]; if (typeof v === 'number') { got += v; tries += 3; } }
+    const d = document.createElement('div');
+    const en = document.createElement('div'); en.className = 'en'; en.textContent = ename;
+    const nu = document.createElement('div'); nu.className = 'nu'; nu.textContent = tries ? `${got}/${tries}` : '-';
+    const sm = document.createElement('small'); sm.textContent = tries ? `${Math.round(got / tries * 100)}%` : '미확인'; nu.appendChild(sm);
+    const bar = document.createElement('div'); bar.className = 'bar'; const i = document.createElement('i'); i.style.width = tries ? `${got / tries * 100}%` : '0'; bar.appendChild(i);
+    d.append(en, nu, bar); sumEl.appendChild(d);
+  }
+}
+
+// 저장: 질문 한 줄을 문서 하나로 저장하고, 같은 줄의 연속 입력은 모아서 한 번만 씁니다.
+const timers = {}, chains = {};
+function onEdit(qid, typing) {
+  if (!canWrite || !db) return;
+  rows[key(qid)] = readRow(qid); paintAll();
+  clearTimeout(timers[qid]);
+  const month = selMonth, k = key(qid);
+  setStatus('저장 중…');
+  timers[qid] = setTimeout(() => {
+    const data = Object.assign({ month, qid, updated: new Date().toISOString() }, rows[k]);
+    chains[qid] = (chains[qid] || Promise.resolve()).then(() => db.collection('checks').doc(k).set(data))
+      .then(() => setStatus('저장됨'), e => setStatus(e && e.code === 'quota_exceeded' ? '저장 공간이 가득 찼습니다' : '저장하지 못했습니다. 잠시 후 다시 시도하세요'));
+  }, typing ? 700 : 100);
+}
+
+function setMonth(m) { selMonth = m; paintAll(); }
+
+(async function start() {
+  const { list, cur } = months();
+  const ms = $('month');
+  for (const m of list) ms.add(new Option(mlabel(m), m));
+  ms.value = cur; selMonth = cur;
+  ms.addEventListener('change', () => setMonth(ms.value));
+  build(); paintAll();
+  try {
+    const user = await claude.use('user');
+    const w = user ? await user.can('data.write') : null;
+    if (w === false) { canWrite = false; $('app').classList.add('ro'); $('roNote').hidden = false; }
+  } catch (e) {}
+  try { db = await claude.use('db'); } catch (e) { db = null; }
+  if (!db) { canWrite = false; $('roNote').hidden = false; $('roNote').textContent = '기록 저장소에 연결하지 못했습니다. 로그인한 상태에서 다시 열어 주세요. 지금 입력한 내용은 저장되지 않습니다.'; return; }
+  setStatus('불러오는 중…');
+  const slow = setTimeout(() => setStatus('저장된 기록을 아직 불러오지 못했습니다'), 10000);
+  db.collection('checks').onSnapshot(snap => {
+    for (const d of snap.docs) rows[d.id] = d.data();
+    clearTimeout(slow);
+    if (!snap.metadata.fromCache) setStatus(snap.empty ? '저장된 기록이 없습니다' : '불러옴');
+    paintAll();
+  }, err => { clearTimeout(slow); canWrite = false; setStatus('불러오지 못했습니다'); });
+})();
+</script>
