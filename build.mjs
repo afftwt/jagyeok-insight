@@ -1664,6 +1664,7 @@ ${siteFooter(R)}
 
 // 3-1) 카카오톡 채널 소식 초안 (검색 제외, 사이트맵·메뉴에 넣지 않음) ---------------------
 // 소식 작성 화면에는 API 로 글을 올릴 수 없어서, 발행한 칼럼마다 붙여 넣을 제목·본문·링크를 복사 버튼과 함께 만들어 둡니다.
+let KN_CSS = '', KN_JS = ''; // 채널 초안 페이지(카카오·블로그·카페)가 함께 쓰는 스타일과 복사 버튼 스크립트
 {
   const R = '../';
   const title = `카카오톡 채널 소식 초안 | ${NAME}`;
@@ -1691,12 +1692,12 @@ ${siteFooter(R)}
   <div class="kn-row"><label for="l${p.i}">링크</label><button type="button" class="kn-btn" data-copy="#l${p.i}">복사</button></div>
   <input id="l${p.i}" readonly value="${esc(p.url)}">
 </section>`;
-  const css = '.kn-wrap{max-width:860px}.kn-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0}.kn-how h2{font-size:17px;margin:0 0 8px}.kn-how ol{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#384054;line-height:1.8}.kn-how p{margin:6px 0 0;font-size:13.5px;color:#5f6675;line-height:1.7}.kn-how a{color:#c24e0c;text-decoration:underline}'
+  const css = KN_CSS = '.kn-wrap{max-width:860px}.kn-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0}.kn-how h2{font-size:17px;margin:0 0 8px}.kn-how ol{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#384054;line-height:1.8}.kn-how p{margin:6px 0 0;font-size:13.5px;color:#5f6675;line-height:1.7}.kn-how a{color:#c24e0c;text-decoration:underline}'
     + '.kn-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}.kn-card h2{font-size:18px;margin:2px 0 12px;line-height:1.5}.kn-meta{font-size:13px;color:#5f6675}.kn-meta a{color:#c24e0c;text-decoration:underline}'
     + '.kn-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.kn-row label{font-weight:700;font-size:14px}.kn-row small{font-weight:600;color:#5f6675;margin-left:6px}.kn-row small.over{color:#b4372a}'
     + '.kn-card input,.kn-card textarea{width:100%;border:1px solid #cfd5e0;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;line-height:1.7;color:#1b1f29;background:#f9fafc;resize:vertical}'
     + '.kn-img{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.kn-img img{width:140px;height:140px;border-radius:12px;border:1px solid var(--line);flex:none}.kn-img b{display:block;font-size:14px}.kn-img span{display:block;font-size:13px;color:#5f6675;margin:2px 0 10px}.kn-img .kn-btn{display:inline-block;text-decoration:none}.kn-btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}.kn-btn.ok{background:#1f7a4d}.kn-empty{background:#fff;border:1px dashed #cfd5e0;border-radius:14px;padding:30px;text-align:center;color:#5f6675}';
-  const js = "document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var el=document.querySelector(b.getAttribute('data-copy'));var done=function(){b.textContent='복사됨';b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)};var fb=function(){el.focus();el.select();try{document.execCommand('copy');done()}catch(_){}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(done,fb)}else{fb()}});";
+  const js = KN_JS = "document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var el=document.querySelector(b.getAttribute('data-copy'));var done=function(){b.textContent='복사됨';b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)};var fb=function(){el.focus();el.select();try{document.execCommand('copy');done()}catch(_){}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(done,fb)}else{fb()}});";
   write('kakao-news/index.html', `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title><meta name="description" content="${esc(desc)}">
@@ -1717,6 +1718,78 @@ ${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발�
 </main>
 ${siteFooter(R)}
 <script>${js}</script>
+</body></html>`);
+}
+
+// 3-2) 네이버 블로그·카페 초안 (검색 제외, 사이트맵·메뉴에 넣지 않음) -----------------------
+// 블로그는 칼럼 요약형, 카페는 운영자 FAQ(Q&A)형으로 칼럼마다 붙여 넣을 글과 이미지를 만들어 둡니다.
+{
+  const R = '../';
+  const title = `네이버 블로그·카페 초안 | ${NAME}`;
+  const desc = '발행한 칼럼을 네이버 블로그와 카페에 올릴 때 붙여 넣는 글입니다.';
+  const blocks = (body, type) => [...String(body).replace(/\r\n/g, '\n').matchAll(new RegExp(`^:::[ \\t]*${type}[^\\n]*\\n([\\s\\S]*?)\\n:::[ \\t]*$`, 'gm'))].map(m => m[1].trim());
+  const answerOf = x => { const a = blocks(x.body, 'answer')[0]; return a ? mdPlain(a) : String(x.description || ''); };
+  const factsOf = x => blocks(x.body, 'facts').flatMap(b => b.split('\n')).map(l => l.split('|').map(s => s.trim()).filter(Boolean)).filter(p => p.length >= 2).slice(0, 4).map(p => `· ${p[0]}: ${p[1]}${p[2] ? ` (${p[2]})` : ''}`);
+  const headingsOf = x => [...String(x.body).matchAll(/^## (.+)$/gm)].map(m => mdPlain(m[1])).filter(h => !/^자주 묻는 질문$/.test(h)).slice(0, 5);
+  const sourceOf = x => { const s = blocks(x.body, 'source')[0]; return s ? mdPlain(s) : ''; };
+  const faqOf = x => blocks(x.body, 'faq').flatMap(b => b.split(/\n\s*\n/)).map(g => { const q = g.match(/^Q\.\s*([\s\S]*?)\nA\.\s*([\s\S]*)$/); return q ? [mdPlain(q[1]), mdPlain(q[2])] : null; }).filter(Boolean).slice(0, 3);
+  const tagOf = t => '#' + String(t).replace(/[()·\s]/g, '');
+  const posts = COLUMNS.slice(0, 30).map((x, i) => {
+    const link = m => `${SITE}/columns/${x.slug}/?utm_source=naver_${m}&utm_medium=${m}&utm_campaign=column`;
+    const tagNames = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])];
+    const tags = tagNames.slice(0, 5).map(tagOf).join(' ');
+    const ans = answerOf(x), facts = factsOf(x), heads = headingsOf(x), src = sourceOf(x), faqs = faqOf(x);
+    const blogUrl = link('blog'), cafeUrl = link('cafe');
+    const blog = [ans, '',
+      ...(facts.length ? ['■ 핵심만 정리', ...facts, ''] : []),
+      ...(heads.length ? ['■ 이 글에서 다루는 내용', ...heads.map(h => `- ${h}`), ''] : []),
+      ...(src ? [`※ ${src}`, ''] : []),
+      '공식 출처와 표, 사례까지 정리한 전체 글은 아래에서 볼 수 있어요.', blogUrl, '',
+      `작성: ${x.author || '자격 인사이트 편집팀'} · 자격 인사이트(자격인사이트.kr)`,
+      ...(tags ? ['', tags] : [])].join('\n');
+    const cafe = [`Q. ${x.title}`, `A. ${ans}`, '',
+      ...(faqs.length ? ['▶ 함께 자주 받는 질문', '', ...faqs.flatMap(([q, a]) => [`Q. ${q}`, `A. ${a}`, ''])] : []),
+      ...(src ? [`※ ${src}`, ''] : []),
+      `더 자세한 내용(표·공식 출처·사례): ${cafeUrl}`, '',
+      '※ 이 글은 자격 인사이트(자격인사이트.kr) 운영진이 자주 받는 질문을 정리해 올린 글입니다.'].join('\n');
+    const img = makeColumnImages({ slug: x.slug, title: x.title, tags: tagNames.slice(0, 3), mentor: managerOf(x.author) });
+    return { i, x, blogTitle: x.title, cafeTitle: `[자격 Q&A] ${x.title}`, blog, cafe, blogUrl, cafeUrl, img };
+  });
+  const field = (id, label, val, rows) => `<div class="kn-row"><label for="${id}">${label}${rows ? ` <small>${val.length.toLocaleString('ko-KR')}자</small>` : ''}</label><button type="button" class="kn-btn" data-copy="#${id}">복사</button></div>
+  ${rows ? `<textarea id="${id}" readonly rows="${rows}">${esc(val)}</textarea>` : `<input id="${id}" readonly value="${esc(val)}">`}`;
+  const imgBox = (p, file, label, size) => p.img ? `<div class="kn-img"><img src="${R}assets/og/${file}?v=${p.img.v}" alt="" width="140" height="${file.endsWith('-card.png') ? 140 : 74}" loading="lazy"><div><b>${label}</b><span>${size}</span><a class="kn-btn" href="${R}assets/og/${file}?v=${p.img.v}" download="${file}">이미지 받기</a></div></div>` : '';
+  const card = p => `<section class="kn-card">
+  <div class="kn-meta">${p.x.date}${p.x.author ? ` · ${esc(p.x.author)}` : ''} · <a href="${R}columns/${p.x.slug}/" target="_blank" rel="noopener">칼럼 열어 보기</a></div>
+  <h2>${esc(p.x.title)}</h2>
+  <div class="kn-tabs"><div class="kn-tab"><h3>네이버 블로그 <small>칼럼 요약형</small></h3>
+  ${imgBox(p, `${p.x.slug}.png`, '대표 이미지', '1200×630 (가로형)')}
+  ${field(`bt${p.i}`, '제목', p.blogTitle)}
+  ${field(`bb${p.i}`, '본문', p.blog, 12)}</div>
+  <div class="kn-tab"><h3>네이버 카페 <small>운영자 Q&amp;A형</small></h3>
+  ${imgBox(p, `${p.x.slug}-card.png`, '첨부 이미지 (선택)', '1080×1080 (1:1)')}
+  ${field(`ct${p.i}`, '제목', p.cafeTitle)}
+  ${field(`cb${p.i}`, '본문', p.cafe, 12)}</div></div>
+</section>`;
+  const css = KN_CSS + '.kn-tabs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.kn-tab{min-width:0;border-top:3px solid var(--accent);padding-top:10px}.kn-tab h3{font-size:15.5px;margin:0 0 4px}.kn-tab h3 small{font-weight:600;color:#5f6675;margin-left:6px;font-size:12.5px}.kn-tab .kn-img img{width:96px;height:auto;max-height:96px;object-fit:cover}@media(max-width:820px){.kn-tabs{grid-template-columns:1fr}}.kn-wrap.wide{max-width:1180px}';
+  write('channel-posts/index.html', `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title><meta name="description" content="${esc(desc)}">
+${headTags({ title, desc, path: '/channel-posts/', index: false })}
+${FONT}
+<link rel="stylesheet" href="${R}assets/hub.css">
+${FOOTER_CSS(R)}
+<style>${css}</style>
+</head><body>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<section class="hero"><div class="wrap kn-wrap wide"><div class="crumb"><a href="${R}">홈</a> › 네이버 블로그·카페 초안</div><h1>네이버 블로그·카페 초안</h1><p>발행한 칼럼마다 블로그와 카페에 붙여 넣을 글과 이미지를 만들어 두었어요. 복사 버튼으로 가져가세요.</p></div></section>
+<main class="wrap kn-wrap wide">
+<div class="kn-how"><h2>올리는 방법</h2>
+<ol><li><b>블로그</b>: 글쓰기에서 제목과 본문을 붙여 넣고, 대표 이미지를 맨 위에 넣습니다. 본문 아래 링크는 그대로 두세요. 칼럼을 통째로 옮긴 글이 아니라 <b>요약</b>이므로 읽는 분이 원문으로 이어집니다.</li><li><b>카페</b>: 질문·답변 게시판에 제목과 본문을 붙여 넣습니다. 맨 아래 안내 문구(운영진이 정리한 글)는 지우지 마세요. 가상의 회원 질문처럼 쓰지 않기 위한 표시입니다.</li><li>올리기 전에 링크가 열리는지, 숫자와 출처가 칼럼과 같은지 한 번 확인합니다. 카페는 게시판 규정에 맞는 말머리와 게시판을 고르세요.</li></ol>
+<p>링크 끝의 <code>utm_source</code> 표시는 어느 채널에서 들어왔는지 구분하는 값이라 지우지 마세요. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
+${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발행한 칼럼이 없어요.</div>'}
+</main>
+${siteFooter(R)}
+<script>${KN_JS}</script>
 </body></html>`);
 }
 
