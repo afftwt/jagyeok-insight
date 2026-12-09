@@ -1735,7 +1735,7 @@ ${siteFooter(R)}
   const faqOf = x => blocks(x.body, 'faq').flatMap(b => b.split(/\n\s*\n/)).map(g => { const q = g.match(/^Q\.\s*([\s\S]*?)\nA\.\s*([\s\S]*)$/); return q ? [mdPlain(q[1]), mdPlain(q[2])] : null; }).filter(Boolean).slice(0, 3);
   const tagOf = t => '#' + String(t).replace(/[()·\s]/g, '');
   const posts = COLUMNS.slice(0, 30).map((x, i) => {
-    const link = m => `${SITE}/columns/${x.slug}/?utm_source=naver_${m}&utm_medium=${m}&utm_campaign=column`;
+    const link = m => `${SITE}/columns/${x.slug}/?utm_source=naver_${m}`;
     const tagNames = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])];
     const tags = tagNames.slice(0, 5).map(tagOf).join(' ');
     const ans = answerOf(x), facts = factsOf(x), heads = headingsOf(x), src = sourceOf(x), faqs = faqOf(x);
@@ -1744,16 +1744,15 @@ ${siteFooter(R)}
       ...(facts.length ? ['■ 핵심만 정리', ...facts, ''] : []),
       ...(heads.length ? ['■ 이 글에서 다루는 내용', ...heads.map(h => `- ${h}`), ''] : []),
       ...(src ? [`※ ${src}`, ''] : []),
-      '공식 출처와 표, 사례까지 정리한 전체 글은 아래에서 볼 수 있어요.', blogUrl, '',
-      `작성: ${x.author || '자격 인사이트 편집팀'} · 자격 인사이트(자격인사이트.kr)`,
-      ...(tags ? ['', tags] : [])].join('\n');
+      `작성: ${x.author || '자격 인사이트 편집팀'} · 자격 인사이트(자격인사이트.kr)`, '',
+      '▼ 공식 출처와 표, 사례까지 정리한 전체 글은 아래 링크에서 볼 수 있어요.'].join('\n'); // 링크는 따로 복사: 편집기에 링크만 붙여 넣으면 썸네일 링크 카드가 됩니다
     const cafe = [`Q. ${x.title}`, `A. ${ans}`, '',
       ...(faqs.length ? ['▶ 함께 자주 받는 질문', '', ...faqs.flatMap(([q, a]) => [`Q. ${q}`, `A. ${a}`, ''])] : []),
       ...(src ? [`※ ${src}`, ''] : []),
-      `더 자세한 내용(표·공식 출처·사례): ${cafeUrl}`, '',
-      '※ 이 글은 자격 인사이트(자격인사이트.kr) 운영진이 자주 받는 질문을 정리해 올린 글입니다.'].join('\n');
+      '※ 이 글은 자격 인사이트(자격인사이트.kr) 운영진이 자주 받는 질문을 정리해 올린 글입니다.', '',
+      '▼ 더 자세한 내용(표·공식 출처·사례)은 아래 링크에서 볼 수 있어요.'].join('\n');
     const img = makeColumnImages({ slug: x.slug, title: x.title, tags: tagNames.slice(0, 3), mentor: managerOf(x.author) });
-    return { i, x, blogTitle: x.title, cafeTitle: `[자격 Q&A] ${x.title}`, blog, cafe, blogUrl, cafeUrl, img };
+    return { i, x, blogTitle: x.title, cafeTitle: `[자격 Q&A] ${x.title}`, blog, cafe, blogUrl, cafeUrl, tags, img };
   });
   const field = (id, label, val, rows) => `<div class="kn-row"><label for="${id}">${label}${rows ? ` <small>${val.length.toLocaleString('ko-KR')}자</small>` : ''}</label><button type="button" class="kn-btn" data-copy="#${id}">복사</button></div>
   ${rows ? `<textarea id="${id}" readonly rows="${rows}">${esc(val)}</textarea>` : `<input id="${id}" readonly value="${esc(val)}">`}`;
@@ -1764,11 +1763,14 @@ ${siteFooter(R)}
   <div class="kn-tabs"><div class="kn-tab"><h3>네이버 블로그 <small>칼럼 요약형</small></h3>
   ${imgBox(p, `${p.x.slug}.png`, '대표 이미지', '1200×630 (가로형)')}
   ${field(`bt${p.i}`, '제목', p.blogTitle)}
-  ${field(`bb${p.i}`, '본문', p.blog, 12)}</div>
+  ${field(`bb${p.i}`, '본문', p.blog, 12)}
+  ${field(`bl${p.i}`, '링크 (본문 아래에 따로 붙여 넣기)', p.blogUrl)}
+  ${p.tags ? field(`bg${p.i}`, '태그', p.tags) : ''}</div>
   <div class="kn-tab"><h3>네이버 카페 <small>운영자 Q&amp;A형</small></h3>
   ${imgBox(p, `${p.x.slug}-card.png`, '첨부 이미지 (선택)', '1080×1080 (1:1)')}
   ${field(`ct${p.i}`, '제목', p.cafeTitle)}
-  ${field(`cb${p.i}`, '본문', p.cafe, 12)}</div></div>
+  ${field(`cb${p.i}`, '본문', p.cafe, 12)}
+  ${field(`cl${p.i}`, '링크 (본문 아래에 따로 붙여 넣기)', p.cafeUrl)}</div></div>
 </section>`;
   const css = KN_CSS + '.kn-tabs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.kn-tab{min-width:0;border-top:3px solid var(--accent);padding-top:10px}.kn-tab h3{font-size:15.5px;margin:0 0 4px}.kn-tab h3 small{font-weight:600;color:#5f6675;margin-left:6px;font-size:12.5px}.kn-tab .kn-img img{width:96px;height:auto;max-height:96px;object-fit:cover}@media(max-width:820px){.kn-tabs{grid-template-columns:1fr}}.kn-wrap.wide{max-width:1180px}';
   write('channel-posts/index.html', `<!DOCTYPE html>
@@ -1784,7 +1786,7 @@ ${FOOTER_CSS(R)}
 <section class="hero"><div class="wrap kn-wrap wide"><div class="crumb"><a href="${R}">홈</a> › 네이버 블로그·카페 초안</div><h1>네이버 블로그·카페 초안</h1><p>발행한 칼럼마다 블로그와 카페에 붙여 넣을 글과 이미지를 만들어 두었어요. 복사 버튼으로 가져가세요.</p></div></section>
 <main class="wrap kn-wrap wide">
 <div class="kn-how"><h2>올리는 방법</h2>
-<ol><li><b>블로그</b>: 글쓰기에서 제목과 본문을 붙여 넣고, 대표 이미지를 맨 위에 넣습니다. 본문 아래 링크는 그대로 두세요. 칼럼을 통째로 옮긴 글이 아니라 <b>요약</b>이므로 읽는 분이 원문으로 이어집니다.</li><li><b>카페</b>: 질문·답변 게시판에 제목과 본문을 붙여 넣습니다. 맨 아래 안내 문구(운영진이 정리한 글)는 지우지 마세요. 가상의 회원 질문처럼 쓰지 않기 위한 표시입니다.</li><li>올리기 전에 링크가 열리는지, 숫자와 출처가 칼럼과 같은지 한 번 확인합니다. 카페는 게시판 규정에 맞는 말머리와 게시판을 고르세요.</li></ol>
+<ol><li><b>블로그</b>: 글쓰기에서 제목과 본문을 붙여 넣고, 대표 이미지를 맨 위에 넣습니다. 그다음 줄에 <b>링크를 따로 붙여 넣고 Enter</b>를 누르면 썸네일이 있는 링크 카드가 만들어집니다. 카드가 안 만들어지면 본문 마지막 문장을 드래그해 링크 삽입(Ctrl+K)으로 링크를 걸거나, 이미지에 링크를 거세요. 태그는 태그 칸에 넣습니다.</li><li><b>카페</b>: 질문·답변 게시판에 제목과 본문을 붙여 넣고, 링크도 마지막 줄에 따로 붙여 넣습니다. 맨 아래 안내 문구(운영진이 정리한 글)는 지우지 마세요. 가상의 회원 질문처럼 쓰지 않기 위한 표시입니다.</li><li>올리기 전에 링크가 열리는지, 숫자와 출처가 칼럼과 같은지 한 번 확인합니다. 카페는 게시판 규정에 맞는 말머리와 게시판을 고르세요.</li></ol>
 <p>링크 끝의 <code>utm_source</code> 표시는 어느 채널에서 들어왔는지 구분하는 값이라 지우지 마세요. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
 ${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발행한 칼럼이 없어요.</div>'}
 </main>
