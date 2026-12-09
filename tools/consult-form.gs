@@ -17,7 +17,18 @@
 
 var NOTIFY_TO = 'example@example.com';
 var SHEET_NAME = '상담신청';
-var HEADERS = ['접수일시', '관심 자격', '최종 학력', '이름', '연락처', '신청 페이지', '처리 상태', '메모', '연락 희망 시간', '문의 내용'];
+var HEADERS = ['접수일시', '관심 자격', '최종 학력', '이름', '연락처', '신청 페이지', '처리 상태', '메모', '연락 희망 시간', '문의 내용', '누른 버튼', '신청 직전 페이지', '유입 사이트', '최초 방문 페이지'];
+
+// 신청 페이지 주소 뒤에 붙은 경로 정보(from, ref, src, entry)를 칸으로 나눕니다.
+// 예: /consult/?from=column-mid&cert=정보처리기사&ref=/columns/abc/&src=chatgpt.com&entry=/columns/abc/
+function route_(page) {
+  var out = { from: '', ref: '', src: '', entry: '' };
+  ['from', 'ref', 'src', 'entry'].forEach(function (k) {
+    var m = new RegExp('[?&]' + k + '=([^&]*)').exec(page || '');
+    if (m) { try { out[k] = decodeURIComponent(m[1]); } catch (err) { out[k] = m[1]; } }
+  });
+  return out;
+}
 
 function doPost(e) {
   var p = (e && e.parameter) || {};
@@ -33,7 +44,7 @@ function doPost(e) {
     edu: clip_(p.edu, 40),
     name: clip_(p.name, 30),
     phone: phone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3'),
-    page: clip_(p.page, 200),
+    page: clip_(p.page, 400),
     time: clip_(p.time, 30),
     msg: clip_(p.msg, 500)
   };
@@ -45,7 +56,8 @@ function doPost(e) {
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); sh.setFrozenRows(1); }
     else if (sh.getLastColumn() < HEADERS.length) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]); // 새 칸 제목 추가
-    sh.appendRow([new Date(), row.cert, row.edu, row.name, "'" + row.phone, row.page, '신규', '', row.time, row.msg]);
+    var rt = route_(row.page);
+    sh.appendRow([new Date(), row.cert, row.edu, row.name, "'" + row.phone, row.page, '신규', '', row.time, row.msg, rt.from, rt.ref, rt.src, rt.entry]);
   } finally {
     lock.releaseLock();
   }
@@ -64,6 +76,7 @@ function doPost(e) {
       '연락 희망 시간: ' + (row.time || '-'),
       '문의 내용: ' + (row.msg || '-'),
       '신청 페이지: ' + row.page,
+      '누른 버튼: ' + (route_(row.page).from || '-') + ' / 신청 직전 페이지: ' + (route_(row.page).ref || '-') + ' / 유입: ' + (route_(row.page).src || '-') + ' / 최초 방문: ' + (route_(row.page).entry || '-'),
       '접수 시각: ' + when,
       '',
       '전체 목록: ' + ss.getUrl()

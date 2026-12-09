@@ -46,7 +46,7 @@
       "address": "서울특별시 강북구 인수봉로38가길 17",
       "phone": "010-4330-7473",
       "privacyOfficer": "박가영",
-      "privacyEffective": "2026-12-02",
+      "privacyEffective": "2026-12-16",
       "retention": "상담 종료 후 1년"
     },
     "consultNote": "상담 신청 수신 주소: tools/consult-form.gs 를 구글 Apps Script 웹 앱으로 배포한 URL(https://script.google.com/macros/s/.../exec)을 넣으세요.",

@@ -216,7 +216,7 @@ ${footerCols(R)}
   </div>
   <div class="biz">${bizLine()}<br>
   본 사이트는 공공기관이 아닌 민간 서비스이며, 자격·법령 정보는 반드시 공식 기관에서 최신 기준을 확인하세요.</div>
-</div></footer><script src="${R}assets/menu.js" defer></script>${R === './' ? '' : `<div class="site-mbar"><a class="btn btn-kakao" href="${esc(cfg.site.kakaoChat || '#')}" target="_blank" rel="noopener">카카오톡 상담</a><a class="btn" href="${R}consult/?from=mbar">무료 상담</a></div>`}${SCROLL_FIX}`;
+</div></footer><script src="${R}assets/menu.js" defer></script><script src="${R}assets/track.js" data-start="${BIZ.privacyEffective}" defer></script>${R === './' ? '' : `<div class="site-mbar"><a class="btn btn-kakao" href="${esc(cfg.site.kakaoChat || '#')}" target="_blank" rel="noopener">카카오톡 상담</a><a class="btn" href="${R}consult/?from=mbar">무료 상담</a></div>`}${SCROLL_FIX}`;
 
 // 공식 로고 (assets/brand/, tools/make-brand.mjs 로 생성)
 const LOGO = R => `<img src="${R}assets/brand/logo.webp" alt="${NAME}" width="673" height="189">`;
@@ -1005,7 +1005,7 @@ ${FOOTER_CSS(R)}
     </ul>
   </div>
   <div class="cl-form">
-    <form id="cf" data-endpoint="${endpoint}" novalidate>
+    <form id="cf" data-endpoint="${endpoint}" data-track-start="${BIZ.privacyEffective}" novalidate>
       <h2>무료 상담 신청</h2>
       <p class="qs">1분이면 충분해요. 상담은 무료예요.</p>
       <p id="cf-manager" hidden style="align-items:center;gap:10px;background:#fff7f1;border:1px solid #ffd9c2;border-radius:10px;padding:8px 12px;margin:0 0 4px;font-size:14px"></p>
@@ -1622,7 +1622,7 @@ ${siteFooter(R)}
   const body = [
     `<p class="pv-lead">${esc(BIZ.name)}(이하 "회사")는 "${NAME}"(${esc(cfg.site.displayUrl)}) 서비스를 운영하면서 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>`,
     sec('1. 개인정보의 처리 목적', `<p>회사는 다음 목적으로만 개인정보를 처리하며, 목적이 바뀌면 별도 동의를 받는 등 필요한 조치를 합니다.</p>${ul(['자격 취득·응시자격·학습 방법에 관한 무료 상담 신청 접수와 상담 연락', '상담 이력 관리와 문의 응대'])}`),
-    sec('2. 처리하는 개인정보 항목과 수집 방법', ul(['필수 항목: 연락처(휴대전화 번호)', '선택 항목: 이름, 관심 자격, 최종 학력, 연락 희망 시간, 문의 내용', '자동 기록: 상담을 신청한 페이지 주소, 신청 일시', '수집 방법: 사이트의 상담 신청 양식에 이용자가 직접 입력']) + '<p>회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>'),
+    sec('2. 처리하는 개인정보 항목과 수집 방법', ul(['필수 항목: 연락처(휴대전화 번호)', '선택 항목: 이름, 관심 자격, 최종 학력, 연락 희망 시간, 문의 내용', '자동 기록: 상담을 신청한 페이지 주소(신청 직전에 보던 페이지 포함), 최초 방문 페이지와 유입 경로(접속 전 사이트: 검색 서비스, AI 서비스, 카카오톡 채널 등), 신청 일시', '수집 방법: 사이트의 상담 신청 양식에 이용자가 직접 입력']) + '<p>회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>'),
     sec('3. 개인정보의 보유 및 이용 기간', `<p>상담 신청 정보는 <b>${esc(BIZ.retention)}</b> 동안 보유한 뒤 지체 없이 파기합니다. 이용자가 삭제를 요청하면 즉시 파기합니다. 다른 법령에 따라 보존해야 하는 경우에는 그 기간 동안 보관합니다.</p>`),
     sec('4. 개인정보의 제3자 제공', '<p>회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 앞으로 제공이 필요해지면 제공받는 자, 목적, 항목, 보유 기간을 알리고 별도 동의를 받습니다.</p>'),
     sec('5. 개인정보 처리업무의 위탁 및 국외 이전', `<p>회사는 상담 신청 정보를 저장하고 담당자에게 알림을 보내기 위해 다음과 같이 업무를 위탁하며, 이 과정에서 개인정보가 국외 서버에 저장될 수 있습니다.</p>
@@ -1631,7 +1631,7 @@ ${siteFooter(R)}
 <tr><th>위탁 업무</th><td>상담 신청 정보 저장(Google 스프레드시트), 담당자 알림 메일 발송</td></tr>
 <tr><th>이전 국가</th><td>미국 등 Google 데이터센터 소재 국가</td></tr>
 <tr><th>이전 일시 및 방법</th><td>상담 신청 시 정보통신망을 통해 전송</td></tr>
-<tr><th>이전 항목</th><td>연락처, 이름, 관심 자격, 최종 학력, 연락 희망 시간, 문의 내용, 신청 페이지 주소, 신청 일시</td></tr>
+<tr><th>이전 항목</th><td>연락처, 이름, 관심 자격, 최종 학력, 연락 희망 시간, 문의 내용, 신청 페이지 주소, 최초 방문 페이지, 유입 경로, 신청 일시</td></tr>
 <tr><th>보유 및 이용 기간</th><td>위 3번의 보유 기간과 같음(위탁 계약 종료 시까지)</td></tr>
 <tr><th>수탁자 연락처</th><td><a href="https://support.google.com/policies/contact/general_privacy_form" rel="nofollow">Google 개인정보 문의</a></td></tr>
 </tbody></table>
@@ -1639,10 +1639,10 @@ ${siteFooter(R)}
     sec('6. 개인정보의 파기 절차 및 방법', ul(['보유 기간이 지나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다.', '전자 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.'])),
     sec('7. 정보주체의 권리와 행사 방법', `<p>이용자는 언제든지 자신의 개인정보 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 아래 개인정보 보호책임자에게 전화로 요청하시면 지체 없이 조치합니다. 법정대리인이나 위임을 받은 사람을 통해서도 요청할 수 있습니다.</p>`),
     sec('8. 개인정보의 안전성 확보 조치', ul(['상담 신청 정보는 접근 권한이 있는 담당자만 열람할 수 있도록 관리합니다.', '계정 비밀번호와 2단계 인증 등으로 저장 공간에 대한 접근을 통제합니다.', '개인정보를 다루는 담당자를 최소한으로 지정합니다.'])),
-    sec('9. 쿠키 등 자동 수집 장치', '<p>회사는 현재 이용자를 식별하는 쿠키나 방문 분석 도구를 사용하지 않습니다. 앞으로 사용하게 되면 이 방침을 개정해 알립니다.</p>'),
+    sec('9. 쿠키 등 자동 수집 장치', '<p>회사는 이용자를 식별하는 쿠키나 방문 분석 도구를 사용하지 않습니다. 다만 상담 신청 경로를 파악하기 위해 이용자의 브라우저 임시 저장소(세션 저장소)에 최초 방문 페이지와 유입 경로를 기록하며, 브라우저 탭을 닫으면 삭제됩니다. 이 정보는 이용자가 상담 신청 양식을 보낼 때에만 위 2항의 자동 기록 항목으로 함께 전송되고, 방문만 한 경우에는 회사로 전송되거나 저장되지 않습니다. 앞으로 다른 방식을 사용하게 되면 이 방침을 개정해 알립니다.</p>'),
     sec('10. 개인정보 보호책임자', `<table><tbody><tr><th>개인정보 보호책임자</th><td>${esc(BIZ.privacyOfficer)}</td></tr><tr><th>연락처</th><td>${esc(BIZ.phone)}</td></tr></tbody></table>`),
     sec('11. 권익침해 구제 방법', `<p>개인정보 침해에 대한 신고나 상담이 필요하면 아래 기관에 문의할 수 있습니다.</p>${ul(['개인정보분쟁조정위원회: 1833-6972 (www.kopico.go.kr)', '개인정보침해신고센터: 국번 없이 118 (privacy.kisa.or.kr)', '대검찰청: 국번 없이 1301 (www.spo.go.kr)', '경찰청: 국번 없이 182 (ecrm.police.go.kr)'])}`),
-    sec('12. 개인정보처리방침의 시행 및 변경', `<p>이 개인정보처리방침은 <b>${esc(BIZ.privacyEffective)}</b>부터 적용됩니다. 내용이 바뀌면 시행 7일 전부터 이 페이지에 알립니다.</p>`),
+    sec('12. 개인정보처리방침의 시행 및 변경', `<p>이 개인정보처리방침은 <b>${esc(BIZ.privacyEffective)}</b>부터 적용됩니다. 내용이 바뀌면 시행 7일 전부터 이 페이지에 알립니다.</p>${ul(['2026-12-16 시행: 상담 신청 경로(신청 직전에 보던 페이지, 최초 방문 페이지, 유입 경로)를 자동 기록하는 항목과 브라우저 세션 저장소 사용 안내를 추가했습니다.', '2026-12-02 시행: 최초 제정'])}`),
   ].join('\n');
   write('privacy/index.html', `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1672,7 +1672,7 @@ ${siteFooter(R)}
   const answerOf = x => { const m = String(x.body).replace(/\r\n/g, '\n').match(/^:::[ \t]*answer[^\n]*\n([\s\S]*?)\n:::[ \t]*$/m); return m ? mdPlain(m[1]) : String(x.description || ''); };
   const tagOf = t => '#' + String(t).replace(/[()·\s]/g, '');
   const posts = COLUMNS.slice(0, 30).map((x, i) => {
-    const url = `${SITE}/columns/${x.slug}/`;
+    const url = `${SITE}/columns/${x.slug}/?utm_source=kakao&utm_medium=channel&utm_campaign=news`;
     const tags = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])].slice(0, 4).map(tagOf).join(' ');
     const head = `[자격 칼럼] ${x.title}`;
     const bodyText = [answerOf(x), '', `전체 내용 보기: ${url}`, ...(tags ? ['', tags] : [])].join('\n');

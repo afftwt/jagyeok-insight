@@ -22,6 +22,23 @@ if (mgr && mgrBox) {
   mgrBox.hidden = false; mgrBox.style.display = 'flex';
 }
 
+// 신청 경로: 시행일(개인정보처리방침) 이후에는 클릭한 페이지·유입 사이트·최초 방문 페이지를 신청 페이지 주소 뒤에 붙여 보냅니다.
+const TRACK_START = Date.parse((form.dataset.trackStart || '') + 'T00:00:00+09:00');
+function pageInfo() {
+  if (!TRACK_START || Date.now() < TRACK_START) return location.href;
+  let base = location.pathname + location.search;
+  try { base = decodeURIComponent(base); } catch (_) {}
+  let ref = '';
+  try { const u = new URL(document.referrer); if (u.hostname === location.hostname && !u.pathname.startsWith('/consult/')) ref = u.pathname; } catch (_) {}
+  let en = {};
+  try { en = JSON.parse(sessionStorage.getItem('ci_entry') || '{}'); } catch (_) {}
+  const add = [];
+  if (ref) add.push('ref=' + ref.slice(0, 70));
+  if (en.s) add.push('src=' + en.s);
+  if (en.p && en.p !== ref) add.push('entry=' + en.p.slice(0, 70));
+  return add.length ? base + (base.includes('?') ? '&' : '?') + add.join('&') : base;
+}
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const err = form.querySelector('.qerr'), btn = form.querySelector('button[type=submit]');
@@ -31,7 +48,7 @@ form.addEventListener('submit', async e => {
   if (digits.length < 9 || digits.length > 11) return fail('연락처를 정확히 입력해 주세요.');
   if (fd.get('agree') !== 'Y') return fail('개인정보 수집·이용에 동의해 주세요.');
   err.hidden = true; btn.disabled = true; btn.textContent = '전송 중…';
-  fd.set('page', location.href);
+  fd.set('page', pageInfo());
   if (!ENDPOINT) return fail('상담 신청 접수를 준비 중입니다. 잠시 후 다시 시도해 주세요.');
   try {
     const r = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(fd) });
