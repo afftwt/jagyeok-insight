@@ -244,7 +244,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
 {
   const R = '';
   const title = '자격 인사이트 | 응시자격부터 합격까지 자격증 무료 상담';
-  const desc = '학력·경력이 부족해도 학점은행제로 응시자격을 갖추고, 산업안전기사·정보처리기사 등 주요 기사 종목은 필기·실기 온라인 특강으로 준비할 수 있습니다. 무료 상담으로 나에게 맞는 준비 순서를 확인하세요.';
+  const desc = '학력·경력이 부족한 분들이 학점은행제로 기사·산업기사 응시자격을 갖추도록 돕는 자격증 정보·무료 상담 서비스입니다.';
   let h = fs.readFileSync('src/index.html', 'utf8');
   // 검색엔진 소유 확인 태그 (data/certs.json 의 site.verification)
   const V = cfg.site.verification || {};
@@ -256,7 +256,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
       description: cfg.site.definition, logo: SITE + '/assets/brand/mark-192.png', image: SITE + '/assets/brand/logo.png', parentOrganization: { '@type': 'Organization', name: BIZ.name },
       ...(MANAGERS.length ? { employee: MANAGERS.map(m => ({ '@type': 'Person', '@id': `${SITE}/managers/#${m.id}`, name: m.name })) } : {}),
       sameAs: [...CHANNELS.map(c => c.url), String(cfg.site.kakaoChat || '').replace(/\/chat$/, '')].filter(Boolean) });
-  h = h.replaceAll('{{HEAD}}', head).replaceAll('{{GNB}}', GNB('./')).replaceAll('{{MEGA_COLS}}', megaCols(R)).replaceAll('{{FOOTER}}', siteFooter('./')).replaceAll('{{KAKAO}}', esc(cfg.site.kakaoChat || '#')).replaceAll('{{CONSULT_ENDPOINT}}', String(cfg.site.consultEndpoint || '').replace(/[^A-Za-z0-9:/._\-?=&]/g, '')).replaceAll('{{ROOT}}', R === '' ? './' : R);
+  h = h.replaceAll('{{DESC}}', esc(desc)).replaceAll('{{HEAD}}', head).replaceAll('{{GNB}}', GNB('./')).replaceAll('{{MEGA_COLS}}', megaCols(R)).replaceAll('{{FOOTER}}', siteFooter('./')).replaceAll('{{KAKAO}}', esc(cfg.site.kakaoChat || '#')).replaceAll('{{CONSULT_ENDPOINT}}', String(cfg.site.consultEndpoint || '').replace(/[^A-Za-z0-9:/._\-?=&]/g, '')).replaceAll('{{ROOT}}', R === '' ? './' : R);
   // {{ROOT}}certs/ → ./certs/ 가 되므로 그대로 동작합니다.
   write('index.html', h);
 }
