@@ -1793,6 +1793,63 @@ ${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발�
 ${siteFooter(R)}
 <script>${KN_JS}</script>
 </body></html>`);
+
+  // 브런치 초안: 칼럼 요약이 아니라, 칼럼 속 질문 하나를 골라 그 질문에 집중한 글의 뼈대를 만듭니다 (칼럼의 FAQ 한 개가 글 한 편).
+  // 브런치 계정은 박가영 멘토 개인 계정이라, 작성자가 박가영 멘토인 칼럼을 먼저 보여 주고 나머지는 확인 후 쓰도록 따로 묶습니다.
+  const BR_MENTOR = '박가영';
+  const faqAll = x => blocks(x.body, 'faq').flatMap(b => b.split(/\n\s*\n/)).map(g => { const q = g.match(/^Q\.\s*([\s\S]*?)\nA\.\s*([\s\S]*)$/); return q ? [mdPlain(q[1]), mdPlain(q[2])] : null; }).filter(Boolean);
+  const brDrafts = p => {
+    const x = p.x, ans = answerOf(x), facts = factsOf(x), src = sourceOf(x);
+    const url = `${SITE}/columns/${x.slug}/?utm_source=brunch`;
+    const sub = `${String(x.date).slice(0, 4)}년 ${Number(String(x.date).slice(5, 7))}월 공식 자료 기준`;
+    return faqAll(x).map(([q, a], j) => ({ j, q, sub, url, body: [a, '',
+      '■ 큰 그림', ans, '',
+      ...(facts.length ? ['■ 확인한 공식 기준', ...facts, ''] : []),
+      ...(src ? [`※ ${src}`, ''] : []),
+      '■ 상담하면서 자주 보는 상황', '(박가영 멘토가 직접 겪은 상황을 2~3문장으로 적어 주세요. 사실만 쓰고 합격을 보장하는 표현은 쓰지 않습니다. 이 안내 문장은 지우세요.)', '',
+      '■ 더 알아보려면', '이 질문과 관련한 표와 사례, 전체 근거는 아래 칼럼에 정리해 두었습니다.', '',
+      `— 자격 인사이트 ${BR_MENTOR} 멘토`].join('\n') }));
+  };
+  const brCard = p => {
+    const ds = brDrafts(p); if (!ds.length) return '';
+    return `<section class="kn-card">
+  <div class="kn-meta">${p.x.date}${p.x.author ? ` · ${esc(p.x.author)}` : ''} · <a href="${R}columns/${p.x.slug}/" target="_blank" rel="noopener">칼럼 열어 보기</a></div>
+  <h2>${esc(p.x.title)}</h2>
+  ${imgBox(p, `${p.x.slug}.png`, '커버 이미지', '1200×630 (가로형)')}
+  ${ds.map(d => `<details class="kn-q"><summary>${esc(d.q)}</summary>
+  ${field(`rt${p.i}_${d.j}`, '글 제목', d.q)}
+  ${field(`rs${p.i}_${d.j}`, '부제', d.sub)}
+  ${field(`rb${p.i}_${d.j}`, '본문', d.body, 14)}
+  ${field(`rl${p.i}_${d.j}`, '링크 (본문 아래에 따로 붙여 넣기)', d.url)}</details>`).join('\n  ')}
+</section>`;
+  };
+  const mine = posts.filter(p => String(p.x.author || '').includes(BR_MENTOR)), others = posts.filter(p => !String(p.x.author || '').includes(BR_MENTOR));
+  const brCss = css + '.kn-q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fcfcfe}.kn-q summary{cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.6}.kn-warn{background:#fff4ec;border:1px solid #f3cdb2;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px;color:#6b3a14;line-height:1.7}.kn-sec{font-size:16px;margin:26px 0 4px}.kn-sec small{font-weight:600;color:#5f6675;margin-left:6px;font-size:13px}';
+  const brTitle = `브런치 초안 | ${NAME}`, brDesc = '박가영 멘토 브런치에 올릴 글의 뼈대입니다.';
+  write('brunch-posts/index.html', `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${brTitle}</title><meta name="description" content="${esc(brDesc)}">
+${headTags({ title: brTitle, desc: brDesc, path: '/brunch-posts/', index: false })}
+${FONT}
+<link rel="stylesheet" href="${R}assets/hub.css">
+${FOOTER_CSS(R)}
+<style>${brCss}</style>
+</head><body>
+<header><div class="wrap"><a class="logo" href="${R}">${LOGO(R)}</a>${GNB(R, '')}<div class="headercta">${HDR_KAKAO}<a class="btn" href="${R}consult/?from=header">무료 상담</a></div></div></header>
+<section class="hero"><div class="wrap kn-wrap"><div class="crumb"><a href="${R}">홈</a> › 브런치 초안</div><h1>브런치 초안</h1><p>칼럼 속 질문 하나를 골라 쓰는 글의 뼈대예요. 질문을 눌러 펼치고 복사해 가세요.</p></div></section>
+<main class="wrap kn-wrap">
+<div class="kn-how"><h2>올리는 방법</h2>
+<ol><li>아래에서 칼럼을 고르고, 쓰고 싶은 <b>질문 한 개</b>를 눌러 펼칩니다. 칼럼 하나에서 질문마다 서로 다른 글을 쓸 수 있어요.</li><li>브런치 글쓰기에서 제목, 부제, 본문을 붙여 넣고 커버 이미지를 넣습니다.</li><li><b>본문의 괄호 안내 문장은 반드시 박가영 멘토가 직접 쓴 경험으로 바꾸거나 지웁니다.</b> 초안은 뼈대일 뿐이라, 멘토의 이야기가 들어가야 칼럼 요약과 다른 글이 됩니다.</li><li>본문 아래에 링크를 따로 붙여 넣고 Enter를 눌러 링크 카드로 만듭니다.</li></ol>
+<p>칼럼 내용을 그대로 옮기지 마세요. 같은 글이 두 곳에 있으면 어느 쪽이 원본인지 흐려집니다. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
+<h2 class="kn-sec">박가영 멘토가 쓴 칼럼 <small>${mine.length}편</small></h2>
+${mine.length ? mine.map(brCard).join('\n') : '<div class="kn-empty">박가영 멘토 작성 칼럼이 아직 없어요.</div>'}
+<h2 class="kn-sec">다른 멘토·편집팀의 칼럼 <small>${others.length}편</small></h2>
+<div class="kn-warn">이 칼럼들은 작성자가 박가영 멘토가 아닙니다. 브런치는 박가영 멘토 개인 계정이므로, 해당 내용을 박가영 멘토가 직접 확인하고 자기 경험으로 다시 쓸 수 있을 때만 사용하세요. 다른 사람이 쓴 글을 그대로 올리면 작성자 표기가 사실과 달라집니다.</div>
+${others.map(brCard).join('\n')}
+</main>
+${siteFooter(R)}
+<script>${KN_JS}</script>
+</body></html>`);
 }
 
 // 4) 옛 주소 → 새 주소 연결 페이지 ----------------------------------------
