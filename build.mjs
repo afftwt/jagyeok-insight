@@ -255,7 +255,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
     ld({ '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', name: NAME, alternateName: [cfg.site.nameEn, cfg.site.displayUrl].filter(Boolean), url: SITE + '/',
       description: cfg.site.definition, logo: SITE + '/assets/brand/mark-192.png', image: SITE + '/assets/brand/logo.png', parentOrganization: { '@type': 'Organization', name: BIZ.name },
       ...(MANAGERS.length ? { employee: MANAGERS.map(m => ({ '@type': 'Person', '@id': `${SITE}/managers/#${m.id}`, name: m.name })) } : {}),
-      sameAs: [...CHANNELS.map(c => c.url), String(cfg.site.kakaoChat || '').replace(/\/chat$/, '')].filter(Boolean) });
+      sameAs: [...CHANNELS.map(c => c.url), ...(cfg.site.sameAs || []), String(cfg.site.kakaoChat || '').replace(/\/chat$/, '')].filter(Boolean) });
   h = h.replaceAll('{{DESC}}', esc(desc)).replaceAll('{{HEAD}}', head).replaceAll('{{GNB}}', GNB('./')).replaceAll('{{MEGA_COLS}}', megaCols(R)).replaceAll('{{FOOTER}}', siteFooter('./')).replaceAll('{{KAKAO}}', esc(cfg.site.kakaoChat || '#')).replaceAll('{{CONSULT_ENDPOINT}}', String(cfg.site.consultEndpoint || '').replace(/[^A-Za-z0-9:/._\-?=&]/g, '')).replaceAll('{{ROOT}}', R === '' ? './' : R);
   // {{ROOT}}certs/ → ./certs/ 가 되므로 그대로 동작합니다.
   write('index.html', h);
