@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 새로운 전공의 첫걸음, 요건부터 차근차근 함께 확인해 드릴게요!
 category:
   - 학점은행제
-draft: false
+draft: true
 certs: []
 ---
 :::answer 결론
