@@ -10,7 +10,7 @@ author: 박가영 멘토
 mentorNote: 식물보호기사 응시자격부터 시험 준비까지 차근차근 함께해 드릴게요!
 certs:
   - plant-protection-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
