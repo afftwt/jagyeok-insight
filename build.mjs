@@ -71,6 +71,8 @@ const REVIEWS = (fs.existsSync('content/reviews') ? fs.readdirSync('content/revi
   })
   .filter(r => r.title && r.consent === true && (!r.draft || process.env.INCLUDE_DRAFTS) && isLive(r))
   .sort((a, b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
+// 자격증별 '이 자격증만의 포인트' 섹션과 추가 FAQ (형제 자격증 페이지와의 중복을 줄이는 고유 내용)
+const POINTS = fs.existsSync('data/cert-points.json') ? JSON.parse(fs.readFileSync('data/cert-points.json', 'utf8')).points : {};
 const stats = fs.existsSync('data/stats.json') ? JSON.parse(fs.readFileSync('data/stats.json', 'utf8')) : { certs: [] };
 const SITE = cfg.site.url.replace(/\/$/, '');
 const NAME = cfg.site.name;
@@ -407,7 +409,15 @@ for (const c of cfg.certs) {
   const related = rel.slice(0, 3).map(r => `<a href="${certUrl(R, r.t)}"><span class="why">${r.why}</span><b>${r.t.name}</b><span>${esc(r.text)}</span></a>`).join('');
 
   // FAQ: 직접 작성 + 통계로 만든 질문
-  const faq = [...(ct.faq || [])];
+  const pt = POINTS[c.slug];
+  const faq = [...(ct.faq || []), ...((pt && pt.faq) || [])];
+  const ptHtml = pt ? `<section id="point">
+    <h2>${esc(pt.title)}</h2>
+    ${(pt.body || []).map(t => `<p class="pt-p">${esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('\n    ')}
+    ${(pt.tables || []).map(t => `<h3 class="pt-h">${esc(t.title)}</h3>
+    <div class="pt-tbl"><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${t.src ? `<p class="pt-src">출처: ${esc(t.src)}</p>` : ''}`).join('\n    ')}
+  </section>` : '';
   if (s) {
     faq.push({ q: `${c.name} 합격률은 어느 정도인가요?`, a: `${s.lastL} ${s.k1} 합격률은 ${s.last.written.passRate}%, ${s.k2} 합격률은 ${s.last.practical.passRate}%입니다. 최근 ${s.years.length}${s.unit}(${span}) 평균은 ${s.k1} ${avg(s.w.rate)}%, ${s.k2} ${avg(s.p.rate)}%입니다.` });
     const d = (s.last.written.examined - s.first.written.examined) / s.first.written.examined * 100;
@@ -448,7 +458,7 @@ ${FOOTER_CSS(R)}
 </div></div>
 
 <div class="toc"><div class="wrap" id="toc">
-  <a href="#exam" class="on">시험 과목·합격 기준</a><a href="#passrate">합격률</a><a href="#related">관련 자격</a><a href="#faq">자주 묻는 질문</a>
+  <a href="#exam" class="on">시험 과목·합격 기준</a><a href="#passrate">합격률</a>${pt ? '<a href="#point">이 자격증만의 포인트</a>' : ''}<a href="#related">관련 자격</a><a href="#faq">자주 묻는 질문</a>
 </div></div>
 
 <div class="wrap layout">
@@ -465,6 +475,8 @@ ${FOOTER_CSS(R)}
     ${s ? `<p class="sub">${span} · ${s.org} 통계</p>` : ''}
     ${passrate}
   </section>
+
+  ${ptHtml}
 
   <section id="related">
     <div class="memo"><b>④ 관련 자격</b> · 같은 분야·상하위 등급으로 내부 링크를 걸어 크롤링 경로를 늘립니다.</div>
