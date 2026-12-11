@@ -240,6 +240,7 @@ function headTags({ title, desc, path, index = true, type = 'website', image = S
     '<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">',
     `<meta property="og:image" content="${esc(image)}">`,
     `<link rel="canonical" href="${url}">`,
+    `<link rel="alternate" type="application/rss+xml" title="${NAME} 칼럼·공지" href="${SITE}/rss.xml">`,
     index ? '' : '<meta name="robots" content="noindex, follow">',
     `<meta property="og:type" content="${type}">`,
     `<meta property="og:site_name" content="${NAME}">`,
@@ -1894,6 +1895,43 @@ const lastmodOf = u => {
   if (u === '/reviews/') return latest(...REVIEWS.map(c => c.date));
   return asOf;
 };
+// 4-1) RSS 피드 (rss.xml): 칼럼 + 공지사항 최신 30개. 네이버 서치어드바이저·다음 등에 제출하면 새 글을 빨리 수집해요.
+// 예약 발행 글은 공개 시간이 지나야 들어갑니다(COLUMNS·NOTICES 가 이미 걸러 둠).
+{
+  const rfc822 = iso => new Date(iso).toUTCString().replace('GMT', '+0000');
+  const cdata = h => `<![CDATA[${String(h).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
+  const abs = h => h.replace(/(href|src)="\/(?!\/)/g, `$1="${SITE}/`);
+  const strip = md => String(md || '').replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)|[#>*_`|]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+  const items = [
+    ...COLUMNS.map(x => ({ x, path: `/columns/${x.slug}/`, cats: [...x.certs.map(s => certBySlug(s)?.name).filter(Boolean), ...(x.category || [])], kind: '자격 칼럼', author: x.author || '자격 인사이트 편집팀' })),
+    ...NOTICES.map(x => ({ x, path: `/notices/${x.slug}/`, cats: [x.category], kind: '공지사항', author: NAME })),
+  ].sort((a, b) => b.x.published.localeCompare(a.x.published)).slice(0, 30);
+  const last = items[0] ? rfc822(items[0].x.published) : new Date().toUTCString();
+  fs.writeFileSync('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>${esc(NAME)} (certinsight)</title>
+  <link>${SITE}/</link>
+  <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>${esc(cfg.site.definition || '')}</description>
+  <language>ko</language>
+  <lastBuildDate>${last}</lastBuildDate>
+${items.map(({ x, path, cats, kind, author }) => `  <item>
+    <title>${esc(x.title)}</title>
+    <link>${SITE}${encodeURI(path)}</link>
+    <guid isPermaLink="true">${SITE}${encodeURI(path)}</guid>
+    <pubDate>${rfc822(x.published)}</pubDate>
+    <dc:creator>${esc(author)}</dc:creator>
+    <category>${esc(kind)}</category>
+${[...new Set(cats)].map(c => `    <category>${esc(c)}</category>`).join('\n')}
+    <description>${esc(x.description || strip(x.body).slice(0, 160))}</description>
+    <content:encoded>${cdata(abs(marked.parse(x.body)))}</content:encoded>
+  </item>`).join('\n')}
+</channel>
+</rss>
+`);
+}
+
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${SITE}${encodeURI(u)}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join('\n')}
