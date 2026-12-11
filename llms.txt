@@ -35,6 +35,7 @@
 
 ## 최근 칼럼
 - [학점은행제 타전공 학위, 4년제 비전공자도 취득할 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/credit-bank-other-major-degree-non-major/)
+- [전기공사기사와 전기기사의 취업 분야는 어떻게 다를까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-engineer-vs-construction-career/)
 - [산업안전기사 산업안전산업기사 차이: 응시자격·선임 비교](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-engineer-vs-industrial-engineer/)
 - [건설안전기사 응시자격, 건설현장 경력도 인정받을 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-engineer-work-experience/)
 - [식물보호기사 필기·실기 시험과목과 합격 기준은?](https://xn--i89an39a22eoa2j285e.kr/columns/plant-protection-engineer-exam-subjects/)
@@ -43,7 +44,6 @@
 - [대학 중퇴자 정보처리기사 응시자격, 기존 학점 활용 방법](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-college-dropout-credits/)
 - [건설안전산업기사 응시자격, 고졸도 41학점으로 준비할 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-industrial-engineer-high-school-eligibility/)
 - [소방설비기사 전기와 기계 중 무엇을 먼저 따야 할까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-protection-engineer-electrical-vs-mechanical/)
-- [산업안전기사 안전관리자 선임, 자격증만 따면 될까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-engineer-safety-manager/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
