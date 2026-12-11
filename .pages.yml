@@ -15,6 +15,7 @@ content:
       fields:
         - title
         - date
+        - time
         - author
         - draft
       primary: title
@@ -51,6 +52,37 @@ content:
         label: 발행일
         type: date
         required: true
+      - name: time
+        label: 발행 시간
+        type: select
+        options:
+          values: &a1
+            - 00:00
+            - 01:00
+            - 02:00
+            - 03:00
+            - 04:00
+            - 05:00
+            - 06:00
+            - 07:00
+            - 08:00
+            - 09:00
+            - 10:00
+            - 11:00
+            - 12:00
+            - 13:00
+            - 14:00
+            - 15:00
+            - 16:00
+            - 17:00
+            - 18:00
+            - 19:00
+            - 20:00
+            - 21:00
+            - 22:00
+            - 23:00
+        description: "예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을
+          수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요."
       - name: updated
         label: 수정일
         type: date
@@ -151,6 +183,7 @@ content:
         - title
         - category
         - date
+        - time
         - pinned
         - draft
       primary: title
@@ -180,6 +213,13 @@ content:
         label: 게시일
         type: date
         required: true
+      - name: time
+        label: 발행 시간
+        type: select
+        options:
+          values: *a1
+        description: "예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을
+          수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요."
       - name: pinned
         label: 상단 고정
         type: boolean
@@ -296,6 +336,13 @@ content:
         label: 게시일
         type: date
         required: true
+      - name: time
+        label: 발행 시간
+        type: select
+        options:
+          values: *a1
+        description: "예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을
+          수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요."
       - name: slug
         label: 주소(영문, 선택)
         type: string

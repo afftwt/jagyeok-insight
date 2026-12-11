@@ -15,6 +15,18 @@ const cfg = JSON.parse(fs.readFileSync('data/certs.json', 'utf8'));
 const MANAGERS = fs.existsSync('data/managers.json') ? JSON.parse(fs.readFileSync('data/managers.json', 'utf8')).managers : [];
 const managerOf = author => MANAGERS.find(m => String(author || '').includes(m.name));
 
+// 예약 발행: 발행일(date) + 발행 시간(time, 한국 시간, 1시간 단위)이 지나야 사이트에 나와요.
+// GitHub Action(build.yml)이 매시간 다시 빌드해서, 시간이 된 글을 자동으로 공개합니다. 발행 시간을 비우면 그날 0시예요.
+const NOW = process.env.BUILD_NOW ? Date.parse(process.env.BUILD_NOW) : Date.now(); // BUILD_NOW 는 예약 발행 시험용 (예: 2026-12-12T00:30:00+09:00)
+const pubTime = v => {
+  if (typeof v === 'number' && v >= 0 && v < 1440) return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`; // YAML 1.1 식 10:00 → 600
+  const m = String(v ?? '').trim().match(/^(\d{1,2}):(\d{2})$/);
+  return m && +m[1] < 24 ? `${m[1].padStart(2, '0')}:${m[2]}` : '00:00';
+};
+const publishedAt = (date, time) => `${date}T${pubTime(time)}:00+09:00`;
+const isLive = x => process.env.INCLUDE_DRAFTS || new Date(x.published) <= NOW;
+const PUBLISH_HOURS = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00`);
+
 // 자격 칼럼: content/columns/*.md (관리자 화면 Pages CMS에서 작성 → 저장하면 GitHub Action이 다시 빌드)
 const COLUMNS = (fs.existsSync('content/columns') ? fs.readdirSync('content/columns') : [])
   .filter(f => f.endsWith('.md'))
@@ -25,9 +37,9 @@ const COLUMNS = (fs.existsSync('content/columns') ? fs.readdirSync('content/colu
     const slug = String(meta.slug || f.replace(/\.md$/, '')).trim().toLowerCase().replace(/[^a-z0-9가-힣-]+/g, '-').replace(/^-+|-+$/g, '');
     const d = meta.date ? new Date(meta.date) : fs.statSync(`content/columns/${f}`).mtime;
     const date = isNaN(d) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
-    return { ...meta, slug, file: f, date, body: m ? m[2] : raw, certs: [].concat(meta.certs || []).filter(Boolean), category: [...new Set([].concat(meta.category || []).filter(Boolean).concat((m ? m[2] : raw).includes('학점은행제') ? ['학점은행제'] : []))] };
+    return { ...meta, slug, file: f, date, published: publishedAt(date, meta.time), body: m ? m[2] : raw, certs: [].concat(meta.certs || []).filter(Boolean), category: [...new Set([].concat(meta.category || []).filter(Boolean).concat((m ? m[2] : raw).includes('학점은행제') ? ['학점은행제'] : []))] };
   })
-  .filter(c => c.title && (!c.draft || process.env.INCLUDE_DRAFTS))
+  .filter(c => c.title && (!c.draft || process.env.INCLUDE_DRAFTS) && isLive(c))
   .sort((a, b) => b.date.localeCompare(a.date));
 // 공지사항: content/notices/*.md (관리자 화면 Pages CMS의 "공지사항"에서 작성). 상단 고정(pinned) 글이 맨 위, 나머지는 최신순.
 const NOTICE_CATS = ['공지', '행정절차', '개강반 안내', '이벤트'];
@@ -41,9 +53,9 @@ const NOTICES = (fs.existsSync('content/notices') ? fs.readdirSync('content/noti
     const d = meta.date ? new Date(meta.date) : fs.statSync(`content/notices/${f}`).mtime;
     const date = isNaN(d) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
     const category = NOTICE_CATS.includes(meta.category) ? meta.category : '공지';
-    return { ...meta, slug, file: f, date, category, pinned: Boolean(meta.pinned), body: m ? m[2] : raw };
+    return { ...meta, slug, file: f, date, published: publishedAt(date, meta.time), category, pinned: Boolean(meta.pinned), body: m ? m[2] : raw };
   })
-  .filter(n => n.title && (!n.draft || process.env.INCLUDE_DRAFTS))
+  .filter(n => n.title && (!n.draft || process.env.INCLUDE_DRAFTS) && isLive(n))
   .sort((a, b) => (b.pinned - a.pinned) || b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
 // 학습자 후기: content/reviews/*.md (관리자 화면 Pages CMS의 "학습자 후기"). 게시 동의(consent)를 켠 후기만 사이트에 나와요.
 const REVIEWS = (fs.existsSync('content/reviews') ? fs.readdirSync('content/reviews') : [])
@@ -55,9 +67,9 @@ const REVIEWS = (fs.existsSync('content/reviews') ? fs.readdirSync('content/revi
     const slug = String(meta.slug || f.replace(/\.md$/, '')).trim().toLowerCase().replace(/[^a-z0-9가-힣-]+/g, '-').replace(/^-+|-+$/g, '');
     const d = meta.date ? new Date(meta.date) : fs.statSync(`content/reviews/${f}`).mtime;
     const date = isNaN(d) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
-    return { ...meta, slug, file: f, date, body: m ? m[2] : raw };
+    return { ...meta, slug, file: f, date, published: publishedAt(date, meta.time), body: m ? m[2] : raw };
   })
-  .filter(r => r.title && r.consent === true && (!r.draft || process.env.INCLUDE_DRAFTS))
+  .filter(r => r.title && r.consent === true && (!r.draft || process.env.INCLUDE_DRAFTS) && isLive(r))
   .sort((a, b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
 const stats = fs.existsSync('data/stats.json') ? JSON.parse(fs.readFileSync('data/stats.json', 'utf8')) : { certs: [] };
 const SITE = cfg.site.url.replace(/\/$/, '');
@@ -1150,7 +1162,7 @@ ${siteFooter(R)}
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${headTags({ title, desc, path, type: 'article', image: x.cover ? (x.cover.startsWith('http') ? x.cover : SITE + x.cover) : (img ? `${SITE}${img.og}?v=${img.v}` : undefined) })}
 ${crumbLd([['홈', '/'], ['자격 칼럼', '/columns/'], [x.title, path]])}
-${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.date, dateModified: x.updated ? new Date(x.updated).toISOString().slice(0, 10) : x.date, author: mg ? { '@type': 'Person', name: mg.name, jobTitle: mg.title, url: `${SITE}/managers/#${mg.id}` } : { '@type': 'Organization', name: author }, publisher: { '@type': 'Organization', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path), ...(x.cover ? { image: x.cover.startsWith('http') ? x.cover : SITE + x.cover } : {}) })}
+${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.published, dateModified: x.updated ? new Date(x.updated).toISOString().slice(0, 10) : x.date, author: mg ? { '@type': 'Person', name: mg.name, jobTitle: mg.title, url: `${SITE}/managers/#${mg.id}` } : { '@type': 'Organization', name: author }, publisher: { '@type': 'Organization', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path), ...(x.cover ? { image: x.cover.startsWith('http') ? x.cover : SITE + x.cover } : {}) })}
 ${nb.faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: nb.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : ''}
 ${nb.howto.map(h => ld({ '@context': 'https://schema.org', '@type': 'HowTo', name: h.name, step: h.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })) })).join('\n')}
 ${headCommon(R)}
@@ -1204,13 +1216,14 @@ addEventListener('scroll',on,{passive:true});on();})();
     content: [{
       name: 'columns', label: '자격 칼럼', type: 'collection', path: 'content/columns',
       filename: '{year}-{month}-{day}-{fields.slug}.md',
-      view: { fields: ['title', 'date', 'author', 'draft'], primary: 'title', sort: ['date'], default: { sort: 'date', order: 'desc' } },
+      view: { fields: ['title', 'date', 'time', 'author', 'draft'], primary: 'title', sort: ['date'], default: { sort: 'date', order: 'desc' } },
       fields: [
         { name: 'title', label: '제목', type: 'string', required: true, description: '검색 결과에 나오는 제목이에요. 30~40자 안에서 핵심 검색어를 앞에 두세요.' },
         { name: 'slug', label: '주소(영문)', type: 'string', required: true, pattern: { regex: '^[a-z0-9-]+$', message: '영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요' }, description: '예: industrial-safety-eligibility-highschool → 자격인사이트.kr/columns/industrial-safety-eligibility-highschool/' },
         { name: 'description', label: '요약(검색 설명)', type: 'text', required: true, description: '검색 결과 제목 아래에 나오는 2문장 요약이에요. 80~120자를 권장해요.' },
         { name: 'summary', label: '3줄 요약', type: 'text', description: '새 형식(:::answer 직답 블록)으로 쓰는 글은 비워 두세요. 직답 블록과 내용이 겹쳐요. 예전 형식 글에만 써요.' },
         { name: 'date', label: '발행일', type: 'date', required: true },
+        { name: 'time', label: '발행 시간', type: 'select', options: { values: PUBLISH_HOURS }, description: '예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을 수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요.' },
         { name: 'updated', label: '수정일', type: 'date', description: '내용을 크게 고쳤을 때만 넣어 주세요.' },
         { name: 'author', label: '작성자', type: 'select', required: true, default: '자격 인사이트 편집팀', options: { values: [...MANAGERS.map(m => `${m.name} 멘토`), '자격 인사이트 편집팀'] }, description: '멘토를 고르면 글 아래에 멘토 명함이 붙고, 멘토 소개 페이지에도 이 글이 연결돼요.' },
         { name: 'mentorNote', label: '멘토의 한마디', type: 'string', description: '글 맨 아래 멘토 카드에 나와요. 이 글과 관련된 응원 한두 문장(60자 이내)을 멘토 말투로 적어 주세요. 예: 꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요! (작성자가 멘토일 때만 보여요. 합격 보장 표현은 쓰지 않아요)' },
@@ -1224,11 +1237,12 @@ addEventListener('scroll',on,{passive:true});on();})();
     }, {
       name: 'notices', label: '공지사항', type: 'collection', path: 'content/notices',
       filename: '{year}-{month}-{day}-{hour}{minute}{second}.md',
-      view: { fields: ['title', 'category', 'date', 'pinned', 'draft'], primary: 'title', sort: ['date'], default: { sort: 'date', order: 'desc' } },
+      view: { fields: ['title', 'category', 'date', 'time', 'pinned', 'draft'], primary: 'title', sort: ['date'], default: { sort: 'date', order: 'desc' } },
       fields: [
         { name: 'title', label: '제목', type: 'string', required: true, description: '예: 2027년 1학기 학점은행제 개강반 모집 안내' },
         { name: 'category', label: '분류', type: 'select', required: true, default: '공지', options: { values: NOTICE_CATS } },
         { name: 'date', label: '게시일', type: 'date', required: true },
+        { name: 'time', label: '발행 시간', type: 'select', options: { values: PUBLISH_HOURS }, description: '예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을 수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요.' },
         { name: 'pinned', label: '상단 고정', type: 'boolean', default: false, description: '켜면 목록 맨 위에 고정돼요. 중요한 공지 1~3개만 고정하는 것을 권장해요.' },
         { name: 'description', label: '한 줄 요약', type: 'string', description: '목록과 검색 결과에 나오는 짧은 설명이에요. 비워 두면 본문 앞부분이 쓰여요.' },
         { name: 'slug', label: '주소(영문, 선택)', type: 'string', pattern: { regex: '^[a-z0-9-]*$', message: '영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요' }, description: '비워 두면 파일 이름(날짜-시간)이 주소가 돼요. 예: 2027-spring-class → 자격인사이트.kr/notices/2027-spring-class/' },
@@ -1248,6 +1262,7 @@ addEventListener('scroll',on,{passive:true});on();})();
         { name: 'period', label: '준비 기간', type: 'string', description: '예: 1년 2개월' },
         { name: 'result', label: '결과', type: 'string', description: '예: 응시자격 취득, 필기 합격, 최종 합격' },
         { name: 'date', label: '게시일', type: 'date', required: true },
+        { name: 'time', label: '발행 시간', type: 'select', options: { values: PUBLISH_HOURS }, description: '예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을 수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요.' },
         { name: 'slug', label: '주소(영문, 선택)', type: 'string', pattern: { regex: '^[a-z0-9-]*$', message: '영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요' }, description: '비워 두면 파일 이름(날짜-시간)이 주소가 돼요.' },
         { name: 'draft', label: '임시저장(사이트에 안 보이게)', type: 'boolean', default: false },
         { name: 'body', label: '후기 본문', type: 'rich-text', required: true },
@@ -1331,7 +1346,7 @@ ${siteFooter(R)}
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${headTags({ title, desc, path, type: 'article' })}
 ${crumbLd([['홈', '/'], ['공지사항', '/notices/'], [x.title, path]])}
-${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.date, dateModified: x.date, author: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME }, publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path) })}
+${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: x.title, description: desc, datePublished: x.published, dateModified: x.date, author: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME }, publisher: { '@type': 'Organization', '@id': SITE + '/#org', name: NAME, url: SITE + '/' }, mainEntityOfPage: SITE + encodeURI(path) })}
 ${headCommon(R)}
 </head><body>
 ${header(R)}

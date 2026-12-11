@@ -16,7 +16,7 @@ const rows = (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(f => f.endsWith('.
   let meta = {};
   try { meta = (m && YAML.parse(m[1])) || {}; } catch { /* 형식 오류는 칼럼 검사에서 알려 줍니다 */ }
   return {
-    date: iso(meta.date), updated: iso(meta.updated), draft: meta.draft === true, author: meta.author || '',
+    date: iso(meta.date), updated: iso(meta.updated), draft: meta.draft === true, scheduled: meta.draft !== true && iso(meta.date) > new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), author: meta.author || '',
     certs: [...[].concat(meta.certs || []).map(c => certName[c] || c), ...new Set([].concat(meta.category || []).concat(raw.slice(m ? m[0].length : 0).includes('학점은행제') ? ['학점은행제'] : []))].join(', '),
     title: meta.title || f, slug: meta.slug || '', description: meta.description || '',
   };
@@ -27,7 +27,7 @@ out.push('# 지금까지 쓴 칼럼 목록 (자동 생성)', '');
 out.push('주제 선정 프롬프트가 중복을 피하기 위해 읽는 파일입니다. 칼럼을 저장하면 GitHub Action이 자동으로 갱신하므로 직접 고치지 마세요.');
 out.push(`총 ${rows.length}편 (발행 ${rows.filter(r => !r.draft).length}, 초안 ${rows.filter(r => r.draft).length})`, '');
 out.push('| 날짜 | 상태 | 작성자 | 종목 | 제목 | 주소 | 요약 |', '|---|---|---|---|---|---|---|');
-for (const r of rows) out.push(`| ${r.date}${r.updated && r.updated !== r.date ? ` (수정 ${r.updated})` : ''} | ${r.draft ? '초안' : '발행'} | ${cell(r.author)} | ${cell(r.certs) || '(공통)'} | ${cell(r.title)} | /columns/${r.slug}/ | ${cell(r.description)} |`);
+for (const r of rows) out.push(`| ${r.date}${r.updated && r.updated !== r.date ? ` (수정 ${r.updated})` : ''} | ${r.draft ? '초안' : r.scheduled ? '예약' : '발행'} | ${cell(r.author)} | ${cell(r.certs) || '(공통)'} | ${cell(r.title)} | /columns/${r.slug}/ | ${cell(r.description)} |`);
 out.push('');
 fs.writeFileSync('tools/topic-history.md', out.join('\n'));
 console.log(`tools/topic-history.md: ${rows.length}편`);
