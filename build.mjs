@@ -1349,7 +1349,9 @@ ${siteFooter(R)}
     const path = `/notices/${x.slug}/`;
     const title = `${x.title} | ${NAME} 공지사항`;
     const desc = descOf(x);
-    const html = marked.parse(x.body).replace(/<table>/g, '<div class="tbl-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+    const html = marked.parse(x.body).replace(/<table>/g, '<div class="tbl-wrap"><table>').replace(/<\/table>/g, '</table></div>')
+      // 매뉴얼형 공지의 화면 캡처: 누르면 원본 크기로 열리고, 휴대폰에서도 읽히도록 alt 문구를 사진 아래 큰 글씨로 보여 줌
+      .replace(/<figure class="nt-shot">(<img [^>]*?src="([^"]+)"[^>]*?alt="([^"]*)"[^>]*>)<\/figure>/g, (_, img, src, alt) => `<figure class="nt-shot"><a href="${src}" target="_blank" rel="noopener" aria-label="원본 크기로 보기">${img}</a><figcaption>${alt}</figcaption></figure>`);
     // 이전·다음 글은 고정 여부와 관계없이 날짜순
     const byDate = [...NOTICES].sort((a, b) => b.date.localeCompare(a.date) || b.file.localeCompare(a.file));
     const k = byDate.indexOf(x), newer = byDate[k - 1], older = byDate[k + 1];

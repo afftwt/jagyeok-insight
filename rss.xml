@@ -107,9 +107,8 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
     <dc:creator>자격 인사이트</dc:creator>
     <category>공지사항</category>
     <category>행정절차</category>
-    <description>2027년 1분기 학습자등록 온라인 접수는 2026년 12월 14일(월) 10:00부터 2027년 1월 29일(금) 18:00까지예요. 학점은행 홈페이지에서 누를 버튼을 순서대로 정리했어요.</description>
-    <content:encoded><![CDATA[<p><strong>학습자등록은 학점은행제에 내 이름과 희망 학위·전공을 올리는 절차예요. 처음 한 번만 하면 되고, 학점인정 신청과 동시에 할 수 있어요. 2027년 1분기 온라인 접수는 2026년 12월 14일(월) 10:00 ~ 2027년 1월 29일(금) 18:00입니다.</strong></p>
-<h2>한눈에 보기</h2>
+    <description>2027년 1분기 학습자등록 온라인 접수는 2026년 12월 14일(월) 10:00부터 2027년 1월 29일(금) 18:00까지예요. 학점은행 신청 화면 캡처를 보며 순서대로 따라 하면 돼요.</description>
+    <content:encoded><![CDATA[<p><strong>학습자등록은 학점은행제에 내 이름과 희망 학위·전공을 올리는 절차예요. 처음 한 번만 하면 돼요. 아래 화면 캡처의 빨간 박스를 순서대로 누르면 끝나요.</strong></p>
 <table>
 <thead>
 <tr>
@@ -122,88 +121,75 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
 <td>2026. 12. 14.(월) 10:00 ~ 2027. 1. 29.(금) 18:00</td>
 </tr>
 <tr>
-<td>서류 제출 마감</td>
-<td>2027. 2. 5.(금) 우체국 소인까지</td>
-</tr>
-<tr>
-<td>방문 접수</td>
-<td>2027. 1. 4.(월) ~ 1. 8.(금) (국가평생교육진흥원·시도교육청)</td>
-</tr>
-<tr>
 <td>수수료</td>
-<td>4,000원</td>
+<td>4,000원 (신용카드, 실시간 계좌이체, 가상계좌)</td>
 </tr>
 <tr>
-<td>결제 방법</td>
-<td>신용카드, 실시간 계좌이체, 가상계좌(5일 이내 입금)</td>
+<td>준비물</td>
+<td>학점은행 아이디, 공동인증서 또는 간편인증, 본인 명의 계좌번호</td>
 </tr>
 <tr>
 <td>신청 사이트</td>
 <td>학점은행 <a href="https://www.cb.or.kr">cb.or.kr</a></td>
 </tr>
 </tbody></table>
-<h2>시작 전에 준비하세요</h2>
-<ul>
-<li><strong>공동인증서 또는 간편인증</strong>: 본인 확인에 필요해요.</li>
-<li><strong>학점은행 홈페이지 아이디</strong>: 없다면 아래 1단계에서 먼저 가입해요.</li>
-<li><strong>본인 명의 계좌번호</strong>: 수수료 환불이 생기면 이 계좌로 돌려받아요.</li>
-<li><strong>최종학력 정보</strong>: 졸업한(또는 다녔던) 학교 이름과 졸업 연도.</li>
-<li><strong>희망 학위와 전공</strong>: 학사인지 전문학사인지, 어떤 전공으로 할지 미리 정해 두세요. 담당 멘토와 상담한 분은 안내받은 그대로 고르면 돼요.</li>
-</ul>
-<h2>1단계. 회원가입 (아이디가 없는 분만)</h2>
+<details class="nt-more-info"><summary>학점은행 아이디가 없다면? 회원가입부터</summary>
+
 <ol>
-<li>학점은행 홈페이지(cb.or.kr) 상단의 <strong>[회원가입]</strong> 클릭</li>
-<li><strong>[14세 이상 회원가입]</strong> 클릭</li>
-<li>이용약관 항목별로 동의 체크 → 하단 <strong>[확인]</strong> 클릭</li>
-<li>성명, 아이디 입력 → <strong>[아이디 중복확인]</strong> → 비밀번호, 생년월일, 성별, 휴대폰 번호, 이메일 입력</li>
-<li><strong>[인증키 발송]</strong> 클릭 → 이메일로 받은 인증키 입력 → <strong>[인증확인]</strong> 클릭</li>
-<li>하단 <strong>[확인]</strong> 클릭 → 가입 완료</li>
+<li>학점은행 홈페이지 상단 <strong>[회원가입]</strong> → <strong>[14세 이상 회원가입]</strong> 클릭</li>
+<li>약관에 동의 체크 → <strong>[확인]</strong></li>
+<li>이름, 아이디(<strong>[아이디 중복확인]</strong>), 비밀번호, 휴대폰, 이메일 입력</li>
+<li><strong>[인증키 발송]</strong> → 이메일로 받은 인증키 입력 → <strong>[인증확인]</strong> → <strong>[확인]</strong></li>
 </ol>
-<h2>2단계. 학습자등록 신청 화면으로 들어가기</h2>
-<ol>
-<li>학점은행 홈페이지(cb.or.kr)에 <strong>로그인</strong></li>
-<li>상단 메뉴 <strong>[학점인정 신청]</strong> → <strong>[학습자등록]</strong> 클릭</li>
-<li>학습자등록 안내 페이지가 먼저 나오면, 끝까지 읽고 하단의 <strong>[학습자 등록 신청]</strong> 클릭</li>
-<li>온라인 신청 유의사항을 읽고 하단 <strong>체크박스 체크</strong> → <strong>[다음]</strong> 클릭</li>
-<li><strong>실명확인</strong>: 성명과 주민등록번호 입력 → 공동인증서 또는 간편인증으로 본인 확인</li>
-</ol>
-<h2>3단계. 학습자등록 신청서 작성</h2>
-<p>빨간 별(*)이 있는 칸은 꼭 입력해야 해요. <strong>입력 내용은 제출하는 서류와 똑같아야</strong> 해요.</p>
-<ol>
-<li><strong>주소</strong>: <strong>[우편번호 찾기]</strong> 클릭 → 도로명 주소 검색 → 내 주소 클릭</li>
-<li><strong>최종학력</strong>: 최종학력을 고른 뒤 최종출신교 <strong>[검색]</strong> 클릭 → 학교 이름 입력 → <strong>[검색]</strong> → 내 학교 이름 클릭<ul>
-<li>고등학교 졸업자(1982년 1월 이후 졸업)는 학교를 입력한 뒤 <strong>[조회]</strong> 버튼을 누르세요. 교육행정정보시스템(NEIS)에서 졸업이 확인되면 졸업일자가 자동으로 들어가고, <strong>졸업증명서를 따로 낼 필요가 없어요.</strong></li>
-</ul>
-</li>
-<li><strong>목표학위</strong>: 학사 또는 전문학사 선택 (목표유형별 안내를 꼭 읽어 보세요)</li>
-<li><strong>희망전공</strong>: <strong>[검색]</strong> 클릭 → 전공 이름 입력 → <strong>[검색]</strong> → 등록할 전공 클릭</li>
-<li><strong>계좌번호</strong>: 반드시 <strong>학습자 본인 명의</strong> 계좌로 입력</li>
-<li>하단 <strong>[확인]</strong> 클릭</li>
-</ol>
-<h2>4단계. 결제하기</h2>
-<p>신청서 작성이 끝나면 버튼이 두 개 나와요.</p>
+</details>
+
+<h2>화면 보며 따라 하기</h2>
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/01.webp" width="821" height="379" loading="lazy" alt="1. 학점은행 사이트에 로그인한 뒤 상단 학점인정 신청 메뉴에서 신청안내를 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/02.webp" width="808" height="257" loading="lazy" alt="2. 신청안내 화면 맨 아래의 학습자 등록 신청 버튼 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/03.webp" width="739" height="444" loading="lazy" alt="3. 학습자등록 안내문을 읽고 맨 아래 체크박스에 체크한 뒤 다음 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/04.webp" width="732" height="460" loading="lazy" alt="4. 개인정보 수집 이용 동의 항목에 모두 체크하고 다음 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/05.webp" width="745" height="357" loading="lazy" alt="5. 실명확인 화면에서 성명과 주민등록번호를 입력하고 다음 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/06.webp" width="717" height="460" loading="lazy" alt="6. 공동인증서를 선택하고 비밀번호 입력 후 확인 클릭"></figure>
+
+<p class="nt-tip">지금은 공동인증서 대신 <b>간편인증</b>으로도 본인 확인을 할 수 있어요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/07.webp" width="740" height="477" loading="lazy" alt="7. 학습자등록 신청서에서 별표 표시된 칸을 모두 입력"></figure>
+
+<p class="nt-tip"><b>고등학교 졸업자</b>는 최종출신교를 입력한 뒤 <b>[조회]</b> 버튼을 꼭 눌러 주세요. 졸업일자가 자동으로 들어가면 졸업증명서를 따로 보내지 않아도 돼요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/08.webp" width="824" height="212" loading="lazy" alt="8. 목표학위와 희망전공을 선택하고 환불 계좌를 입력한 뒤 신청 클릭"></figure>
+
+<p class="nt-tip">목표학위와 희망전공은 <b>담당 멘토가 안내해 드린 그대로</b> 고르세요. 환불 계좌는 반드시 <b>본인 명의</b>로 입력해요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/09.webp" width="825" height="428" loading="lazy" alt="9. 학습자등록만 하려면 학습자 등록 결제, 학점도 같이 신청하려면 추가 인정학점 신청 클릭"></figure>
+
+<p class="nt-tip">학점인정 신청도 같이 할 분은 <b>[추가 인정학점 신청]</b>을 누르고 <a href="https://xn--i89an39a22eoa2j285e.kr/notices/2027-q1-credit-recognition/">학점인정 신청 매뉴얼</a>을 이어서 보면 돼요. 마지막에 한 번에 결제해요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/10.webp" width="755" height="482" loading="lazy" alt="10. 사전동의서에 체크하고 확인을 눌러 결제"></figure>
+
+<p><strong>고졸로 [조회]가 확인된 분은 여기서 신청이 끝나요.</strong> 대학을 졸업했거나 다닌 적이 있는 분은 다음 화면까지 진행해 주세요.</p>
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-learner-registration/11.webp" width="764" height="335" loading="lazy" alt="11. 왼쪽 인터넷 증명서 첨부 메뉴에서 우리 학교가 지원가능인지 확인하고 인터넷 증명서 첨부 클릭"></figure>
+
+<p class="nt-tip"><b>지원가능</b>이면 <b>[인터넷 증명서 첨부]</b>를 누르고 발급 수수료를 결제하면 끝나요. 이 수수료는 학습자등록 수수료와 따로 들고, 결제하면 환불되지 않아요.</p>
+
+<h2>우편으로 보낼 서류가 있는 분만</h2>
+<p>아래에 해당하는 분만 서류를 <strong>등기우편</strong>으로 보내면 돼요. 마감은 <strong>2027년 2월 5일(금) 우체국 소인</strong>까지예요.</p>
 <ul>
-<li>학습자등록만 할 경우: <strong>[학습자등록 결제]</strong> 클릭</li>
-<li>학점인정 신청도 같이 할 경우: <strong>[추가 학점인정 신청]</strong> 클릭 → 학점인정 신청까지 마친 뒤 한 번에 결제</li>
+<li>검정고시 합격자</li>
+<li>고졸인데 <strong>[조회]</strong> 버튼으로 졸업일자가 확인되지 않은 분</li>
+<li>대학 증명서가 <strong>지원불가</strong>로 나와 온라인 첨부를 못 한 분</li>
 </ul>
-<p>학점인정 신청은 <a href="https://xn--i89an39a22eoa2j285e.kr/notices/2027-q1-credit-recognition/">그대로 따라 하면 되는 학점인정 신청 매뉴얼</a>을 보면 돼요.</p>
-<h2>5단계. 우편으로 보낼 서류가 있는지 확인하기</h2>
-<p><strong>아래 둘 중 하나에 해당하면 결제로 신청이 끝나요. 우편으로 보낼 서류가 없어요.</strong></p>
-<ul>
-<li><strong>고등학교 졸업자</strong>로, 3단계에서 <strong>[조회]</strong> 버튼을 눌러 졸업일자가 자동으로 들어간 분 (1982년 1월 이후 졸업자 대부분)</li>
-<li><strong>대학 졸업·중퇴·재학 증명서를 온라인으로 첨부</strong>한 분<ul>
-<li>신청 화면의 <strong>[인터넷증명서 첨부]</strong> 버튼으로 첨부해요. 첨부가 끝나면 버튼이 <strong>[증명서 확인]</strong> 버튼으로 바뀌어요.</li>
-<li>발급업체 수수료가 따로 들고, 결제 후에는 환불되지 않아요.</li>
-<li>학교에 따라 온라인 첨부가 안 될 수도 있어요. 이때는 아래처럼 우편으로 보내요.</li>
-</ul>
-</li>
-</ul>
-<h3>위에 해당하지 않는 분만: 우편 제출 (마감 2027. 2. 5. 우체국 소인)</h3>
-<p>검정고시 합격자, NEIS로 졸업이 확인되지 않은 고졸자, 대학 증명서를 온라인으로 첨부하지 못한 분은 서류를 등기우편으로 보내야 해요.</p>
+<details class="nt-more-info"><summary>보낼 서류와 받는 곳 보기</summary>
+
 <ol>
-<li><p><strong>학습자등록 신청서를 출력</strong>해요. 신청기간 중에는 <strong>[결제내역 및 신청서 출력]</strong> 메뉴에서 출력할 수 있어요.</p>
+<li><p><strong>[결제내역 및 신청서 출력]</strong> 메뉴에서 <strong>학습자등록 신청서</strong>를 출력해요.</p>
 </li>
-<li><p>내 최종학력에 맞는 <strong>증명서</strong>를 준비해요.</p>
+<li><p>최종학력 증명서를 준비해요.</p>
 <table>
 <thead>
 <tr>
@@ -233,27 +219,32 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
 </tr>
 </tbody></table>
 </li>
-<li><p>신청서와 증명서를 <strong>등기우편</strong>으로 보내요. 출력물의 <strong>접수증을 봉투 앞면에 붙여</strong> 주세요.</p>
+<li><p>신청서와 증명서를 등기우편으로 보내요. 출력물의 <strong>접수증을 봉투 앞면에 붙여</strong> 주세요.</p>
 <ul>
 <li>받는 곳: (07800) 서울시 강서구 마곡중앙로 105-7(K스퀘어 마곡 타워1) 국가평생교육진흥원 8층 학점은행지원센터</li>
 </ul>
 </li>
 </ol>
-<h2>6단계. 접수·처리 확인</h2>
+</details>
+
+<h2>신청 후 확인</h2>
 <ul>
-<li>신청기간 중: <strong>[결제내역 및 신청서 출력]</strong> 메뉴</li>
-<li>신청기간이 끝난 뒤: <strong>[마이페이지] → [나의 접수현황] → [현재신청현황]</strong></li>
-<li>처리가 끝나면 문자로 알려 줘요. 이번 분기는 접수 마감일 기준 <strong>60일 이내</strong> 처리 예정이에요(접수량에 따라 달라질 수 있어요).</li>
+<li>접수 내역: 신청기간 중에는 <strong>[결제내역 및 신청서 출력]</strong>, 기간이 끝난 뒤에는 <strong>[마이페이지] → [나의 접수현황] → [현재신청현황]</strong></li>
+<li>처리가 끝나면 문자로 알려 줘요. 접수 마감일 기준 <strong>60일 이내</strong> 처리 예정이에요.</li>
 </ul>
-<h2>꼭 알아 두세요</h2>
+<details class="nt-more-info"><summary>꼭 알아 두세요</summary>
+
 <ul>
-<li><strong>학위과정과 전공은 하나만</strong> 선택해 진행할 수 있어요. 여러 전공을 동시에 진행할 수 없어요.</li>
-<li><strong>학습자등록과 학위신청을 동시에 할 수는 없어요.</strong> 2027년 2월(전기) 학위신청은 2026년 10월(4분기)까지 등록을 마친 분만 할 수 있어요. 이번 1분기에 새로 등록하면 그다음 학위신청 시기부터 신청할 수 있어요.</li>
+<li>학위과정과 전공은 <strong>하나만</strong> 선택해 진행할 수 있어요.</li>
+<li>학습자등록과 학위신청은 <strong>동시에 할 수 없어요.</strong> 2027년 2월 학위신청은 2026년 10월까지 등록을 마친 분만 할 수 있어요.</li>
 <li>우편 제출 대상인데 <strong>서류를 기한 안에 보내지 않으면 접수가 취소되고 환불</strong> 처리돼요.</li>
-<li>기초생활수급자는 수수료가 면제돼요. 결제 전 동의서 화면에서 수급자 정보조회에 동의하면 서류 없이 확인할 수 있어요.</li>
-<li>학점은행 공식 매뉴얼을 기준으로 정리했어요. 화면 모양이나 버튼 위치는 조금 다를 수 있어요.</li>
+<li>기초생활수급자는 수수료가 면제돼요. 결제 전 동의서 화면에서 수급자 정보조회에 동의하면 돼요.</li>
+<li>캡처는 예전 신청 화면이라 지금 화면과 모양이나 위치가 조금 다를 수 있어요.</li>
+<li>방문 접수: 2027. 1. 4.(월) ~ 1. 8.(금), 국가평생교육진흥원 또는 시·도 교육청</li>
 </ul>
-<p>신청 중에 막히는 부분이 있거나, 어떤 전공으로 등록해야 할지 모르겠다면 <a href="https://xn--i89an39a22eoa2j285e.kr/consult/?from=notice">무료 상담</a>으로 물어봐 주세요. 담당 멘토가 화면을 같이 보며 안내해 드려요.</p>
+</details>
+
+<p>화면이 다르게 나오거나 막히는 부분이 있으면 <a href="https://xn--i89an39a22eoa2j285e.kr/consult/?from=notice">무료 상담</a>으로 물어봐 주세요. 담당 멘토가 화면을 같이 보며 안내해 드려요.</p>
 <p>출처: 국가평생교육진흥원 학점은행(cb.or.kr) 「2027년 2월(전기) 학위신청 및 1분기 학습자등록·학점인정신청 접수계획」(공지 11113호), 「온라인 학습자등록 및 학점인정신청 방법」 매뉴얼(자료실 648호), 2026년 12월 확인 · 학점은행 콜센터 1600-0400</p>
 ]]></content:encoded>
   </item>
@@ -265,26 +256,22 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
     <dc:creator>자격 인사이트</dc:creator>
     <category>공지사항</category>
     <category>행정절차</category>
-    <description>2027년 1분기 학점인정 신청은 2026년 12월 14일(월) 10:00부터예요. 2월 학위신청자는 1월 15일, 그 밖의 학습자는 1월 29일까지 신청해야 해요. 온라인 수업·자격증·전적대 학점별로 누를 버튼을 정리했어요.</description>
-    <content:encoded><![CDATA[<p><strong>학점인정 신청은 수업을 듣거나 자격증을 따서 생긴 학점을 학점은행제의 정식 학점으로 인정받는 절차예요. 학점이 생길 때마다 신청하고, 학습자등록이 되어 있어야 해요(학습자등록과 동시 신청은 가능). 2027년 1분기 온라인 접수는 2026년 12월 14일(월) 10:00에 시작해요.</strong></p>
-<h2>한눈에 보기</h2>
+    <description>2027년 1분기 학점인정 신청은 2026년 12월 14일(월) 10:00부터예요. 2월 학위신청자는 1월 15일, 그 밖의 학습자는 1월 29일까지예요. 학점은행 신청 화면 캡처를 보며 순서대로 따라 하면 돼요.</description>
+    <content:encoded><![CDATA[<p><strong>학점인정 신청은 수업을 듣거나 자격증을 따서 생긴 학점을 정식 학점으로 인정받는 절차예요. 학점이 생길 때마다 신청해요. 아래 화면 캡처의 빨간 박스를 순서대로 누르면 끝나요.</strong></p>
 <table>
 <thead>
 <tr>
 <th>구분</th>
 <th>온라인 신청 마감</th>
-<th>서류 제출 마감 (우체국 소인)</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>2027년 2월(전기) 학위신청자</td>
 <td>2027. 1. 15.(금) 18:00</td>
-<td>2027. 1. 18.(월)</td>
 </tr>
 <tr>
 <td>그 밖의 학습자</td>
 <td>2027. 1. 29.(금) 18:00</td>
-<td>2027. 2. 5.(금)</td>
 </tr>
 </tbody></table>
 <table>
@@ -296,107 +283,103 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
 </thead>
 <tbody><tr>
 <td>수수료</td>
-<td>1학점당 1,000원</td>
+<td>1학점당 1,000원 (신용카드, 실시간 계좌이체, 가상계좌)</td>
 </tr>
 <tr>
-<td>결제 방법</td>
-<td>신용카드, 실시간 계좌이체, 가상계좌(5일 이내 입금)</td>
-</tr>
-<tr>
-<td>방문 접수</td>
-<td>2027. 1. 4.(월) ~ 1. 8.(금) (국가평생교육진흥원·시도교육청)</td>
+<td>준비물</td>
+<td>학습자등록 완료(또는 같이 신청), 공동인증서 또는 간편인증</td>
 </tr>
 <tr>
 <td>신청 사이트</td>
 <td>학점은행 <a href="https://www.cb.or.kr">cb.or.kr</a></td>
 </tr>
 </tbody></table>
-<p><strong>학점은 나눠서 여러 번 신청하지 말고, 한 번에 모아서 신청하세요.</strong> 나눠서 신청하면 처리가 늦어질 수 있어요. 예를 들어 온라인 수업 학점, 전적대 학점, 자격증 학점이 있다면 한 번에 같이 신청하는 게 좋아요.</p>
-<h2>1단계. 학점인정 신청 화면으로 들어가기</h2>
+<p>학습자등록을 아직 안 했다면 <a href="https://xn--i89an39a22eoa2j285e.kr/notices/2027-q1-learner-registration/">학습자등록 매뉴얼</a>부터 진행하고, 9번 화면에서 <strong>[추가 인정학점 신청]</strong> 버튼을 눌러 이어서 오세요.</p>
+<h2>화면 보며 따라 하기</h2>
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/01.webp" width="811" height="415" loading="lazy" alt="1. 학점은행 사이트에 로그인한 뒤 상단 학점인정 신청 메뉴에서 학점인정 신청을 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/02.webp" width="740" height="437" loading="lazy" alt="2. 화면 맨 아래의 학점인정 신청 버튼 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/03.webp" width="739" height="320" loading="lazy" alt="3. 신청절차를 확인하고 맨 아래 체크박스에 체크한 뒤 확인 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/04.webp" width="709" height="467" loading="lazy" alt="4. 공동인증서를 선택하고 비밀번호 입력 후 확인 클릭"></figure>
+
+<p class="nt-tip">지금은 공동인증서 대신 <b>간편인증</b>으로도 본인 확인을 할 수 있어요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/05.webp" width="808" height="436" loading="lazy" alt="5. 왼쪽 메뉴에서 학점인정 신청 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/06.webp" width="734" height="256" loading="lazy" alt="6. 학점인정 신청 안내문을 읽고 체크박스에 체크한 뒤 다음 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/07.webp" width="713" height="455" loading="lazy" alt="7. 평가인정 학습과정 탭에서 신청할 과목을 체크하고 학점인정 신청 클릭"></figure>
+
+<p class="nt-tip">교육원에서 들은 수업은 <b>[평가인정 학습과정]</b> 탭에 자동으로 떠요. 자격증은 <b>[자격]</b> 탭, 예전에 다닌 대학 학점은 <b>[학점인정대상학교]</b> 탭에서 신청해요. 아래 "자격증·전적대 학점 신청 방법"을 펼쳐 보세요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/08.webp" width="724" height="459" loading="lazy" alt="8. 결제하기 화면에서 신청 내역을 확인하고 학점인정신청 결제 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-q1-credit-recognition/09.webp" width="724" height="392" loading="lazy" alt="9. 사전동의서에 체크하고 확인을 눌러 결제"></figure>
+
+<p><strong>교육원 수업 학점과 기사·산업기사 같은 한국산업인력공단 자격증 학점만 신청했다면 여기서 끝나요. 우편으로 보낼 서류가 없어요.</strong></p>
+<details class="nt-more-info"><summary>자격증·전적대 학점 신청 방법</summary>
+
+<p><strong>자격증 ([자격] 탭)</strong></p>
 <ol>
-<li>학점은행 홈페이지(cb.or.kr)에 <strong>로그인</strong></li>
-<li>상단 메뉴 <strong>[학점인정 신청]</strong> → <strong>[학점인정 신청]</strong> 클릭</li>
-<li>온라인 신청 안내를 읽고 하단 <strong>체크박스 체크</strong> → <strong>[확인]</strong> 클릭</li>
-<li>공동인증서 또는 간편인증으로 <strong>본인 확인</strong></li>
-<li>내 학점이 어디서 생겼는지에 따라 아래 2단계에서 해당하는 것을 골라요.</li>
-</ol>
-<h2>2단계. 학점 종류별로 신청하기</h2>
-<h3>① 교육원 온라인 수업 학점 (평가인정 학습과정)</h3>
-<p>학점은행제 교육원에서 듣는 온라인·오프라인 수업이에요. 담당 멘토와 함께 듣는 수업은 대부분 여기에 해당해요.</p>
-<ol>
-<li><strong>[평가인정 학습과정]</strong> 클릭</li>
-<li>&#39;위의 안내문을 모두 숙지하였습니다.&#39; 앞 빈칸 체크 → <strong>[다음]</strong> 클릭</li>
-<li><strong>미신청 학습과정 목록</strong>에서 이수한 과목 확인 → 신청할 과목 체크 → <strong>[학점인정 신청]</strong> 클릭<ul>
-<li>전공·교양 호환과목은 &#39;희망학습구분&#39;(전공 또는 교양)을 고른 뒤 신청해요.</li>
-</ul>
-</li>
-<li><strong>학습과정 신청과목 목록</strong>에서 신청할 과목 체크 → <strong>[결제하기]</strong> 클릭<ul>
-<li>다른 학점도 같이 결제하려면 <strong>[다음]</strong> 버튼을 누르거나 오른쪽 <strong>퀵링크</strong>에서 다른 학점 종류로 이동해요.</li>
-</ul>
-</li>
-</ol>
-<ul>
-<li><strong>제출 서류: 없음</strong> (교육원이 성적을 보고해요)</li>
-<li><strong>기관신청 학습과정 목록</strong>에 과목이 있다면 교육원에서 이미 신청한 과목이에요. 그 과목은 교육원에 문의하세요.</li>
-</ul>
-<h3>② 자격증 학점 (자격)</h3>
-<ol>
-<li><strong>[자격]</strong> 클릭</li>
-<li>&#39;위의 안내문을 모두 숙지하였습니다.&#39; 앞 빈칸 체크 → <strong>[다음]</strong> 클릭</li>
-<li>자격명 옆 <strong>[찾기]</strong> 클릭 → 팝업에서 자격명과 취득일 입력 → <strong>[검색]</strong> → 목록에서 내 자격 클릭</li>
-<li><strong>자격번호</strong> 입력 → 학습구분 옆 체크박스 선택 → <strong>[학점인정 신청]</strong> 클릭</li>
-<li>신청한 자격증 체크 → <strong>[결제하기]</strong> 클릭</li>
+<li><strong>[자격]</strong> 탭 → 안내문 체크 → <strong>[다음]</strong></li>
+<li>자격명 옆 <strong>[찾기]</strong> → 자격명과 취득일 입력 → <strong>[검색]</strong> → 내 자격 클릭</li>
+<li><strong>자격번호</strong> 입력 → 학습구분 체크 → <strong>[학점인정 신청]</strong> → 체크 후 <strong>[결제하기]</strong></li>
 </ol>
 <ul>
-<li><strong>제출 서류</strong>: 한국산업인력공단이 시행하는 국가기술자격(기사·산업기사 등)은 <strong>증빙서류가 필요 없어요.</strong> 일부 자격은 서류가 필요하니 학점은행 접수계획의 자격별 안내를 확인하세요.</li>
-<li><strong>자격번호는 자격증에 적힌 그대로</strong> 입력하세요. 알파벳 I를 숫자 1로 적는 식으로 틀리면 조회가 안 돼서 인정받지 못해요.</li>
-<li>자격 학점은 학사 최대 3개, 전문학사 최대 2개까지 인정되고, 같은 직무 분야 자격은 1개만 인정돼요.</li>
+<li>자격번호는 자격증에 적힌 그대로 입력하세요. 알파벳 I를 숫자 1로 적는 식으로 틀리면 인정받지 못해요.</li>
+<li>한국산업인력공단 국가기술자격(기사·산업기사 등)은 증빙서류가 필요 없어요.</li>
+<li>자격 학점은 학사 최대 3개, 전문학사 최대 2개까지, 같은 직무 분야 자격은 1개만 인정돼요.</li>
 </ul>
-<h3>③ 예전에 다닌 대학 학점 (학점인정대상학교, 전적대)</h3>
-<p>전문대를 졸업했거나 중퇴한 경우, 4년제 대학을 중퇴한 경우 그때 이수한 학점이에요.</p>
+<p><strong>예전에 다닌 대학 ([학점인정대상학교] 탭)</strong></p>
 <ol>
-<li><strong>[학점인정대상학교]</strong> 클릭</li>
-<li>&#39;위의 안내문을 모두 숙지하였습니다.&#39; 앞 빈칸 체크 → <strong>[다음]</strong> 클릭</li>
-<li>학습과목명 옆 <strong>[찾기]</strong> 클릭 → 과목명 검색 → 조회된 과목명 클릭 (목록에 없으면 <strong>[입력]</strong> 버튼으로 직접 등록)<ul>
-<li>학습설계 상담 때 과목을 입력해 두었다면 <strong>[학습설계 상담 과목 가져오기]</strong> 버튼을 누르면 돼요.</li>
-</ul>
-</li>
-<li>학점, 이수년도, 이수학기 입력 → 대학명 옆 <strong>[찾기]</strong> → 대학명 검색 → 조회된 대학명 클릭</li>
-<li><strong>[신청]</strong> 클릭 → 과목 신청 목록에서 체크 → <strong>[결제하기]</strong> 클릭</li>
+<li><strong>[학점인정대상학교]</strong> 탭 → 안내문 체크 → <strong>[다음]</strong></li>
+<li>학습과목명 옆 <strong>[찾기]</strong> → 과목 검색 → 과목 클릭 (없으면 <strong>[입력]</strong> 버튼으로 직접 등록)</li>
+<li>학점, 이수년도, 이수학기 입력 → 대학명 <strong>[찾기]</strong> → 대학 클릭 → <strong>[신청]</strong> → 체크 후 <strong>[결제하기]</strong></li>
 </ol>
 <ul>
-<li><strong>제출 서류: 대학에서 발급한 성적증명서</strong> (2개 이상 대학을 다녔다면 대학별로 성적증명서와 졸업·제적증명서)</li>
-<li>입력한 과목명, 학점, 이수학기가 <strong>성적증명서와 똑같아야</strong> 해요.</li>
+<li>입력한 과목명, 학점, 학기가 <strong>성적증명서와 똑같아야</strong> 해요.</li>
+<li>전적대 학점은 <strong>성적증명서를 우편으로</strong> 보내야 해요(아래 참고).</li>
 </ul>
-<h2>3단계. 우편으로 보낼 서류가 있는지 확인하기</h2>
-<p><strong>교육원 수업 학점과 한국산업인력공단 자격증(기사·산업기사 등) 학점만 신청했다면 결제로 신청이 끝나요. 우편으로 보낼 서류가 없어요.</strong></p>
-<h3>서류가 필요한 분만: 우편 제출</h3>
-<p><strong>전적대 학점</strong>처럼 2단계에서 &#39;제출 서류&#39;가 있다고 안내한 학점을 신청했다면 서류를 보내야 해요.</p>
+</details>
+
+<h2>우편으로 보낼 서류가 있는 분만</h2>
+<p><strong>전적대 학점</strong>처럼 증빙서류가 필요한 학점을 신청한 분만 보내면 돼요.</p>
+<details class="nt-more-info"><summary>보낼 서류와 마감 보기</summary>
+
 <ol>
 <li><strong>[결제내역 및 신청서 출력]</strong> 메뉴에서 <strong>학점인정신청서</strong>와 <strong>학점 종류별 별지서식</strong>을 출력해요.</li>
-<li>신청서와 증빙서류(전적대 성적증명서 등)를 <strong>등기우편</strong>으로 보내요. 출력물의 <strong>접수증을 봉투 앞면에 붙여</strong> 주세요.<ul>
+<li>신청서와 증빙서류(전적대 성적증명서 등)를 <strong>등기우편</strong>으로 보내요. <strong>접수증을 봉투 앞면에 붙여</strong> 주세요.<ul>
 <li>받는 곳: (07800) 서울시 강서구 마곡중앙로 105-7(K스퀘어 마곡 타워1) 국가평생교육진흥원 8층 학점은행지원센터</li>
 <li>마감: 2월 학위신청자는 <strong>1월 18일(월)</strong>, 그 밖의 학습자는 <strong>2월 5일(금)</strong> 우체국 소인까지</li>
 </ul>
 </li>
 <li>대학 성적증명서는 신청 화면에서 <strong>온라인으로 첨부</strong>할 수도 있어요. 첨부하면 우편으로 보내지 않아도 되고, 발급업체 수수료가 따로 들어요.</li>
 </ol>
-<h2>4단계. 처리 결과 확인</h2>
+</details>
+
+<h2>신청 후 확인</h2>
 <ul>
-<li>접수 확인: 신청기간 중 <strong>[결제내역 및 신청서 출력]</strong>, 신청기간이 끝난 뒤 <strong>[마이페이지] → [나의 접수현황] → [현재신청현황]</strong></li>
 <li>인정 결과: <strong>[마이페이지] → [학적부 조회] → [학점인정 내역]</strong></li>
-<li>처리 예정: 2월 학위신청자는 <strong>1월 27일(수)</strong>, 그 밖의 학습자는 접수 마감일 기준 <strong>60일 이내</strong> (접수량에 따라 달라질 수 있어요). 처리가 끝나면 문자로 알려 줘요.</li>
+<li>처리 예정: 2월 학위신청자는 <strong>1월 27일(수)</strong>, 그 밖의 학습자는 접수 마감일 기준 <strong>60일 이내</strong>. 처리가 끝나면 문자로 알려 줘요.</li>
 </ul>
-<h2>꼭 알아 두세요</h2>
+<details class="nt-more-info"><summary>꼭 알아 두세요</summary>
+
 <ul>
-<li><strong>학습자등록이 안 된 상태로 학점인정만 신청하면 인정되지 않아요.</strong> 처음이라면 <a href="https://xn--i89an39a22eoa2j285e.kr/notices/2027-q1-learner-registration/">학습자등록 매뉴얼</a>부터 함께 진행하세요.</li>
+<li>학점은 <strong>한 번에 모아서</strong> 신청하세요. 나눠서 신청하면 처리가 늦어질 수 있어요.</li>
+<li><strong>학습자등록이 안 된 상태로 학점인정만 신청하면 인정되지 않아요.</strong></li>
 <li>우편 제출 대상인데 <strong>서류를 기한 안에 보내지 않으면 접수가 취소되고 환불</strong> 처리돼요.</li>
 <li>2월 학위신청자는 <strong>1월 15일까지 모든 학점 취득이 끝나야</strong> 해요. 교육원 수업은 1월 15일까지 교육원의 성적 보고가 끝나 있어야 해요.</li>
-<li>기사·산업기사 응시자격을 준비한다면, 큐넷은 학점인정증명서에 적힌 <strong>최종 학점 인정일</strong>이 응시자격 기준일보다 앞서는지를 봐요. 목표 시험 회차에 맞춰 이번 분기 신청을 놓치지 마세요.</li>
-<li>학점은행 공식 매뉴얼을 기준으로 정리했어요. 화면 모양이나 버튼 위치는 조금 다를 수 있어요.</li>
+<li>기사·산업기사 응시자격을 준비한다면, 큐넷은 학점인정증명서의 <strong>최종 학점 인정일</strong>이 응시자격 기준일보다 앞서는지 봐요. 목표 시험 회차에 맞춰 이번 분기 신청을 놓치지 마세요.</li>
+<li>7번 화면의 <strong>기관신청 목록</strong>에 과목이 있다면 교육원에서 이미 신청한 과목이에요. 교육원에 문의하세요.</li>
+<li>캡처는 예전 신청 화면이라 지금 화면과 모양이나 위치가 조금 다를 수 있어요.</li>
+<li>방문 접수: 2027. 1. 4.(월) ~ 1. 8.(금), 국가평생교육진흥원 또는 시·도 교육청</li>
 </ul>
-<p>내 학점 중 무엇을 이번에 신청해야 할지, 몇 학점이 남았는지 헷갈린다면 <a href="https://xn--i89an39a22eoa2j285e.kr/consult/?from=notice">무료 상담</a>으로 물어봐 주세요. 담당 멘토가 함께 확인해 드려요.</p>
-<p>출처: 국가평생교육진흥원 학점은행(cb.or.kr) 「2027년 2월(전기) 학위신청 및 1분기 학습자등록·학점인정신청 접수계획」(공지 11113호), 「온라인 학습자등록 및 학점인정신청 방법」 매뉴얼(자료실 648호), 학점인정 신청 안내 페이지, 2026년 12월 확인 · 학점은행 콜센터 1600-0400</p>
+</details>
+
+<p>이번에 무엇을 신청해야 할지, 몇 학점이 남았는지 헷갈린다면 <a href="https://xn--i89an39a22eoa2j285e.kr/consult/?from=notice">무료 상담</a>으로 물어봐 주세요. 담당 멘토가 함께 확인해 드려요.</p>
+<p>출처: 국가평생교육진흥원 학점은행(cb.or.kr) 「2027년 2월(전기) 학위신청 및 1분기 학습자등록·학점인정신청 접수계획」(공지 11113호), 「온라인 학습자등록 및 학점인정신청 방법」 매뉴얼(자료실 648호), 2026년 12월 확인 · 학점은행 콜센터 1600-0400</p>
 ]]></content:encoded>
   </item>
   <item>
@@ -407,9 +390,8 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
     <dc:creator>자격 인사이트</dc:creator>
     <category>공지사항</category>
     <category>행정절차</category>
-    <description>2027년 2월(전기) 학점은행제 학위신청은 2026년 12월 14일(월) 10:00부터 2027년 1월 15일(금) 18:00까지 온라인으로만 받아요. 신청 대상, 누를 버튼, 놓치기 쉬운 마감일을 정리했어요.</description>
-    <content:encoded><![CDATA[<p><strong>학점은행제 학위는 학위 요건을 다 채워도 직접 학위신청을 해야 받을 수 있어요. 2027년 2월(전기) 학위신청은 2026년 12월 14일(월) 10:00 ~ 2027년 1월 15일(금) 18:00에 학점은행 홈페이지에서 온라인으로만 받아요. 기간 안에 신청하지 않으면 학위를 받을 수 없어요.</strong></p>
-<h2>한눈에 보기</h2>
+    <description>2027년 2월(전기) 학점은행제 학위신청은 2026년 12월 14일(월) 10:00부터 2027년 1월 15일(금) 18:00까지 온라인으로만 받아요. 학점은행 신청 화면 캡처를 보며 순서대로 따라 하면 돼요.</description>
+    <content:encoded><![CDATA[<p><strong>학점은행제 학위는 요건을 다 채워도 직접 학위신청을 해야 받을 수 있어요. 기간 안에 신청하지 않으면 학위를 받을 수 없어요. 아래 화면 캡처의 빨간 박스를 순서대로 누르면 끝나요.</strong></p>
 <table>
 <thead>
 <tr>
@@ -419,61 +401,50 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
 </thead>
 <tbody><tr>
 <td>신청 기간</td>
-<td>2026. 12. 14.(월) 10:00 ~ 2027. 1. 15.(금) 18:00</td>
+<td>2026. 12. 14.(월) 10:00 ~ 2027. 1. 15.(금) 18:00 (온라인만)</td>
 </tr>
 <tr>
-<td>신청 방법</td>
-<td>온라인만 가능 (방문 접수 없음)</td>
-</tr>
-<tr>
-<td>남은 학점인정 신청 마감</td>
-<td>2027. 1. 15.(금) 18:00, 서류는 1. 18.(월) 우체국 소인까지</td>
-</tr>
-<tr>
-<td>학위 및 전공변경·학위연계 마감</td>
-<td>2027. 1. 11.(월) 18:00</td>
-</tr>
-<tr>
-<td>학위신청 취소 마감</td>
-<td>2027. 1. 15.(금) 18:00</td>
+<td>신청 대상</td>
+<td>학위 요건을 채웠고, 2026년 10월(4분기)까지 학습자등록을 마친 분</td>
 </tr>
 <tr>
 <td>수여 학위</td>
-<td>교육부장관 명의 학위 (대학의 장 명의 학위는 해당 대학에 신청)</td>
+<td>교육부장관 명의 학위</td>
+</tr>
+<tr>
+<td>신청 사이트</td>
+<td>학점은행 <a href="https://www.cb.or.kr">cb.or.kr</a></td>
 </tr>
 </tbody></table>
-<h2>이번에 신청할 수 있는 사람</h2>
-<ul>
-<li>2027년 2월에 학위를 받는 데 필요한 <strong>학위수여 요건을 모두 채운</strong> 학습자</li>
-<li><strong>2026년 10월(4분기)까지 학습자등록을 마친</strong> 학습자<ul>
-<li>학습자등록과 학위신청은 동시에 할 수 없어요. 이번 1분기에 처음 등록하는 분은 2월 학위신청 대상이 아니에요.</li>
-</ul>
-</li>
-<li>학위에 필요한 <strong>모든 학점을 1월 15일까지 취득</strong>한 학습자<ul>
-<li>교육원 수업: 1월 15일까지 교육원의 성적 보고가 끝나 있어야 해요.</li>
-<li>그 밖의 학점(자격증 등): 1월 15일까지 이수 결과를 증빙할 수 있어야 해요.</li>
-</ul>
-</li>
-</ul>
 <h2>신청 전에 먼저 할 일</h2>
 <ol>
-<li><strong>아직 인정받지 않은 학점을 모두 학점인정 신청</strong>하세요. 마감은 <strong>1월 15일(금) 18:00</strong>이고, 서류는 <strong>1월 18일(월) 우체국 소인</strong>까지예요. 방법은 <a href="https://xn--i89an39a22eoa2j285e.kr/notices/2027-q1-credit-recognition/">학점인정 신청 매뉴얼</a>을 보면 돼요.</li>
-<li><strong>전공을 바꾸거나 학위연계를 해야 한다면 1월 11일(월) 18:00까지</strong> 먼저 신청하세요. 변경 처리가 끝난 것을 확인한 뒤에 학점인정 신청과 학위신청을 할 수 있어요.</li>
-<li>내가 인정받은 학점이 학위 요건을 채웠는지 <strong>[마이페이지] → [학적부 조회]</strong> 메뉴에서 확인해요.</li>
+<li><strong>아직 인정받지 않은 학점을 모두 학점인정 신청</strong>해요. 마감은 <strong>1월 15일(금) 18:00</strong>이에요. 방법은 <a href="https://xn--i89an39a22eoa2j285e.kr/notices/2027-q1-credit-recognition/">학점인정 신청 매뉴얼</a>을 보면 돼요.</li>
+<li><strong>[마이페이지] → [학적부 조회]</strong> 메뉴에서 학위 요건을 채웠는지 확인해요.</li>
 </ol>
-<h2>학위신청 방법 (버튼 순서)</h2>
-<ol>
-<li>학점은행 홈페이지(cb.or.kr)에 <strong>로그인</strong> (아이디·비밀번호, 공동인증서 또는 간편인증)</li>
-<li>상단 메뉴 <strong>[학위 신청]</strong> → <strong>[학위신청 및 취소]</strong> 클릭</li>
-<li>학위신청 절차와 주의사항을 읽고 확인</li>
-<li><strong>학습자 본인 휴대폰 번호</strong> 입력 → 확인</li>
-<li>내가 <strong>취득한 학점을 확인</strong>하고 학위신청 진행</li>
-<li><strong>교육부장관 학위 신청</strong> 선택</li>
-<li>학위신청 <strong>약관 동의</strong> 및 확인</li>
-<li>학위신청자 <strong>개인정보 입력</strong> → 공동인증서 또는 간편인증으로 확인</li>
-<li><strong>학위신청 완료</strong></li>
-<li>신청 내역 확인: <strong>[마이페이지] → [나의 접수현황] → [학위신청내역]</strong></li>
-</ol>
+<h2>화면 보며 따라 하기</h2>
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/01.webp" width="815" height="382" loading="lazy" alt="1. 학점은행 사이트에 로그인한 뒤 상단 학위 신청 메뉴에서 학위신청 및 취소를 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/02.webp" width="792" height="474" loading="lazy" alt="2. 학위신청 안내 내용에 모두 체크하고 휴대폰 번호를 입력한 뒤 다음 클릭"></figure>
+
+<p class="nt-tip">휴대폰 번호는 꼭 <b>연락되는 번호</b>로 넣어 주세요. 학위 요건에 문제가 있으면 이 번호로 문자가 와요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/03.webp" width="813" height="300" loading="lazy" alt="3. 취득학점과 학점인정 내역을 확인하고 맨 아래 교육부장관 학위 신청 클릭"></figure>
+
+<p class="nt-tip">화면 속 날짜(2019년)는 예전 캡처라 그래요. 이번 마감은 <b>2027년 1월 15일</b>이에요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/04.webp" width="808" height="429" loading="lazy" alt="4. 교육부장관에 의한 학위 신청을 하겠냐는 안내 메시지에서 확인 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/05.webp" width="774" height="490" loading="lazy" alt="5. 화면을 내려 동의에 체크하고 신청 정보를 입력한 뒤 신청하기 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/06.webp" width="742" height="379" loading="lazy" alt="6. 학위 신청을 하겠냐는 메시지에서 확인 클릭"></figure>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/07.webp" width="749" height="463" loading="lazy" alt="7. 공동인증서를 선택하고 비밀번호 입력 후 확인 클릭"></figure>
+
+<p class="nt-tip">지금은 공동인증서 대신 <b>간편인증</b>으로도 본인 확인을 할 수 있어요.</p>
+
+<figure class="nt-shot"><img src="https://xn--i89an39a22eoa2j285e.kr/assets/notices/2027-feb-degree-application/08.webp" width="782" height="419" loading="lazy" alt="8. 교육부장관 명의의 학위신청이 접수되었다는 화면이 나오면 완료"></figure>
+
+<p><strong>이 화면이 나오면 학위신청이 끝났어요.</strong> 신청 내역은 <strong>[마이페이지] → [나의 접수현황] → [학위신청내역]</strong> 메뉴에서 다시 볼 수 있어요.</p>
 <h2>신청 후 일정</h2>
 <table>
 <thead>
@@ -492,23 +463,28 @@ A. 큐넷 안내에 따르면 106학점 경로는 최종학점인정일자가 �
 </tr>
 <tr>
 <td>2월 중 예정</td>
-<td>학위사정 결과 확인 방법과 이의제기 기간 공지</td>
+<td>학위 결과 확인 방법과 이의제기 기간 공지</td>
 </tr>
 <tr>
 <td>이후</td>
 <td>최종 학위수여 명단 확정, 학위수여일 별도 공지</td>
 </tr>
 </tbody></table>
-<p>학위사정에서 탈락했다면 <strong>[마이페이지] → [나의 접수현황] → [학위신청내역] → [학위탈락] → 이의제기 게시판</strong>에서 이의제기를 할 수 있어요.</p>
-<h2>꼭 알아 두세요</h2>
+<details class="nt-more-info"><summary>꼭 알아 두세요</summary>
+
 <ul>
-<li><strong>학위수여예정증명서를 신청한 분</strong>: 증명서를 실제로 출력·발급했다면 학위신청이 자동으로 접수돼요. <strong>발급하지 않았다면 반드시 학위신청을 따로</strong> 해야 해요.</li>
-<li><strong>학위를 받은 뒤에는 취소할 수 없어요.</strong> 학위를 받고 싶지 않다면 1월 15일까지 같은 메뉴에서 학위신청을 취소하세요.</li>
-<li><strong>학위를 받은 뒤에는 그 학위과정에 학점을 추가할 수 없어요.</strong> 아직 신청하지 않은 학점이 있다면 이번에 모두 신청하세요.</li>
-<li><strong>전문학사 학위를 받고 나중에 학사로 연계할 계획</strong>이라면, 학사과정에서는 전문학사 과정 학점 중 최대 80학점까지만 인정돼요. 전문학사 신청 시점에 80학점이 넘는다면 미리 계획을 세우세요.</li>
-<li>교육청 방문 접수로 학점인정 신청을 한 분은 서류 확인 일정 때문에 <strong>1월 21일(목) 10:00 ~ 1월 25일(월) 16:00</strong> 추가 기간에 학위신청을 해야 해요.</li>
-<li>학점은행 공식 접수계획을 기준으로 정리했어요. 화면 모양이나 버튼 위치는 조금 다를 수 있어요.</li>
+<li><strong>학위수여예정증명서를 신청한 분</strong>: 증명서를 실제로 출력·발급했다면 학위신청이 자동으로 접수돼요. 발급하지 않았다면 <strong>반드시 학위신청을 따로</strong> 해야 해요.</li>
+<li><strong>학위를 받은 뒤에는 취소할 수 없어요.</strong> 학위를 원하지 않으면 1월 15일까지 같은 메뉴에서 신청을 취소하세요.</li>
+<li><strong>학위를 받은 뒤에는 그 과정에 학점을 추가할 수 없어요.</strong> 아직 신청하지 않은 학점은 이번에 모두 신청하세요.</li>
+<li><strong>전공을 바꾸거나 학위연계를 해야 한다면 1월 11일(월) 18:00까지</strong> 먼저 신청하세요.</li>
+<li>전문학사 학위를 받고 나중에 학사로 연계하면, 전문학사 과정 학점 중 <strong>최대 80학점</strong>까지만 학사과정에서 인정돼요.</li>
+<li>교육청 방문 접수로 학점인정 신청을 한 분은 <strong>1월 21일(목) 10:00 ~ 1월 25일(월) 16:00</strong> 추가 기간에 학위신청을 해야 해요.</li>
+<li>학위사정에서 탈락했다면 <strong>[마이페이지] → [나의 접수현황] → [학위신청내역] → [학위탈락]</strong> 메뉴의 이의제기 게시판을 이용해요.</li>
+<li>대학의 장 명의 학위를 원하면 해당 대학에 따로 신청해야 해요.</li>
+<li>캡처는 예전 신청 화면이라 지금 화면과 모양이나 위치가 조금 다를 수 있어요.</li>
 </ul>
+</details>
+
 <p>학위 요건을 채웠는지, 이번 2월에 신청해도 되는지 헷갈린다면 <a href="https://xn--i89an39a22eoa2j285e.kr/consult/?from=notice">무료 상담</a>으로 물어봐 주세요. 담당 멘토가 학점 현황을 함께 확인해 드려요.</p>
 <p>출처: 국가평생교육진흥원 학점은행(cb.or.kr) 「2027년 2월(전기) 학위신청 및 1분기 학습자등록·학점인정신청 접수계획」(공지 11113호), 학위신청 안내 페이지, 2026년 12월 확인 · 학점은행 콜센터 1600-0400</p>
 ]]></content:encoded>
