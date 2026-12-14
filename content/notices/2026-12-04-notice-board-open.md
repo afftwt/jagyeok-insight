@@ -3,7 +3,7 @@ title: 자격 인사이트 공지사항 게시판을 열었어요
 slug: notice-board-open
 category: 공지
 date: 2026-12-04
-pinned: true
+pinned: false
 description: 행정절차, 개강반 모집, 시험·접수 관련 안내를 이 게시판에서 알려 드려요.
 draft: false
 ---
