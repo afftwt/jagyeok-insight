@@ -3,7 +3,7 @@ title: "[2027년 2월 학위] 학점은행제 학위신청 방법 (1월 15일 �
 slug: 2027-feb-degree-application
 category: 행정절차
 date: 2026-12-14
-pinned: false
+pinned: true
 description: 2027년 2월(전기) 학점은행제 학위신청은 2026년 12월 14일(월) 10:00부터 2027년 1월 15일(금) 18:00까지 온라인으로만 받아요. 신청 대상, 누를 버튼, 놓치기 쉬운 마감일을 정리했어요.
 draft: false
 ---

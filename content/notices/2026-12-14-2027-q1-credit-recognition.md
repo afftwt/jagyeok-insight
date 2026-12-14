@@ -3,7 +3,7 @@ title: "[2027년 1분기] 학점은행제 학점인정 신청 방법 (온라인 
 slug: 2027-q1-credit-recognition
 category: 행정절차
 date: 2026-12-14
-pinned: false
+pinned: true
 description: 2027년 1분기 학점인정 신청은 2026년 12월 14일(월) 10:00부터예요. 2월 학위신청자는 1월 15일, 그 밖의 학습자는 1월 29일까지 신청해야 해요. 온라인 수업·자격증·전적대 학점별로 누를 버튼을 정리했어요.
 draft: false
 ---

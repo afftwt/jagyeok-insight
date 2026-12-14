@@ -3,7 +3,7 @@ title: "[2027년 1분기] 학점은행제 학습자등록 방법 (버튼 순서�
 slug: 2027-q1-learner-registration
 category: 행정절차
 date: 2026-12-14
-pinned: false
+pinned: true
 description: 2027년 1분기 학습자등록 온라인 접수는 2026년 12월 14일(월) 10:00부터 2027년 1월 29일(금) 18:00까지예요. 학점은행 홈페이지에서 누를 버튼을 순서대로 정리했어요.
 draft: false
 ---
