@@ -784,6 +784,11 @@ ${siteFooter(R)}
 {
   const R = '../';
   const sch = fs.existsSync('data/schedule.json') ? JSON.parse(fs.readFileSync('data/schedule.json', 'utf8')) : { rounds: [] };
+  // API에 아직 없는 회차는 공식 공고로 직접 넣은 data/schedule-manual.json 에서 보충 (API에 같은 회차가 오면 자동으로 API 값 사용)
+  const schMan = fs.existsSync('data/schedule-manual.json') ? JSON.parse(fs.readFileSync('data/schedule-manual.json', 'utf8')) : { rounds: [] };
+  const apiDesc = new Set(sch.rounds.map(r => r.description));
+  const manAdded = schMan.rounds.filter(r => !apiDesc.has(r.description)).map(r => ({ ...r, manual: true }));
+  sch.rounds = [...sch.rounds, ...manAdded];
   const sAsOf = (sch.fetchedAt || '').slice(0, 10);
   const D = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
   const f = s => s ? `${+s.slice(4, 6)}월 ${+s.slice(6, 8)}일(${'일월화수목금토'[D(s).getDay()]})` : '';
@@ -807,8 +812,8 @@ ${siteFooter(R)}
     <tr><th>필기 합격자 발표</th>${cell(r.docPassDt)}</tr>
     <tr><th>실기 원서접수</th>${regCell(r.pracReg)}</tr>
     <tr><th>실기시험</th>${cell(r.pracExamStartDt, r.pracExamEndDt)}</tr>
-    <tr><th>최종 합격자 발표</th>${cell(r.pracPassDt)}</tr>
-  </tbody></table></div>`;
+    <tr><th>최종 합격자 발표</th>${cell(r.pracPassDt, null, r.pracPass2Dt ? `중앙채점·복합형 종목은 ${f(r.pracPass2Dt)}` : '')}</tr>
+  </tbody></table>${r.manual ? `<p class="sch-src">${esc(schMan.source)} 기준 · 빈자리 추가접수 일정은 회차별 수험자 안내에서 따로 공지돼요.</p>` : ''}</div>`;
   const byYear = y => eng.filter(r => r.implYy === y);
   const title = `${eng.length ? eng[eng.length - 1].implYy : nextYear}년 기사·산업기사 시험일정 (필기·실기 접수·시험·발표) | ${NAME}`;
   const desc = `국가기술자격 기사·산업기사 회차별 필기·실기 원서접수, 시험일, 합격자 발표일을 정리했습니다. 한국산업인력공단 시험일정(공공데이터포털, ${sAsOf} 조회) 기준이며 캘린더에 바로 추가할 수 있어요.`;

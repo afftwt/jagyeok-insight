@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-01T03:34:47.557Z",
+ "fetchedAt": "2026-12-15T07:09:30.605Z",
  "source": "한국산업인력공단 국가자격 시험일정 조회 서비스 (공공데이터포털)",
  "rounds": [
   {
@@ -197,7 +197,7 @@
    "docReg": [
     [
      "20261208",
-     "20261209"
+     "20261208"
     ]
    ],
    "pracReg": []
@@ -237,7 +237,7 @@
    "docReg": [
     [
      "20261124",
-     "20261124"
+     "20261125"
     ]
    ],
    "pracReg": []
@@ -257,7 +257,7 @@
    "docReg": [
     [
      "20261117",
-     "20261117"
+     "20261118"
     ]
    ],
    "pracReg": []
@@ -277,7 +277,7 @@
    "docReg": [
     [
      "20261110",
-     "20261110"
+     "20261111"
     ]
    ],
    "pracReg": []
@@ -297,7 +297,7 @@
    "docReg": [
     [
      "20261103",
-     "20261103"
+     "20261104"
     ]
    ],
    "pracReg": []
@@ -317,7 +317,7 @@
    "docReg": [
     [
      "20261027",
-     "20261027"
+     "20261028"
     ]
    ],
    "pracReg": []
@@ -357,7 +357,7 @@
    "docReg": [
     [
      "20261013",
-     "20261013"
+     "20261014"
     ]
    ],
    "pracReg": []
@@ -412,7 +412,7 @@
    "docExamEndDt": "20260921",
    "docPassDt": "20261007",
    "pracExamStartDt": "20261114",
-   "pracExamEndDt": "20261202",
+   "pracExamEndDt": "20261205",
    "pracPassDt": "20261211",
    "docReg": [
     [
@@ -1532,10 +1532,10 @@
    "implSeq": 26,
    "qualgbCd": "S",
    "qualgbNm": "국가전문자격",
-   "description": "전문자격 (2026년도 26회 필기)",
-   "docExamStartDt": "20261107",
-   "docExamEndDt": "20261107",
-   "docPassDt": "20261202",
+   "description": "전문자격 (2026년도 26회 면접)",
+   "docExamStartDt": "20261212",
+   "docExamEndDt": "20261212",
+   "docPassDt": "20261230",
    "pracExamStartDt": "",
    "pracExamEndDt": "",
    "pracPassDt": "",
@@ -1560,10 +1560,10 @@
    "implSeq": 26,
    "qualgbCd": "S",
    "qualgbNm": "국가전문자격",
-   "description": "전문자격 (2026년도 26회 면접)",
-   "docExamStartDt": "20261212",
-   "docExamEndDt": "20261212",
-   "docPassDt": "20261230",
+   "description": "전문자격 (2026년도 26회 필기)",
+   "docExamStartDt": "20261107",
+   "docExamEndDt": "20261107",
+   "docPassDt": "20261202",
    "pracExamStartDt": "",
    "pracExamEndDt": "",
    "pracPassDt": "",
@@ -1975,7 +1975,7 @@
    "description": "전문자격 (2026년도 24회 2차)",
    "docExamStartDt": "20260620",
    "docExamEndDt": "20260620",
-   "docPassDt": "20260812",
+   "docPassDt": "20260715",
    "pracExamStartDt": "",
    "pracExamEndDt": "",
    "pracPassDt": "",
@@ -1983,10 +1983,6 @@
     [
      "20260518",
      "20260522"
-    ],
-    [
-     "20260518",
-     "20260612"
     ]
    ],
    "pracReg": []
@@ -2007,26 +2003,6 @@
     [
      "20260518",
      "20260626"
-    ]
-   ],
-   "pracReg": []
-  },
-  {
-   "implYy": "2026",
-   "implSeq": 43,
-   "qualgbCd": "S",
-   "qualgbNm": "국가전문자격",
-   "description": "전문자격 (2026년도 43회 2차)",
-   "docExamStartDt": "20260613",
-   "docExamEndDt": "20260613",
-   "docPassDt": "20261014",
-   "pracExamStartDt": "",
-   "pracExamEndDt": "",
-   "pracPassDt": "",
-   "docReg": [
-    [
-     "20260511",
-     "20260605"
     ]
    ],
    "pracReg": []
@@ -2297,26 +2273,6 @@
   },
   {
    "implYy": "2026",
-   "implSeq": 43,
-   "qualgbCd": "S",
-   "qualgbNm": "국가전문자격",
-   "description": "전문자격 (2026년도 43회 1차)",
-   "docExamStartDt": "20260314",
-   "docExamEndDt": "20260314",
-   "docPassDt": "20260415",
-   "pracExamStartDt": "",
-   "pracExamEndDt": "",
-   "pracPassDt": "",
-   "docReg": [
-    [
-     "20260202",
-     "20260306"
-    ]
-   ],
-   "pracReg": []
-  },
-  {
-   "implYy": "2026",
    "implSeq": 24,
    "qualgbCd": "S",
    "qualgbNm": "국가전문자격",
@@ -2328,10 +2284,6 @@
    "pracExamEndDt": "",
    "pracPassDt": "",
    "docReg": [
-    [
-     "20260126",
-     "20260227"
-    ],
     [
      "20260202",
      "20260227"
@@ -2359,6 +2311,26 @@
     [
      "20270124",
      "20270125"
+    ]
+   ],
+   "pracReg": []
+  },
+  {
+   "implYy": "2027",
+   "implSeq": 64,
+   "qualgbCd": "S",
+   "qualgbNm": "국가전문자격",
+   "description": "전문자격 (2027년도 64회 2차)",
+   "docExamStartDt": "20270730",
+   "docExamEndDt": "20270731",
+   "docPassDt": "20271027",
+   "pracExamStartDt": "",
+   "pracExamEndDt": "",
+   "pracPassDt": "",
+   "docReg": [
+    [
+     "20270419",
+     "20270423"
     ]
    ],
    "pracReg": []
@@ -2399,6 +2371,26 @@
     [
      "20270118",
      "20270212"
+    ]
+   ],
+   "pracReg": []
+  },
+  {
+   "implYy": "2027",
+   "implSeq": 64,
+   "qualgbCd": "S",
+   "qualgbNm": "국가전문자격",
+   "description": "전문자격 (2027년도 64회 1차)",
+   "docExamStartDt": "20270227",
+   "docExamEndDt": "20270227",
+   "docPassDt": "20270331",
+   "pracExamStartDt": "",
+   "pracExamEndDt": "",
+   "pracPassDt": "",
+   "docReg": [
+    [
+     "20270111",
+     "20270115"
     ]
    ],
    "pracReg": []

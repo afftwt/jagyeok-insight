@@ -1,0 +1,34 @@
+{
+  "note": "공공데이터 시험일정 API에 아직 올라오지 않은 회차를 공식 공고로 직접 넣는 파일입니다. API(data/schedule.json)에 같은 회차(description)가 들어오면 이 파일의 회차는 자동으로 무시됩니다. 실기 합격자 발표는 1차(현지채점 종목) 날짜를 pracPassDt 에, 2차(중앙채점·복합형 종목) 날짜를 pracPass2Dt 에 넣습니다. 빈자리 추가접수 일정은 회차별 수험자 안내에서 따로 공지되므로 나오면 docReg·pracReg 에 추가하세요.",
+  "source": "한국산업인력공단 「2027년도 국가기술자격검정 시행공고」(공고 제2026-195호, 2026. 11. 27., 큐넷 공지사항)",
+  "checkedAt": "2026-12-15",
+  "rounds": [
+    {
+      "implYy": "2027", "implSeq": 1, "qualgbCd": "T", "qualgbNm": "국가기술자격",
+      "description": "국가기술자격 기사 (2027년도 제1회)",
+      "docReg": [["20270118", "20270121"]],
+      "docExamStartDt": "20270212", "docExamEndDt": "20270302", "docPassDt": "20270310",
+      "pracReg": [["20270322", "20270325"]],
+      "pracExamStartDt": "20270417", "pracExamEndDt": "20270504",
+      "pracPassDt": "20270604", "pracPass2Dt": "20270611"
+    },
+    {
+      "implYy": "2027", "implSeq": 2, "qualgbCd": "T", "qualgbNm": "국가기술자격",
+      "description": "국가기술자격 기사 (2027년도 제2회)",
+      "docReg": [["20270412", "20270415"]],
+      "docExamStartDt": "20270507", "docExamEndDt": "20270526", "docPassDt": "20270602",
+      "pracReg": [["20270615", "20270618"]],
+      "pracExamStartDt": "20270710", "pracExamEndDt": "20270728",
+      "pracPassDt": "20270903", "pracPass2Dt": "20270910"
+    },
+    {
+      "implYy": "2027", "implSeq": 3, "qualgbCd": "T", "qualgbNm": "국가기술자격",
+      "description": "국가기술자격 기사 (2027년도 제3회)",
+      "docReg": [["20270720", "20270723"]],
+      "docExamStartDt": "20270813", "docExamEndDt": "20270901", "docPassDt": "20270908",
+      "pracReg": [["20270921", "20270924"]],
+      "pracExamStartDt": "20271030", "pracExamEndDt": "20271119",
+      "pracPassDt": "20271224", "pracPass2Dt": "20271231"
+    }
+  ]
+}
