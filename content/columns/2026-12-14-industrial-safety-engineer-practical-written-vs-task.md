@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 필답형과 작업형, 두 방식 모두 차근차근 준비하시도록 함께할게요!
 certs:
   - industrial-safety-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
