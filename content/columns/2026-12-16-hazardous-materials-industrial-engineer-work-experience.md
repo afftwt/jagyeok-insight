@@ -10,7 +10,7 @@ author: 박가영 멘토
 mentorNote: 지금까지 쌓아온 경력을 확인하고, 다음 자격증을 준비할 수 있도록 도와드릴게요!
 certs:
   - hazardous-materials-industrial-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
