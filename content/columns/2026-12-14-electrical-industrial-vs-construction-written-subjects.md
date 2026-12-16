@@ -11,7 +11,7 @@ mentorNote: 겹치는 과목을 발판 삼아 두 번째 자격까지 차근차�
 certs:
   - electrical-industrial-engineer
   - electrical-construction-industrial-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
