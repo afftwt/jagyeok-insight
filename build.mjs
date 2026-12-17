@@ -78,7 +78,8 @@ const SITE = cfg.site.url.replace(/\/$/, '');
 const NAME = cfg.site.name;
 // 브랜드 표기 규칙: 한글명은 "자격 인사이트"(띄어쓰기), 영문명은 반드시 "certinsight"(한 단어, 소문자). 다른 영문 표기는 쓰지 않습니다.
 const asOf = (stats.fetchedAt || new Date().toISOString()).slice(0, 10);
-const FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">';
+// 글꼴: Pretendard '동적 서브셋'(페이지에 쓰인 글자 묶음만 작게 받아요). 전체 글꼴은 굵기마다 약 766KB라 첫 화면 글꼴 적용이 늦었어요.
+const FONT = '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // 모든 페이지 상단 오른쪽의 카카오톡 문의 버튼 (휴대폰 폭에서는 하단 고정 바가 대신하므로 CSS 로 숨김)
