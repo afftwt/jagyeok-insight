@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 진단부터 처방까지, 나무의사 준비를 차근차근 함께 살펴볼게요!
 certs:
   - tree-doctor
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
