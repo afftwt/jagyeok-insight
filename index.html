@@ -23,320 +23,309 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"자격 인사이트","alternateName":["certinsight","자격인사이트.kr"],"url":"https://xn--i89an39a22eoa2j285e.kr/","inLanguage":"ko-KR"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://xn--i89an39a22eoa2j285e.kr/#org","name":"자격 인사이트","alternateName":["certinsight","자격인사이트.kr"],"url":"https://xn--i89an39a22eoa2j285e.kr/","description":"자격 인사이트(certinsight)는 학력·경력이 부족한 분들이 학점은행제로 기사·산업기사 응시자격을 갖추도록 돕는 자격증 정보·상담 서비스입니다.","logo":"https://xn--i89an39a22eoa2j285e.kr/assets/brand/mark-192.png","image":"https://xn--i89an39a22eoa2j285e.kr/assets/brand/logo.png","parentOrganization":{"@type":"Organization","name":"에듀진"},"employee":[{"@type":"Person","@id":"https://xn--i89an39a22eoa2j285e.kr/managers/#noh-heejin","name":"노희진"},{"@type":"Person","@id":"https://xn--i89an39a22eoa2j285e.kr/managers/#park-gayoung","name":"박가영"},{"@type":"Person","@id":"https://xn--i89an39a22eoa2j285e.kr/managers/#cho-jaehee","name":"조재희"}],"sameAs":["https://cafe.naver.com/certinsight","https://blog.naver.com/wltlrdls7475","https://brunch.co.kr/@1103gayoung","https://pf.kakao.com/_xkKxeeX"]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preload" as="image" href="./assets/home/safety.webp" fetchpriority="high">
 <style>
-  :root{
-    --navy:#14213d; --navy-2:#1f3160; --ink:#1b1f29; --muted:#5f6675; --line:#e4e7ee;
-    --bg:#f6f7fa; --card:#fff; --accent:#f26b1d; --accent-soft:#fff1e8;
-    --safety:#1f7a4d; --electric:#2b59c3; --fire:#c73b2b; --radius:14px;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all}
-  a{color:inherit;text-decoration:none}
-  button,input,select{font:inherit}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-  .mock-bar{display:none;background:#fff7d6;border-bottom:1px solid #f0dc8a;font-size:13px;color:#6b5a12}
-  .mock-bar .wrap{padding-top:8px;padding-bottom:8px}
-  .memo{display:none;margin:0 0 14px;background:#fff7d6;border:1px solid #f0dc8a;border-radius:10px;padding:10px 14px;font-size:13px;color:#5c4d0c;line-height:1.55}
-  .memo b{color:#3f3405}
-  body.show-memo .memo, body.show-memo .mock-bar{display:block}
+/* 메인 홈 (2026-12 개편: 교육 포털형 레이아웃). 내용은 build.mjs 가 data/·content/ 에서 채워 넣어요. */
+:root{--navy:#14213d;--blue:#1f3160;--orange:#f26b1d;--bg:#f6f7fa;--line:#e4e7ee;--ink:#151e2d;--muted:#5f6b80;--accent:#f26b1d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.5;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1240px;padding:0 24px;margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.memo{display:none}
 
-  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-  header .wrap{display:flex;align-items:center;height:64px;gap:28px}
-  .logo{font-weight:800;font-size:20px;color:var(--navy);display:flex;align-items:center;gap:8px;white-space:nowrap}
-  .logo i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-block;position:relative}
-  .logo i:after{content:"";position:absolute;inset:8px;border:3px solid #fff;border-radius:50%}
-  nav.gnb{display:flex;gap:22px;font-size:15px;font-weight:600;color:#384054}
-  nav.gnb a:hover{color:var(--accent)}
-  .hdr-cta{margin-left:auto;display:flex;gap:10px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;font-weight:700;font-size:15px;padding:11px 18px;border:0;cursor:pointer}
-  .btn-accent{background:var(--accent);color:#fff}
-  .btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}
-  .btn-navy{background:var(--navy);color:#fff}
-  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
-  .btn-lg{padding:14px 22px;font-size:16px}
-  /* 자격증 드롭다운 (메가 메뉴) */
-  nav.gnb{align-self:stretch;align-items:center}
-  .has-mega{height:100%;display:flex;align-items:center}
-  .has-mega .caret{font-size:11px;color:#9aa1b1;margin-left:2px}
-  .mega{position:absolute;left:0;right:0;top:64px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 16px 28px rgba(20,33,61,.10);display:none;font-weight:500}
-  .has-mega:hover .mega,.has-mega:focus-within .mega{display:block}
-  .has-mega:hover .mtrigger{color:var(--accent)}
-  header .mega .wrap{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:28px;height:auto;padding-top:24px;padding-bottom:28px;align-items:start}
-  .mcol{display:flex;flex-direction:column;gap:2px}
-  .mcol a{font-size:14.5px;color:#384054;padding:6px 8px;border-radius:8px}
-  .mcol a:hover{background:#f3f5f9;color:var(--navy)}
-  .mcol a.mhub{font-size:16px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:4px;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;padding-bottom:10px}
-  .mcol a.mhub small{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
-  .mcol a.mall{font-size:13.5px;font-weight:700;color:var(--accent);margin-top:6px}
-  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-  .mpromo{grid-column:4;grid-row:1 / span 2}
-  .mpromo{background:var(--bg);border-radius:12px;padding:18px}
-  .mpromo b{font-size:15.5px}
-  .mpromo p{margin:6px 0 14px;font-size:13.5px;color:var(--muted)}
+/* 상단 1단: 보조 링크 */
+.util{background:var(--bg);border-bottom:1px solid var(--line);font-size:12.5px;color:#596274}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:8px}
+.util-links{display:flex;gap:20px}
+.util a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 
-  /* hero */
-  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:32px 0 40px}
-  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
-  .eyebrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-  .eyebrow span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#e3e8f5}
-  .hero h1{font-size:36px;letter-spacing:-1px;line-height:1.32;margin:0 0 10px}
-  .hero h1 em{font-style:normal;color:#ffb27f}
-  .hero p.sub{color:#c9d2e8;margin:0 0 24px;font-size:16px}
-  .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
-  .hero .proof{display:flex;flex-wrap:wrap;gap:4px 16px;margin:18px 0 0;font-size:14px;color:#c9d2e8}
-  .hero .proof b{color:#fff}
-  .hero .voice{margin:16px 0 0;padding:12px 16px;border-left:3px solid #ffb27f;background:rgba(255,255,255,.08);border-radius:0 10px 10px 0}
-  .hero .voice blockquote{margin:0;font-size:15px;line-height:1.55;color:#fff}
-  .hero .voice figcaption{margin-top:6px;font-size:13px;color:#c9d2e8}
-  .hdr-kakao{font-size:14px;padding:9px 14px}
-  .quick{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
-  .quick h3{margin:0 0 2px;font-size:19px}
-  .quick .qs{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
-  .quick label{display:block;font-size:12.5px;font-weight:700;color:#384054;margin-bottom:5px}
-  .quick select,.quick input[type=tel],.quick input[type=text]{width:100%;border:1px solid #cfd5e1;border-radius:9px;padding:10px 12px;font-size:15px;background:#fff;margin-bottom:12px}
-  .quick .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .quick .agree{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:2px 0 12px}
-  .quick .agree a{text-decoration:underline}
-  .quick .btn{width:100%}
-  .quick .done{display:none;text-align:center;padding:24px 4px}
-  .quick .done b{display:block;font-size:18px;margin-bottom:6px}
+/* 상단 2·3단: 로고·검색 + 메뉴. 스크롤하면 메뉴 줄만 위에 붙어 있어요(top 음수 = 로고 줄 높이). */
+header{background:#fff;position:sticky;top:-98px;z-index:30}
+.hd-main{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:44px;height:98px}
+.logo img{width:184px;height:auto;display:block}
+.search{position:relative;display:flex;border:2px solid var(--navy);border-radius:6px;height:48px;max-width:560px}
+.search input{min-width:0;flex:1;border:0;outline:0;padding:0 16px;background:transparent;font-size:15px}
+.search button{background:var(--navy);border:0;color:#fff;padding:0 22px;font-weight:700}
+.results{position:absolute;top:48px;left:-2px;right:-2px;background:#fff;box-shadow:0 10px 28px rgba(20,33,61,.14);z-index:45;border:1px solid var(--line);max-height:360px;overflow:auto}
+.results a,.results p{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.results a:hover,.results a:focus{background:var(--bg);outline:0}
+.results small{color:#657185}
+.hd-links{display:flex;gap:20px;font-size:14.5px;font-weight:700;color:var(--navy)}
+.hd-links a{white-space:nowrap}
+.hd-links a:hover{color:var(--orange)}
+.hd-nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.hd-nav .wrap{display:flex;align-items:stretch;height:56px}
+nav.gnb{display:flex;align-items:stretch;gap:30px;font-size:16px;font-weight:700;color:#22304a;flex:1}
+nav.gnb>a,nav.gnb .has-drop>a{display:flex;align-items:center}
+nav.gnb a:hover{color:var(--orange)}
+nav.gnb a.on{color:var(--orange)}
+.has-mega{display:flex;align-items:stretch}
+.has-mega .mtrigger{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff!important;padding:0 20px;margin-right:4px}
+.has-mega .mtrigger::before{content:"";width:16px;height:12px;background:linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 5px/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 10px/100% 2px no-repeat}
+.has-mega .mtrigger .caret{color:#aeb9d3!important}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 16px 28px rgba(20,33,61,.10);display:none;font-weight:500}
+.has-mega:hover .mega,.has-mega:focus-within .mega{display:block}
+.mega .wrap{display:grid!important;grid-template-columns:repeat(3,1fr) 1.2fr;gap:28px;height:auto!important;padding-top:24px;padding-bottom:28px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:2px}
+.mcol a{font-size:14.5px;color:#384054;padding:6px 8px;border-radius:6px}
+.mcol a:hover{background:var(--bg);color:var(--navy)}
+.mcol a.mhub{font-size:16px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:4px;border-bottom:1px solid var(--line);border-radius:0;padding-bottom:10px}
+.mcol a.mhub small{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mpromo{grid-column:4;grid-row:1 / span 2;background:var(--bg);border-radius:8px;padding:18px}
+.mpromo b{font-size:15.5px}
+.mpromo p{margin:6px 0 14px;font-size:13.5px;color:var(--muted)}
+.mpromo .btn{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:9px 14px;font-weight:700;font-size:14px}
+.hd-consult{margin-left:auto;display:flex;align-items:center;color:var(--orange);font-weight:800;font-size:16px;white-space:nowrap}
+.hd-consult:hover{text-decoration:underline;text-underline-offset:4px}
 
-  section{padding:44px 0}
-  section.alt{background:#fff}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
-  .sec-head h2{margin:0;font-size:25px;letter-spacing:-.3px}
-  .sec-head p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
-  .more{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
-  .more:hover{color:var(--accent)}
+/* 버튼 */
+.hb{display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:13px 22px;border-radius:6px;white-space:nowrap;font-size:15.5px}
+.hb-primary{color:#fff;background:var(--orange)}
+.hb-primary:hover{background:#dd5d12}
+.hb-outline{border:1px solid var(--line);background:#fff;color:var(--navy)}
+.hb-kakao{background:#fee500;color:#191919}
 
-  /* problems */
-  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .pain{background:var(--card);border:2px solid transparent;border-radius:var(--radius);padding:24px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .22s ease,border-color .35s ease,box-shadow .35s ease}
-  section.alt .pain{border-color:var(--line)}
-  .pain:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 5px 18px rgba(0,0,0,.08)}
-  .pain .q{font-size:15px;font-weight:700;color:var(--muted)}
-  .pain h3{margin:0;font-size:21px;letter-spacing:-.3px}
-  .pain p{margin:0;font-size:14.5px;color:#384054;flex:1}
-  .pain .tag{align-self:flex-start;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-  .pain .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft)}
-  .pain .ic svg{width:26px;height:26px}
+/* 히어로: 분야별 슬라이드 */
+.hero{background:var(--navy);color:#fff}
+.hero-inner{max-width:1240px;margin:0 auto;position:relative}
+.slide{position:relative;display:none;min-height:380px;overflow:hidden}
+.slide.active{display:flex;align-items:center}
+.slide img{position:absolute;right:0;top:0;height:100%;width:66%;object-fit:cover;object-position:right center}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14213d 12%,#14213dfa 28%,#14213d99 55%,#14213d08 100%)}
+.slide-copy{position:relative;z-index:1;padding:48px 24px;max-width:680px}
+.kicker{font-weight:700;color:#ffb47f;font-size:15px;letter-spacing:.5px}
+.slide h2{font-size:48px;line-height:1.16;letter-spacing:-1.8px;margin:14px 0 16px}
+.slide p{font-size:17px;color:#dfe6f1;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips a{font-size:13.5px;font-weight:600;color:#e7edf7;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px}
+.chips a:hover{background:rgba(255,255,255,.12)}
+.slider-bar{background:#0c172f;color:#fff}
+.slider-bar .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tabs{display:flex;flex:1}
+.tabs button,.ctrl button{border:0;background:transparent;color:#c9d2e3;padding:14px 20px;font-size:14.5px;font-weight:600}
+.tabs button:hover{color:#fff}
+.tabs button[aria-current=true]{color:#fff;background:var(--blue);box-shadow:inset 0 -3px var(--orange)}
+.ctrl{display:flex;gap:2px;white-space:nowrap}
+.ctrl button{padding:14px 12px;font-size:16px}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:st;list-style:none;margin:0;padding:0}
-  .steps li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
-  .steps li::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:15px;margin-bottom:12px}
-  .steps li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:36px;width:10px;height:10px;border-top:2px solid #c2c8d4;border-right:2px solid #c2c8d4;transform:rotate(45deg);z-index:1}
-  .steps b{display:block;font-size:17px;margin-bottom:4px}
-  .steps span{font-size:14px;color:var(--muted)}
+/* 바로가기 */
+.quick{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);padding-top:26px;padding-bottom:26px}
+.quick a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-weight:700;font-size:15px;border-right:1px solid var(--line);padding:4px 0}
+.quick a:last-child{border-right:0}
+.quick a:hover{color:var(--orange)}
+.quick svg{width:34px;height:34px}
 
-  /* lectures */
-  .lects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .lect{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px}
-  .lect .fld{font-size:12.5px;font-weight:700;color:var(--muted)}
-  .lect h3{margin:0;font-size:19px}
-  .lect p{margin:0;font-size:14px;color:var(--muted);flex:1}
-  .lect .tags{display:flex;gap:6px}
-  .lect .tags span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;background:#eef0f5;color:#384054}
-  .lect a{font-size:14px;font-weight:700;color:var(--accent);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
-  .lnote{margin-top:12px;font-size:13px;color:var(--muted)}
+/* 공통 섹션 */
+section{padding:52px 0}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+.heading h2{font-size:28px;letter-spacing:-1px}
+.heading>a{color:#556279;font-size:14px;font-weight:600;white-space:nowrap}
+.heading>a:hover{color:var(--orange)}
+.gray{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-  /* explore */
-  .explore{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .ex{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:border-color .2s}
-  .ex:hover{border-color:var(--navy)}
-  .ex .ei{flex:none;width:40px;height:40px;border-radius:10px;background:#eef0f5;display:grid;place-items:center}
-  .ex .ei svg{width:22px;height:22px}
-  .ex b{display:block;font-size:16px}
-  .ex span{font-size:13.5px;color:var(--muted)}
-  .ex .arr{margin-left:auto;color:#9aa1b1;font-weight:700}
+/* 지금 확인해야 할 일정 */
+.updates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.update{display:flex;flex-direction:column;background:#eaf0f9;padding:24px;border-radius:8px;min-height:160px}
+.update:nth-child(2){background:#fff1e8}
+.update:nth-child(3){background:#edf0f6}
+.update small{font-size:13px;color:#596b84;font-weight:600}
+.update h3{font-size:21px;letter-spacing:-.5px;line-height:1.35;margin:10px 0 14px}
+.update strong{margin-top:auto;color:var(--orange);font-size:14px}
+.update:hover h3{text-decoration:underline;text-underline-offset:4px}
 
-  /* cta */
-  .cta{background:var(--navy);color:#fff;border-radius:16px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:24px}
-  .cta h2{margin:0 0 6px;font-size:25px}
-  .cta p{margin:0;color:#c9d2e8}
-  .cta .acts{display:flex;gap:10px;flex:none}
-  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-  .trust div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;color:#384054}
-  .trust b{display:block;margin-bottom:4px;color:var(--ink)}
+/* 분야별 자격증 */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border:1px solid var(--line)}
+.cat{border-right:1px solid var(--line);padding:0 16px 18px;min-width:0}
+.cat:last-child{border-right:0}
+.cat h3{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--navy);margin-bottom:10px;min-height:58px;font-size:17px}
+.cat h3 a:hover{color:var(--orange)}
+.cat h3 span{font-size:12px;color:#66748a;font-weight:500}
+.cat>a{display:block;padding:6px 0;font-size:14.5px;color:#2b364c}
+.cat>a:hover{color:var(--orange)}
 
-  footer{background:#11182b;color:#aab5d1;font-size:13px;padding:44px 0 90px}
-  footer h5{color:#fff;font-size:14px;margin:0 0 10px}
-  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:28px}
-  .fgrid a{display:block;margin-bottom:5px}
-  .fgrid a:hover{color:#fff}
-  .biz{border-top:1px solid #263049;padding-top:18px;line-height:1.8}
-  .mbar{display:none}
+/* 주요 자격증 */
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.course{border:1px solid var(--line);overflow:hidden;border-radius:8px;background:#fff;display:flex;flex-direction:column}
+.course img{width:100%;height:140px;object-fit:cover;display:block}
+.course>div{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.course small{font-size:12.5px;font-weight:700}
+.course h3{font-size:20px;margin:4px 0 6px}
+.course p{font-size:14px;color:#5f6b80;margin-bottom:14px}
+.course p b{color:var(--navy)}
+.course strong{margin-top:auto;font-size:14px;color:var(--orange)}
+.course:hover h3{text-decoration:underline;text-underline-offset:4px}
 
-  @media (max-width:960px){
-    nav.gnb{display:none}
-    .hdr-cta .btn-line{display:none}
-    .hero-grid,.pains,.lects,.explore,.trust{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}
-    .steps li::after{display:none}
-    .cta{flex-direction:column;align-items:flex-start}
-    .fgrid{grid-template-columns:1fr 1fr}
-    .mbar{display:flex;position:fixed;bottom:0;left:0;right:0;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);z-index:30}
-    .mbar .btn{flex:1}
-  }
-  @media (max-width:600px){ .hero h1{font-size:27px} .steps{grid-template-columns:1fr} .lects{grid-template-columns:1fr} }
+/* 멘토 */
+.mentors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mentor{display:flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:8px;padding:16px;gap:16px}
+.mentor img{width:100px;height:125px;object-fit:cover;object-position:top;border-radius:6px;flex:none;background:var(--bg)}
+.mentor h3{font-size:20px}
+.mentor .role{font-size:13.5px;color:var(--muted);margin:4px 0 2px}
+.mentor .yrs{font-size:13.5px;color:var(--navy);font-weight:700;margin-bottom:12px}
+.mentor strong{font-size:14px;color:var(--orange)}
+.mentor:hover h3{text-decoration:underline;text-underline-offset:4px}
 
-  /* 분야별 사진 슬라이더 (팀 시안 2026-12) */
-.ci-banner{position:relative;background:white;overflow:hidden}.ci-slide{background:linear-gradient(105deg,color-mix(in srgb,var(--tone) 8%,white),color-mix(in srgb,var(--tone) 18%,white));color:var(--tone)}.ci-slide[hidden]{display:none}.ci-slide.is-entering .ci-inner{animation:ciEnter .55s ease both}@keyframes ciEnter{from{opacity:0;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}.ci-inner{max-width:1160px;margin:auto;padding:48px 62px 58px;min-height:370px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:30px}.ci-kicker{font-size:13px;font-weight:800;letter-spacing:2px}.ci-copy h2{font-size:clamp(30px,4vw,52px);line-height:1.15;letter-spacing:-2px;margin:14px 0 10px}.ci-copy p{font-size:20px;color:#384054;margin:0 0 20px}.ci-chips{display:flex;flex-wrap:wrap;gap:8px;max-width:680px}.ci-chips a{border:1px solid currentColor;background:#ffffffb8;padding:7px 12px;border-radius:8px;font-weight:700;font-size:15px}.ci-chips a:hover{background:var(--tone);color:white}.ci-more{display:inline-block;background:var(--tone);color:white;border-radius:30px;padding:11px 22px;font-weight:750;margin-top:22px}.ci-art{position:relative;display:grid;place-items:center;justify-self:center;width:min(280px,100%);aspect-ratio:1;border-radius:50%;background:#ffffff66;border:1px solid #ffffffb0;box-shadow:0 0 0 20px #ffffff30,0 0 0 42px #ffffff20}.ci-art svg{width:60%;height:60%;filter:drop-shadow(0 8px 12px #00000012)}.ci-art span{position:absolute;bottom:25px;font-size:13px;font-weight:700}.ci-arrow{position:absolute;top:43%;border:0;background:#ffffffc9;color:#14213d;border-radius:50%;width:40px;height:40px;font-size:25px;cursor:pointer;z-index:2}.ci-prev{left:12px}.ci-next{right:12px}.ci-nav{display:flex;justify-content:center;gap:7px;align-items:center;padding:12px 15px;background:#fff;border-bottom:1px solid #e4e7ee;flex-wrap:wrap}.ci-nav button{border:0;background:transparent;border-radius:8px;padding:7px 14px;color:#5f6675;font-weight:700;cursor:pointer}.ci-nav button[aria-current=true]{background:var(--tab);color:white}.ci-nav .ci-pause{font-size:13px;border:1px solid #e4e7ee}@media(max-width:700px){.ci-inner{grid-template-columns:1fr;padding:30px 44px;min-height:390px;gap:12px}.ci-art{display:none}.ci-copy p{font-size:17px}.ci-chips a{font-size:13px}.ci-arrow{width:30px;height:30px;font-size:20px}.ci-prev{left:5px}.ci-next{right:5px}.ci-nav button{font-size:12px;padding:7px 9px}}@media(prefers-reduced-motion:reduce){.ci-slide.is-entering .ci-inner{animation:none}}
-.ci-slide{position:relative;isolation:isolate;overflow:hidden;background:color-mix(in srgb,var(--tone) 9%,white)}.ci-inner{min-height:420px;display:flex;align-items:center;position:static;padding-top:48px;padding-bottom:48px}.ci-copy{position:relative;z-index:2;width:57%;max-width:650px}.ci-art{position:absolute;z-index:-1;inset:0 0 0 auto;width:64%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:none;display:block;overflow:hidden}.ci-art img{width:100%;height:100%;object-fit:cover;object-position:75% center;display:block}.ci-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 9%,white) 0%,color-mix(in srgb,var(--tone) 9%,white) 12%,transparent 65%)}.ci-slide.is-entering .ci-inner{animation:none}.ci-slide.is-entering .ci-copy{animation:ciEnter .55s ease both}.ci-slide.is-entering .ci-art img{animation:ciFade .65s ease both}@keyframes ciFade{from{opacity:.35}to{opacity:1}}.ci-copy h2{font-size:clamp(30px,3.6vw,50px)}.ci-chips a{background:#fffffff0}.ci-arrow{top:calc((100% - 52px)/2)}@media(max-width:700px){.ci-inner{display:block;min-height:0;padding:28px 36px 215px}.ci-copy{width:100%}.ci-art{inset:auto 0 0;width:100%;height:230px;display:block}.ci-art img{object-position:center}.ci-art:after{background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 9%,white),transparent 45%)}.ci-arrow{top:40%}}@media(prefers-reduced-motion:reduce){.ci-slide.is-entering .ci-copy,.ci-slide.is-entering .ci-art img{animation:none}}
-  /* 슬라이더 글자·버튼을 로고·히어로와 같은 왼쪽 선(.wrap: 최대 1160px, 좌우 20px)에 맞춤.
-     좌우 화살표는 글자와 겹치지 않을 만큼 넓은 화면에서만 보이고, 그보다 좁으면 아래 탭과 스와이프로 넘깁니다. */
-  .ci-inner{padding-left:20px;padding-right:20px}
-  @media(max-width:1259px){.ci-arrow{display:none}}
-  @media(max-width:700px){.ci-inner{padding-left:20px;padding-right:20px}}
+/* 칼럼 · 공지 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.news{border-top:2px solid var(--navy);margin:0;padding:0;list-style:none}
+.news li{border-bottom:1px solid var(--line)}
+.news a{display:flex;align-items:center;gap:12px;min-height:58px;font-size:15px;padding:8px 0}
+.news a:hover .t{text-decoration:underline;text-underline-offset:3px}
+.news .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.news .tag{flex:none;font-size:12px;font-weight:700;color:var(--navy);background:#eaf0f9;border-radius:4px;padding:3px 8px}
+.news .tag.pin{color:#fff;background:var(--orange)}
+.news time{flex:none;color:#7b879b;font-size:13px}
+
+/* 하단 상담 */
+.bottom-call{background:var(--navy);color:#fff;padding:40px 0}
+.bottom-call .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center}
+.bottom-call h2{font-size:26px;letter-spacing:-.8px}
+.bottom-call p{color:#d1d9e8;margin-top:8px}
+.bottom-call .acts{display:flex;gap:10px}
+
+.mbar{display:none}
+.m-search{display:none}
+.split>div,.tabs{min-width:0}
+
+@media(max-width:1100px){
+  .hd-main{grid-template-columns:170px minmax(0,1fr) auto;gap:24px}
+  .logo img{width:160px}
+  nav.gnb{gap:20px!important;font-size:15px}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .cat{border-bottom:1px solid var(--line)}
+  .courses{grid-template-columns:repeat(2,1fr)}
+  .mentors{grid-template-columns:1fr}
+}
+@media(max-width:960px){
+  .util{display:none}
+  header{top:0;border-bottom:1px solid var(--line)}
+  .hd-main{grid-template-columns:1fr auto;height:60px;gap:12px}
+  .search-pc{display:none!important}
+  .m-search{display:block;padding-top:12px;padding-bottom:12px;position:relative;z-index:25}
+  .m-search .search{max-width:none;height:44px}
+  .results{top:44px}
+  .hd-links{display:none}
+  .hd-nav{display:none}
+  .slide{min-height:330px}
+  .slide img{width:100%;opacity:.7}
+  .slide::after{background:linear-gradient(90deg,#14213df2 0%,#14213dc4 55%,#14213d4d)}
+  .slide-copy{padding:34px 20px}
+  .slide h2{font-size:36px;letter-spacing:-1.2px}
+  .slide p{font-size:15px}
+  .tabs{overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{padding:12px 13px;flex-shrink:0;white-space:nowrap}
+  .ctrl button{padding:12px 7px}
+  .quick{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  .quick a{border-right:0;font-size:13.5px}
+  .updates{grid-template-columns:1fr;gap:10px}
+  .update{min-height:0;padding:18px}
+  .update h3{font-size:19px}
+  .split{grid-template-columns:1fr;gap:36px}
+  .bottom-call .wrap{display:block}
+  .bottom-call .acts{margin-top:18px;flex-wrap:wrap}
+  footer.site-footer{padding-bottom:96px}
+  .mbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+  .mbar .hb{flex:1;padding:12px}
+}
+@media(max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .logo img{width:140px}
+  section{padding:34px 0}
+  .heading h2{font-size:22px}
+  .slide{min-height:300px}
+  .slide h2{font-size:31px}
+  .chips{display:none}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .cat{padding:0 12px 12px}
+  .cat h3{font-size:15.5px;min-height:50px}
+  .cat>a{font-size:13.5px}
+  .courses{gap:10px}
+  .course img{height:96px}
+  .course>div{padding:12px}
+  .course h3{font-size:16.5px}
+  .course p{font-size:12.5px}
+  .mentor img{width:76px;height:95px}
+  .news time{display:none}
+  .bottom-call h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
+<div class="util"><div class="wrap"><span>기사·산업기사 응시자격 · 학점은행제 · 시험정보</span><div class="util-links"><a href="./notices/">공지사항</a><a href="./managers/">담당 멘토</a><a href="./reviews/">학습자 후기</a><a href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡 문의</a></div></div></div>
 
-
-<header><div class="wrap">
-  <a class="logo" href="./"><img src="./assets/brand/logo.webp" alt="자격 인사이트" width="673" height="189"></a>
-  <nav class="gnb"><div class="has-mega"><a class="mtrigger" href="./certs/">자격증<span class="caret">▾</span></a><div class="mega"><div class="wrap"><div class="mcol"><a class="mhub" href="./certs/#safety"><span class="dot" style="background:#1f7a4d"></span>안전<small>4개 자격</small></a><a href="./certs/industrial-safety-engineer/">산업안전기사</a><a href="./certs/industrial-safety-industrial-engineer/">산업안전산업기사</a><a href="./certs/construction-safety-engineer/">건설안전기사</a><a href="./certs/construction-safety-industrial-engineer/">건설안전산업기사</a></div>
+<header>
+  <div class="wrap hd-main" data-mnav-host>
+    <a class="logo" href="./"><img src="./assets/brand/logo.webp" alt="자격 인사이트" width="673" height="189"></a>
+    <form class="search search-pc" role="search" autocomplete="off" action="./certs/"><input type="search" placeholder="찾으시는 자격증명을 입력하세요" aria-label="자격증 검색" aria-autocomplete="list"><button>검색</button><div class="results" role="listbox" hidden></div></form>
+    <div class="hd-links"><a href="./eligibility/#check">응시자격 진단</a><a href="./schedule/">시험일정</a></div>
+  </div>
+  <div class="hd-nav"><div class="wrap"><nav class="gnb"><div class="has-mega"><a class="mtrigger" href="./certs/">자격증<span class="caret">▾</span></a><div class="mega"><div class="wrap"><div class="mcol"><a class="mhub" href="./certs/#safety"><span class="dot" style="background:#1f7a4d"></span>안전<small>4개 자격</small></a><a href="./certs/industrial-safety-engineer/">산업안전기사</a><a href="./certs/industrial-safety-industrial-engineer/">산업안전산업기사</a><a href="./certs/construction-safety-engineer/">건설안전기사</a><a href="./certs/construction-safety-industrial-engineer/">건설안전산업기사</a></div>
 <div class="mcol"><a class="mhub" href="./certs/#electric"><span class="dot" style="background:#2b59c3"></span>전기<small>4개 자격</small></a><a href="./certs/electrical-engineer/">전기기사</a><a href="./certs/electrical-industrial-engineer/">전기산업기사</a><a href="./certs/electrical-construction-engineer/">전기공사기사</a><a href="./certs/electrical-construction-industrial-engineer/">전기공사산업기사</a></div>
 <div class="mcol"><a class="mhub" href="./certs/#fire"><span class="dot" style="background:#c73b2b"></span>소방<small>5개 자격</small></a><a href="./certs/fire-protection-engineer-electrical/">소방설비기사(전기)</a><a href="./certs/fire-protection-engineer-mechanical/">소방설비기사(기계)</a><a href="./certs/fire-protection-industrial-engineer-electrical/">소방설비산업기사(전기)</a><a href="./certs/fire-protection-industrial-engineer-mechanical/">소방설비산업기사(기계)</a><a href="./certs/fire-facility-manager/">소방시설관리사</a></div>
 <div class="mcol"><a class="mhub" href="./certs/#it"><span class="dot" style="background:#6b4fc8"></span>정보통신<small>1개 자격</small></a><a href="./certs/information-processing-engineer/">정보처리기사</a></div>
 <div class="mcol"><a class="mhub" href="./certs/#chem"><span class="dot" style="background:#b26a00"></span>화학·위험물<small>1개 자격</small></a><a href="./certs/hazardous-materials-industrial-engineer/">위험물산업기사</a></div>
-<div class="mcol"><a class="mhub" href="./certs/#agri"><span class="dot" style="background:#0f7a73"></span>농림·수목<small>2개 자격</small></a><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div><div class="mpromo"><b>분야별로 비교해 보세요</b><p>분야별 허브에서 자격증과 시험 정보를 확인할 수 있어요.</p><a class="btn btn-navy" href="./certs/">자격증 전체 보기</a></div></div></div></div><a href="./eligibility/">응시자격</a><div class="has-drop"><a class="dtrigger" href="./appointment/" aria-haspopup="true">데이터<span class="caret">▾</span></a><div class="drop"><a href="./appointment/"><b>선임 기준</b><span>내 자격증으로 선임될 수 있는 곳</span></a><a href="./schedule/"><b>시험일정</b><span>회차별 접수·시험·발표 일정</span></a><a href="./jobs/"><b>취업·연봉</b><span>분야별 취업처와 연봉 분포</span></a></div></div><a href="./columns/">자격 칼럼</a><a href="./notices/">공지사항</a><a href="./managers/">담당 멘토</a><a href="./reviews/">학습자 후기</a></nav>
-  <div class="hdr-cta">
-    <a class="btn btn-line" href="#schedule">일정 알림</a>
-    <a class="btn btn-kakao hdr-kakao" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡 문의</a>
-    <a class="btn btn-accent" href="./consult/?from=header">무료 상담</a>
-  </div>
-</div></header>
+<div class="mcol"><a class="mhub" href="./certs/#agri"><span class="dot" style="background:#0f7a73"></span>농림·수목<small>2개 자격</small></a><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div><div class="mpromo"><b>분야별로 비교해 보세요</b><p>분야별 허브에서 자격증과 시험 정보를 확인할 수 있어요.</p><a class="btn btn-navy" href="./certs/">자격증 전체 보기</a></div></div></div></div><a href="./eligibility/">응시자격</a><div class="has-drop"><a class="dtrigger" href="./appointment/" aria-haspopup="true">데이터<span class="caret">▾</span></a><div class="drop"><a href="./appointment/"><b>선임 기준</b><span>내 자격증으로 선임될 수 있는 곳</span></a><a href="./schedule/"><b>시험일정</b><span>회차별 접수·시험·발표 일정</span></a><a href="./jobs/"><b>취업·연봉</b><span>분야별 취업처와 연봉 분포</span></a></div></div><a href="./columns/">자격 칼럼</a><a href="./notices/">공지사항</a><a href="./managers/">담당 멘토</a><a href="./reviews/">학습자 후기</a></nav><a class="hd-consult" data-mnav-cta href="./consult/?from=header">무료 상담</a></div></div>
+</header>
 
-<!-- FIELD SLIDER -->
-<div class="ci-banner" aria-label="분야별 자격증 배너" aria-roledescription="슬라이드">
-<article class="ci-slide" style="--tone:#1f7a4d" aria-label="안전"><div class="ci-inner"><div class="ci-copy"><span class="ci-kicker">CERTINSIGHT · 01 / 06</span><h2>안전 분야 자격증</h2><p>안전관리의 시작, 전문 자격으로</p><div class="ci-chips"><a href="./certs/industrial-safety-engineer/">산업안전기사</a><a href="./certs/industrial-safety-industrial-engineer/">산업안전산업기사</a><a href="./certs/construction-safety-engineer/">건설안전기사</a><a href="./certs/construction-safety-industrial-engineer/">건설안전산업기사</a></div><a class="ci-more" href="./certs/#safety">안전 자격증 자세히 보기 ›</a></div><div class="ci-art"><img src="./assets/home/safety.webp" fetchpriority="high" decoding="async" alt="안전관리 현장" width="883" height="292"></div></div></article>
-<article class="ci-slide" style="--tone:#2b59c3" hidden aria-label="전기"><div class="ci-inner"><div class="ci-copy"><span class="ci-kicker">CERTINSIGHT · 02 / 06</span><h2>전기 분야 자격증</h2><p>전기 분야의 전문성을 높이세요</p><div class="ci-chips"><a href="./certs/electrical-engineer/">전기기사</a><a href="./certs/electrical-industrial-engineer/">전기산업기사</a><a href="./certs/electrical-construction-engineer/">전기공사기사</a><a href="./certs/electrical-construction-industrial-engineer/">전기공사산업기사</a></div><a class="ci-more" href="./certs/#electric">전기 자격증 자세히 보기 ›</a></div><div class="ci-art"><img src="./assets/home/electric.webp" loading="lazy" decoding="async" alt="전기 설비 점검" width="883" height="292"></div></div></article>
-<article class="ci-slide" style="--tone:#c73b2b" hidden aria-label="소방"><div class="ci-inner"><div class="ci-copy"><span class="ci-kicker">CERTINSIGHT · 03 / 06</span><h2>소방 분야 자격증</h2><p>소방 분야의 새로운 커리어</p><div class="ci-chips"><a href="./certs/fire-protection-engineer-electrical/">소방설비기사(전기)</a><a href="./certs/fire-protection-engineer-mechanical/">소방설비기사(기계)</a><a href="./certs/fire-protection-industrial-engineer-electrical/">소방설비산업기사(전기)</a><a href="./certs/fire-protection-industrial-engineer-mechanical/">소방설비산업기사(기계)</a><a href="./certs/fire-facility-manager/">소방시설관리사</a></div><a class="ci-more" href="./certs/#fire">소방 자격증 자세히 보기 ›</a></div><div class="ci-art"><img src="./assets/home/fire.webp" loading="lazy" decoding="async" alt="소방 설비 점검" width="883" height="291"></div></div></article>
-<article class="ci-slide" style="--tone:#6b4fc8" hidden aria-label="정보통신"><div class="ci-inner"><div class="ci-copy"><span class="ci-kicker">CERTINSIGHT · 04 / 06</span><h2>정보통신 분야 자격증</h2><p>디지털 시대의 핵심 역량</p><div class="ci-chips"><a href="./certs/information-processing-engineer/">정보처리기사</a></div><a class="ci-more" href="./certs/#it">정보통신 자격증 자세히 보기 ›</a></div><div class="ci-art"><img src="./assets/home/it.webp" loading="lazy" decoding="async" alt="정보처리 업무" width="883" height="291"></div></div></article>
-<article class="ci-slide" style="--tone:#b26a00" hidden aria-label="화학·위험물"><div class="ci-inner"><div class="ci-copy"><span class="ci-kicker">CERTINSIGHT · 05 / 06</span><h2>화학·위험물 분야 자격증</h2><p>화학·위험물 관리 전문 역량</p><div class="ci-chips"><a href="./certs/hazardous-materials-industrial-engineer/">위험물산업기사</a></div><a class="ci-more" href="./certs/#chem">화학·위험물 자격증 자세히 보기 ›</a></div><div class="ci-art"><img src="./assets/home/chem.webp" loading="lazy" decoding="async" alt="화학 실험실" width="883" height="292"></div></div></article>
-<article class="ci-slide" style="--tone:#0f7a73" hidden aria-label="농림·수목"><div class="ci-inner"><div class="ci-copy"><span class="ci-kicker">CERTINSIGHT · 06 / 06</span><h2>농림·수목 분야 자격증</h2><p>나무와 식물을 위한 전문 지식</p><div class="ci-chips"><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div><a class="ci-more" href="./certs/#agri">농림·수목 자격증 자세히 보기 ›</a></div><div class="ci-art"><img src="./assets/home/agri.webp" loading="lazy" decoding="async" alt="수목 관리 현장" width="883" height="292"></div></div></article>
-<button class="ci-arrow ci-prev" type="button" aria-label="이전 배너">‹</button><button class="ci-arrow ci-next" type="button" aria-label="다음 배너">›</button>
-<div class="ci-nav"><button type="button" style="--tab:#1f7a4d" aria-current="true" data-slide="0">안전</button><button type="button" style="--tab:#2b59c3" aria-current="false" data-slide="1">전기</button><button type="button" style="--tab:#c73b2b" aria-current="false" data-slide="2">소방</button><button type="button" style="--tab:#6b4fc8" aria-current="false" data-slide="3">정보통신</button><button type="button" style="--tab:#b26a00" aria-current="false" data-slide="4">화학·위험물</button><button type="button" style="--tab:#0f7a73" aria-current="false" data-slide="5">농림·수목</button><button type="button" class="ci-pause" aria-pressed="false">Ⅱ 일시정지</button></div></div>
+<main>
+<div class="wrap m-search"><form class="search search-m" role="search" autocomplete="off" action="./certs/"><input type="search" placeholder="찾으시는 자격증명을 입력하세요" aria-label="자격증 검색" aria-autocomplete="list"><button>검색</button><div class="results" role="listbox" hidden></div></form></div>
+<h1 class="sr-only">자격 인사이트 · 기사·산업기사 자격증 정보와 응시자격 무료 상담</h1>
 
-<!-- HERO -->
-<div class="hero"><div class="wrap">
-  
-  <div class="hero-grid">
-    <div>
-      <div class="eyebrow"><span>응시자격 설계</span><span>학점은행제</span><span>필기·실기 온라인 특강</span></div>
-      <h1>응시자격까지 <em>몇 학점 남았는지</em><br>무료로 확인해 드려요</h1>
-      <p class="sub">학력·경력이 부족해도 학점은행제로 응시자격을 갖출 수 있어요. 성적증명서를 보여 주시면 담당 멘토가 필요한 과목과 학점을 짚어 드리고, 신청 절차와 일정 알림까지 한 명이 끝까지 챙겨요. 시험 준비는 주요 기사 종목의 필기·실기 온라인 특강으로 이어 드립니다.</p>
-      <div class="acts">
-        <a class="btn btn-accent btn-lg" href="./consult/?from=home-hero">내 응시자격 무료로 확인하기</a>
-        <a class="btn btn-ghost btn-lg" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡으로 바로 물어보기</a>
-      </div>
-      <p class="proof"><b>누적 상담 63,792명</b><span>멘토 3명이 7~8년간 직접 상담</span><span>상담 무료</span></p>
-      <figure class="voice"><blockquote>“그때마다 카톡으로 물어보면 자세하게 알려주셔서 정말 편하게 진행했던 것 같아요”</blockquote><figcaption>고졸에서 학사까지 마친 학습자 후기</figcaption></figure>
-    </div>
-    <form class="quick" id="apply" onsubmit="return applyForm(event)">
-      <div class="fields">
-        <h3>1분 간단 상담 신청</h3>
-        <p class="qs">담당 멘토가 확인 후 연락드려요. 상담은 무료예요.</p>
-        <label for="qc">관심 자격</label>
-        <select id="qc" name="cert">
-          <option>산업안전기사</option><option>정보처리기사</option><option>나무의사</option><option>소방시설관리사</option><option>식물보호기사</option><option>위험물산업기사</option><option>아직 정하지 못했어요</option>
-        </select>
-        <div class="row">
-          <div><label for="qe">최종 학력</label>
-            <select id="qe" name="edu"><option>고등학교 졸업</option><option>전문대 졸업</option><option>4년제 졸업</option><option>대학 중퇴</option><option>학점은행제 진행 중</option></select></div>
-          <div><label for="qn">이름</label><input id="qn" name="name" type="text" placeholder="홍길동" maxlength="30" autocomplete="name"></div>
-        </div>
-        <label for="qp">연락처</label>
-        <input id="qp" name="phone" type="tel" placeholder="010-0000-0000" required inputmode="numeric" maxlength="13" autocomplete="tel">
-        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="agree"><input type="checkbox" name="agree" value="Y" required> <span>상담을 위한 개인정보 수집·이용에 동의합니다 <a href="#privacy-consult" onclick="document.getElementById('privacy-consult').hidden=!document.getElementById('privacy-consult').hidden;return false">(보기)</a></span></label>
-        <div id="privacy-consult" hidden style="font-size:12.5px;color:var(--muted);background:#f6f7fa;border-radius:8px;padding:10px 12px;margin:-4px 0 10px;line-height:1.55">수집 항목: 이름, 연락처, 관심 자격, 최종 학력 · 이용 목적: 자격 취득 상담 연락 · 보유 기간: 상담 종료 후 1년(요청 시 즉시 파기) · 동의를 거부할 수 있으며, 거부 시 상담 신청이 제한됩니다. <a href="./privacy/" style="text-decoration:underline">개인정보처리방침 전문</a></div>
-        <p class="qerr" role="alert" style="display:none;color:#c24e0c;font-size:13.5px;margin:0 0 8px"></p>
-        <button class="btn btn-accent">무료로 확인받기</button>
-      </div>
-      <div class="done"><b>상담 신청이 접수되었어요</b><span style="color:var(--muted);font-size:14px">담당 멘토가 확인 후 남겨 주신 연락처로 연락드릴게요.</span></div>
-    </form>
-  </div>
-</div></div>
+<div class="hero" aria-roledescription="슬라이드" aria-label="분야별 자격증">
+  <div class="hero-inner"><article class="slide active" aria-roledescription="슬라이드" aria-label="1 / 6 안전"><img src="./assets/home/safety.webp" alt="" width="883" height="292" fetchpriority="high" decoding="async"><div class="slide-copy"><span class="kicker">2027 자격증 준비</span><h2>안전 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, 자격 인사이트와 함께.</p><div class="chips"><a href="./certs/industrial-safety-engineer/">산업안전기사</a><a href="./certs/industrial-safety-industrial-engineer/">산업안전산업기사</a><a href="./certs/construction-safety-engineer/">건설안전기사</a><a href="./certs/construction-safety-industrial-engineer/">건설안전산업기사</a></div><a class="hb hb-primary" href="./certs/#safety">안전 자격증 자세히 보기</a></div></article>
+<article class="slide" aria-roledescription="슬라이드" aria-label="2 / 6 전기" aria-hidden="true"><img src="./assets/home/electric.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div class="slide-copy"><span class="kicker">2027 자격증 준비</span><h2>전기 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, 자격 인사이트와 함께.</p><div class="chips"><a href="./certs/electrical-engineer/">전기기사</a><a href="./certs/electrical-industrial-engineer/">전기산업기사</a><a href="./certs/electrical-construction-engineer/">전기공사기사</a><a href="./certs/electrical-construction-industrial-engineer/">전기공사산업기사</a></div><a class="hb hb-primary" href="./certs/#electric">전기 자격증 자세히 보기</a></div></article>
+<article class="slide" aria-roledescription="슬라이드" aria-label="3 / 6 소방" aria-hidden="true"><img src="./assets/home/fire.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div class="slide-copy"><span class="kicker">2027 자격증 준비</span><h2>소방 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, 자격 인사이트와 함께.</p><div class="chips"><a href="./certs/fire-protection-engineer-electrical/">소방설비기사(전기)</a><a href="./certs/fire-protection-engineer-mechanical/">소방설비기사(기계)</a><a href="./certs/fire-protection-industrial-engineer-electrical/">소방설비산업기사(전기)</a><a href="./certs/fire-protection-industrial-engineer-mechanical/">소방설비산업기사(기계)</a><a href="./certs/fire-facility-manager/">소방시설관리사</a></div><a class="hb hb-primary" href="./certs/#fire">소방 자격증 자세히 보기</a></div></article>
+<article class="slide" aria-roledescription="슬라이드" aria-label="4 / 6 정보통신" aria-hidden="true"><img src="./assets/home/it.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div class="slide-copy"><span class="kicker">2027 자격증 준비</span><h2>정보통신 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, 자격 인사이트와 함께.</p><div class="chips"><a href="./certs/information-processing-engineer/">정보처리기사</a></div><a class="hb hb-primary" href="./certs/#it">정보통신 자격증 자세히 보기</a></div></article>
+<article class="slide" aria-roledescription="슬라이드" aria-label="5 / 6 화학·위험물" aria-hidden="true"><img src="./assets/home/chem.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div class="slide-copy"><span class="kicker">2027 자격증 준비</span><h2>화학·위험물 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, 자격 인사이트와 함께.</p><div class="chips"><a href="./certs/hazardous-materials-industrial-engineer/">위험물산업기사</a></div><a class="hb hb-primary" href="./certs/#chem">화학·위험물 자격증 자세히 보기</a></div></article>
+<article class="slide" aria-roledescription="슬라이드" aria-label="6 / 6 농림·수목" aria-hidden="true"><img src="./assets/home/agri.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div class="slide-copy"><span class="kicker">2027 자격증 준비</span><h2>농림·수목 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, 자격 인사이트와 함께.</p><div class="chips"><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div><a class="hb hb-primary" href="./certs/#agri">농림·수목 자격증 자세히 보기</a></div></article></div>
+  <div class="slider-bar"><div class="wrap"><div class="tabs"><button type="button" aria-current="true">안전</button><button type="button" aria-current="false">전기</button><button type="button" aria-current="false">소방</button><button type="button" aria-current="false">정보통신</button><button type="button" aria-current="false">화학·위험물</button><button type="button" aria-current="false">농림·수목</button></div><div class="ctrl"><button type="button" id="prev" aria-label="이전 배너">‹</button><button type="button" id="pause" aria-label="자동 재생 일시정지">Ⅱ</button><button type="button" id="next" aria-label="다음 배너">›</button></div></div></div>
+</div>
 
-<!-- PAINS -->
+<nav class="wrap quick" aria-label="바로가기">
+  <a href="./eligibility/#check"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>응시자격 진단</a>
+  <a href="./certs/"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>자격증 전체</a>
+  <a href="./schedule/"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>시험일정</a>
+  <a href="./appointment/"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg>선임 기준</a>
+  <a href="./jobs/"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>취업·연봉</a>
+  <a href="./consult/?from=home-quick"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>학습상담</a>
+</nav>
+
 <section><div class="wrap">
-  
-  <div class="sec-head"><div><h2>이런 고민, 상담으로 해결해 드려요</h2><p>지금 상황에 가까운 것을 골라 보세요</p></div></div>
-  <div class="pains">
-    <a class="pain" href="./consult/?from=home-pain">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
-      <span class="q">"학력이 안 돼서 응시를 못 해요"</span>
-      <h3>학점은행제로 응시자격을 갖춰요</h3>
-      <p>성적증명서를 바탕으로 지금 부족한 학점을 계산하고, 학점을 받기 쉬운 교육원과 과목 구성으로 응시자격을 채우도록 설계해 드려요.</p>
-      <span class="tag">내 학점 확인받기</span>
-    </a>
-    <a class="pain" href="#lectures">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m10 8 5 2.5-5 2.5z"/><path d="M8 21h8"/></svg></span>
-      <span class="q">"혼자 공부하기가 막막해요"</span>
-      <h3>필기·실기 온라인 특강으로 준비해요</h3>
-      <p>산업안전기사, 정보처리기사 등 주요 종목은 필기와 실기 온라인 특강을 연결해 드려요.</p>
-      <span class="tag">특강 안내 받기</span>
-    </a>
-    <a class="pain" href="./consult/?from=home-pain">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#f26b1d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
-      <span class="q">"어떤 자격을 따야 할지 모르겠어요"</span>
-      <h3>나에게 맞는 자격과 순서를 추천해요</h3>
-      <p>학력, 경력, 희망 직무를 듣고 목표 자격과 응시자격·시험 일정·공부 순서를 한 장의 로드맵으로 정리해 드려요.</p>
-      <span class="tag">어떤 자격이 맞는지 상담받기</span>
-    </a>
-  </div>
+  <div class="heading"><h2>지금 확인해야 할 일정</h2><a href="./notices/">공지사항 전체 →</a></div>
+  <div class="updates"><a class="update" href="./notices/2027-q1-learner-registration/"><small>행정절차 · 2027년 1분기</small><h3>학점은행제 학습자등록 매뉴얼</h3><strong>자세히 보기 →</strong></a><a class="update" href="./notices/2027-jan-class/"><small>개강반 안내</small><h3>2027년 1월 6일 개강반 안내 (학점은행제 관리형 · 40명 한정)</h3><strong>자세히 보기 →</strong></a><a class="update" href="./schedule/"><small>국가기술자격 · 기사·산업기사</small><h3>2027년 제1회 필기 원서접수<br>1월 18일(월) ~ 1월 21일(목)</h3><strong>시험일정 전체 →</strong></a></div>
 </div></section>
 
-<!-- STEPS -->
-<section class="alt"><div class="wrap">
-  
-  <div class="sec-head"><div><h2>상담은 이렇게 진행돼요</h2><p>신청부터 합격까지 한 명의 담당 멘토가 함께해요</p></div></div>
-  <ol class="steps">
-    <li><b>상담 신청</b><span>관심 자격과 연락처만 남기면 담당 멘토가 연락드려요.</span></li>
-    <li><b>응시자격 진단</b><span>학력·경력·보유 학점으로 지금 응시 가능한지, 무엇이 부족한지 확인해요.</span></li>
-    <li><b>맞춤 로드맵</b><span>학점은행제 과목, 시험 일정, 특강 수강 순서를 한 번에 정리해요.</span></li>
-    <li><b>합격까지 관리</b><span>학점 취득과 접수 일정을 챙기고, 필기·실기 준비를 이어서 도와드려요.</span></li>
-  </ol>
+<section class="gray" id="categories"><div class="wrap">
+  <div class="heading"><h2>분야별 자격증</h2><a href="./certs/">전체 자격증 →</a></div>
+  <div class="cats"><div class="cat"><h3><a href="./certs/#safety">안전</a><span>4개</span></h3><a href="./certs/industrial-safety-engineer/">산업안전기사</a><a href="./certs/industrial-safety-industrial-engineer/">산업안전산업기사</a><a href="./certs/construction-safety-engineer/">건설안전기사</a><a href="./certs/construction-safety-industrial-engineer/">건설안전산업기사</a></div><div class="cat"><h3><a href="./certs/#electric">전기</a><span>4개</span></h3><a href="./certs/electrical-engineer/">전기기사</a><a href="./certs/electrical-industrial-engineer/">전기산업기사</a><a href="./certs/electrical-construction-engineer/">전기공사기사</a><a href="./certs/electrical-construction-industrial-engineer/">전기공사산업기사</a></div><div class="cat"><h3><a href="./certs/#fire">소방</a><span>5개</span></h3><a href="./certs/fire-protection-engineer-electrical/">소방설비기사(전기)</a><a href="./certs/fire-protection-engineer-mechanical/">소방설비기사(기계)</a><a href="./certs/fire-protection-industrial-engineer-electrical/">소방설비산업기사(전기)</a><a href="./certs/fire-protection-industrial-engineer-mechanical/">소방설비산업기사(기계)</a><a href="./certs/fire-facility-manager/">소방시설관리사</a></div><div class="cat"><h3><a href="./certs/#it">정보통신</a><span>1개</span></h3><a href="./certs/information-processing-engineer/">정보처리기사</a></div><div class="cat"><h3><a href="./certs/#chem">화학·위험물</a><span>1개</span></h3><a href="./certs/hazardous-materials-industrial-engineer/">위험물산업기사</a></div><div class="cat"><h3><a href="./certs/#agri">농림·수목</a><span>2개</span></h3><a href="./certs/tree-doctor/">나무의사</a><a href="./certs/plant-protection-engineer/">식물보호기사</a></div></div>
 </div></section>
 
-<!-- LECTURES -->
-<section id="lectures"><div class="wrap">
-  
-  <div class="sec-head"><div><h2>필기·실기 온라인 특강 상담 가능 종목</h2><p>수험생이 많이 찾는 기사·전문 자격 중심으로 준비했어요</p></div></div>
-  <div class="lects" id="lectList"></div>
-  <p class="lnote">특강은 제휴 교육기관의 온라인 강의로 제공되며, 종목별 커리큘럼과 수강 조건은 상담 시 안내해 드립니다.</p>
+<section><div class="wrap">
+  <div class="heading"><h2>주요 자격증 준비</h2><a href="./certs/">자격증 더보기 →</a></div>
+  <div class="courses"><a class="course" href="./certs/industrial-safety-engineer/"><img src="./assets/home/safety.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div><small style="color:#1f7a4d">안전</small><h3>산업안전기사</h3><p>2025년 합격률 필기 <b>45.2%</b> · 실기 <b>67.2%</b></p><strong>자격증 정보 확인 →</strong></div></a><a class="course" href="./certs/electrical-engineer/"><img src="./assets/home/electric.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div><small style="color:#2b59c3">전기</small><h3>전기기사</h3><p>2025년 합격률 필기 <b>29.9%</b> · 실기 <b>33.2%</b></p><strong>자격증 정보 확인 →</strong></div></a><a class="course" href="./certs/fire-protection-engineer-electrical/"><img src="./assets/home/fire.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div><small style="color:#c73b2b">소방</small><h3>소방설비기사(전기)</h3><p>2025년 합격률 필기 <b>50.1%</b> · 실기 <b>25.9%</b></p><strong>자격증 정보 확인 →</strong></div></a><a class="course" href="./certs/information-processing-engineer/"><img src="./assets/home/it.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div><small style="color:#6b4fc8">정보통신</small><h3>정보처리기사</h3><p>2025년 합격률 필기 <b>65.0%</b> · 실기 <b>22.1%</b></p><strong>자격증 정보 확인 →</strong></div></a></div>
 </div></section>
 
-<!-- EXPLORE -->
-<section class="alt"><div class="wrap">
-  
-  <div class="sec-head"><div><h2>자격 인사이트 둘러보기</h2><p>더 자세한 정보는 메뉴별 페이지에서 확인하세요</p></div></div>
-  <div class="explore">
-    <a class="ex" href="./certs/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>자격증</b><span>안전·전기·소방 등 6개 분야 자격 정보</span></span><span class="arr">›</span></a>
-    <a class="ex" href="./eligibility/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span><b>응시자격</b><span>학력·경력별 응시 조건</span></span><span class="arr">›</span></a>
-    <a class="ex" href="./appointment/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span><span><b>선임 기준</b><span>사업장별 필요 자격과 인원</span></span><span class="arr">›</span></a>
-    <a class="ex" href="./schedule/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>시험일정</b><span>회차별 접수·시험·발표 일정</span></span><span class="arr">›</span></a>
-    <a class="ex" href="./jobs/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>취업·연봉</b><span>자격별 취업처와 진로</span></span><span class="arr">›</span></a>
-    <a class="ex" href="./columns/"><span class="ei"><svg viewBox="0 0 24 24" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6"/></svg></span><span><b>자격 칼럼</b><span>비교, 공부법, 준비 순서</span></span><span class="arr">›</span></a>
-  </div>
+<section class="gray"><div class="wrap">
+  <div class="heading"><h2>전문 학습 멘토</h2><a href="./managers/">멘토 전체보기 →</a></div>
+  <div class="mentors"><a class="mentor" href="./managers/#noh-heejin"><img src="./assets/managers/noh-heejin-480.webp" alt="노희진 멘토" width="480" height="600" loading="lazy" decoding="async"><div><h3>노희진 멘토</h3><p class="role">학점은행제 학습설계 멘토</p><p class="yrs">상담 경력 8년</p><strong>멘토 소개 →</strong></div></a><a class="mentor" href="./managers/#park-gayoung"><img src="./assets/managers/park-gayoung-480.webp" alt="박가영 멘토" width="480" height="600" loading="lazy" decoding="async"><div><h3>박가영 멘토</h3><p class="role">학점은행제 학습설계 멘토</p><p class="yrs">상담 경력 7년</p><strong>멘토 소개 →</strong></div></a><a class="mentor" href="./managers/#cho-jaehee"><img src="./assets/managers/cho-jaehee-480.webp" alt="조재희 멘토" width="480" height="600" loading="lazy" decoding="async"><div><h3>조재희 멘토</h3><p class="role">학점은행제 학습설계 멘토</p><p class="yrs">상담 경력 7년</p><strong>멘토 소개 →</strong></div></a></div>
 </div></section>
 
-<!-- CTA -->
-<section id="consult"><div class="wrap">
-  
-  <div class="cta">
-    <div><h2>지금 내 조건으로 가능한지, 무료로 확인해 보세요</h2><p>응시자격 진단부터 학점 설계, 특강 안내까지 한 번의 상담으로</p></div>
-    <div class="acts"><a class="btn btn-accent" href="./consult/?from=home-cta">내 응시자격 무료로 확인하기</a><a class="btn btn-ghost" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡으로 바로 물어보기</a></div>
-  </div>
-  <div class="trust">
-    <div><b>공식 자료 기준</b>응시자격과 시험 정보는 한국산업인력공단 등 공식 기준으로 안내합니다.</div>
-    <div><b>1:1 담당 멘토</b>상담부터 응시자격 취득까지 한 명의 멘토가 일정을 함께 관리합니다.</div>
-    <div><b>민간 서비스</b>자격 인사이트는 공공기관이 아닌 민간 교육정보·상담 서비스입니다.</div>
-  </div>
+<section><div class="wrap split">
+  <div><div class="heading"><h2>자격 칼럼</h2><a href="./columns/">더보기 →</a></div><ul class="news"><li><a href="./columns/tree-doctor-exam-first-second-subjects/"><span class="t">나무의사 시험과목, 1차와 2차에서 각각 무엇을 평가할까?</span><time datetime="2026-12-17">26.12.17</time></a></li><li><a href="./columns/electrical-industrial-vs-construction-written-subjects/"><span class="t">전기산업기사 전기공사산업기사 필기과목, 어디까지 겹칠까?</span><time datetime="2026-12-16">26.12.16</time></a></li><li><a href="./columns/construction-safety-industrial-engineer-written-passing-score/"><span class="t">건설안전산업기사 필기에서 평균 점수가 높아도 과락으로 떨어질 수 있을까?</span><time datetime="2026-12-16">26.12.16</time></a></li><li><a href="./columns/hazardous-materials-industrial-engineer-work-experience/"><span class="t">위험물기능사 취득 후 위험물산업기사 응시자격은?</span><time datetime="2026-12-16">26.12.16</time></a></li></ul></div>
+  <div><div class="heading"><h2>공지사항</h2><a href="./notices/">더보기 →</a></div><ul class="news"><li><a href="./notices/2027-q1-learner-registration/"><span class="tag pin">행정절차</span><span class="t">[2027년 1분기] 그대로 따라 하면 되는 학점은행제 학습자등록 매뉴얼</span><time datetime="2026-12-14">26.12.14</time></a></li><li><a href="./notices/2027-q1-credit-recognition/"><span class="tag pin">행정절차</span><span class="t">[2027년 1분기] 그대로 따라 하면 되는 학점은행제 학점인정 신청 매뉴얼</span><time datetime="2026-12-14">26.12.14</time></a></li><li><a href="./notices/2027-feb-degree-application/"><span class="tag pin">행정절차</span><span class="t">[2027년 2월 학위] 그대로 따라 하면 되는 학점은행제 학위신청 매뉴얼</span><time datetime="2026-12-14">26.12.14</time></a></li><li><a href="./notices/2027-jan-class/"><span class="tag pin">개강반 안내</span><span class="t">2027년 1월 6일 개강반 안내 (학점은행제 관리형 · 40명 한정)</span><time datetime="2026-12-09">26.12.09</time></a></li></ul></div>
 </div></section>
+
+<div class="bottom-call"><div class="wrap"><div><h2>내 학력으로 가능한 준비 방법을 확인하세요</h2><p>응시자격 진단부터 맞춤 학점 설계, 시험 준비까지 담당 멘토가 함께해요.</p></div><div class="acts"><a class="hb hb-primary" href="./consult/?from=home-cta">무료 상담 신청</a><a class="hb hb-outline" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡 문의</a></div></div></div>
+</main>
 
 <footer class="site-footer"><div class="wrap">
   
@@ -354,61 +343,69 @@
   본 사이트는 공공기관이 아닌 민간 서비스이며, 자격·법령 정보는 반드시 공식 기관에서 최신 기준을 확인하세요.</div>
 </div></footer><script src="./assets/menu.js" defer></script><script src="./assets/track.js" data-start="2026-12-16" defer></script><script>(function(){var d=document.documentElement;function f(){var h=0;document.querySelectorAll('header,.toc,.tabbar,[data-sticky]').forEach(function(e){var s=getComputedStyle(e);if((s.position==='sticky'||s.position==='fixed')&&e.offsetHeight&&e.offsetHeight<160)h=Math.max(h,(parseFloat(s.top)||0)+e.offsetHeight)});d.style.scrollPaddingTop=(h+16)+'px'}f();addEventListener('resize',f);addEventListener('load',f)})();</script>
 
-<div class="mbar"><a class="btn btn-line" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카톡으로 물어보기</a><a class="btn btn-accent" href="./consult/?from=home-mbar">내 응시자격 확인</a></div>
+<div class="mbar"><a class="hb hb-kakao" href="https://pf.kakao.com/_xkKxeeX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="hb hb-primary" href="./consult/?from=home-mbar">무료 상담</a></div>
 
 <script>
-if (new URLSearchParams(location.search).has('memo')) document.body.classList.add('show-memo');
+(function () {
+  // 분야별 슬라이드
+  var slides = [].slice.call(document.querySelectorAll('.slide')), tabs = [].slice.call(document.querySelectorAll('.tabs button'));
+  var cur = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, pauseBtn = document.getElementById('pause');
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === cur); s.setAttribute('aria-hidden', String(j !== cur)); });
+    tabs.forEach(function (t, j) { t.setAttribute('aria-current', String(j === cur)); });
+  }
+  function setPause() { pauseBtn.textContent = paused ? '▶' : 'Ⅱ'; pauseBtn.setAttribute('aria-label', paused ? '자동 재생' : '자동 재생 일시정지'); }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+  document.getElementById('prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(cur + 1); });
+  pauseBtn.addEventListener('click', function () { paused = !paused; setPause(); });
+  setPause();
+  var hero = document.querySelector('.hero'), hover = false;
+  hero.addEventListener('mouseenter', function () { hover = true; });
+  hero.addEventListener('mouseleave', function () { hover = false; });
+  setInterval(function () { if (!paused && !hover && !document.hidden) show(cur + 1); }, 6500);
+  var x0 = null;
+  hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
 
-const lects = [
-  ['안전','산업안전기사','사업장 안전관리 분야 대표 기사 자격'],
-  ['정보통신','정보처리기사','IT 개발·운영 직무의 대표 기사 자격'],
-  ['농림·수목','나무의사','수목 진료를 위한 국가 전문 자격'],
-  ['소방','소방시설관리사','소방시설 점검·관리 분야 전문 자격'],
-  ['농림·수목','식물보호기사','병해충 방제·식물 보호 분야 기사 자격'],
-  ['화학·위험물','위험물산업기사','위험물 취급·관리 분야 산업기사 자격'],
-];
-document.getElementById('lectList').innerHTML = lects.map(([f,n,d,u]) => `
-  <div class="lect">
-    <span class="fld">${f}</span>
-    <h3>${n}</h3>
-    <p>${d}</p>
-    <div class="tags"><span>필기 특강</span><span>실기 특강</span></div>
-    <a href="./consult/?cert=${encodeURIComponent(n)}&from=home-lecture">${n} 특강 상담받기 →</a>
-  </div>`).join('');
-document.getElementById('lectList').addEventListener('click', e => {
-  const a = e.target.closest('a[data-cert]'); if (!a) return;
-  document.getElementById('qc').value = a.dataset.cert;
-});
-// 다른 페이지에서 ?cert=자격명#apply 로 들어오면 관심 자격을 미리 선택
-(() => {
-  const want = new URLSearchParams(location.search).get('cert');
-  const sel = document.getElementById('qc');
-  if (want && sel && [...sel.options].some(o => o.value === want)) sel.value = want;
-  else if (want && sel) { sel.add(new Option(want, want), 0); sel.value = want; }
+  // 자격증 검색 (data/certs.json 에서 만든 목록)
+  var DATA = [{"n":"산업안전기사","f":"안전","k":"국가기술자격 · 기사","u":"./certs/industrial-safety-engineer/"},{"n":"산업안전산업기사","f":"안전","k":"국가기술자격 · 산업기사","u":"./certs/industrial-safety-industrial-engineer/"},{"n":"건설안전기사","f":"안전","k":"국가기술자격 · 기사","u":"./certs/construction-safety-engineer/"},{"n":"건설안전산업기사","f":"안전","k":"국가기술자격 · 산업기사","u":"./certs/construction-safety-industrial-engineer/"},{"n":"전기기사","f":"전기","k":"국가기술자격 · 기사","u":"./certs/electrical-engineer/"},{"n":"전기산업기사","f":"전기","k":"국가기술자격 · 산업기사","u":"./certs/electrical-industrial-engineer/"},{"n":"전기공사기사","f":"전기","k":"국가기술자격 · 기사","u":"./certs/electrical-construction-engineer/"},{"n":"전기공사산업기사","f":"전기","k":"국가기술자격 · 산업기사","u":"./certs/electrical-construction-industrial-engineer/"},{"n":"소방설비기사(전기)","f":"소방","k":"국가기술자격 · 기사","u":"./certs/fire-protection-engineer-electrical/"},{"n":"소방설비기사(기계)","f":"소방","k":"국가기술자격 · 기사","u":"./certs/fire-protection-engineer-mechanical/"},{"n":"소방설비산업기사(전기)","f":"소방","k":"국가기술자격 · 산업기사","u":"./certs/fire-protection-industrial-engineer-electrical/"},{"n":"소방설비산업기사(기계)","f":"소방","k":"국가기술자격 · 산업기사","u":"./certs/fire-protection-industrial-engineer-mechanical/"},{"n":"소방시설관리사","f":"소방","k":"국가전문자격","u":"./certs/fire-facility-manager/"},{"n":"정보처리기사","f":"정보통신","k":"국가기술자격 · 기사","u":"./certs/information-processing-engineer/"},{"n":"위험물산업기사","f":"화학·위험물","k":"국가기술자격 · 산업기사","u":"./certs/hazardous-materials-industrial-engineer/"},{"n":"나무의사","f":"농림·수목","k":"국가전문자격","u":"./certs/tree-doctor/"},{"n":"식물보호기사","f":"농림·수목","k":"국가기술자격 · 기사","u":"./certs/plant-protection-engineer/"}];
+  var norm = function (s) { return String(s).replace(/\s/g, '').toLowerCase(); };
+  [].forEach.call(document.querySelectorAll('form.search'), function (form) {
+    var q = form.querySelector('input'), r = form.querySelector('.results');
+    function search() {
+      var s = norm(q.value);
+      r.innerHTML = '';
+      r.hidden = !s;
+      if (!s) return [];
+      // 분야명이 같거나 이름이 검색어로 시작하면 먼저, 이름 중간에 들어 있으면 그다음 (예: '전기' → 전기기사가 산업안전기사보다 먼저)
+      var score = function (d) { var n = norm(d.n), f = norm(d.f); return (f === s || n.indexOf(s) === 0) ? 0 : n.indexOf(s) > -1 ? 1 : norm(d.f + d.k).indexOf(s) > -1 ? 2 : 9; };
+      var found = DATA.map(function (d, i) { return { d: d, s: score(d), i: i }; }).filter(function (x) { return x.s < 9; })
+        .sort(function (a, b) { return a.s - b.s || a.i - b.i; }).map(function (x) { return x.d; });
+      found.forEach(function (d) {
+        var a = document.createElement('a'); a.href = d.u; a.setAttribute('role', 'option'); a.textContent = d.n;
+        var sm = document.createElement('small'); sm.textContent = d.f; a.appendChild(sm); r.appendChild(a);
+      });
+      if (!found.length) { var p = document.createElement('p'); p.textContent = '다른 자격증명이나 분야명(예: 안전, 전기)으로 찾아보세요.'; r.appendChild(p); }
+      return found;
+    }
+    q.addEventListener('input', search);
+    q.addEventListener('focus', function () { if (q.value) search(); });
+    form.addEventListener('submit', function (e) { var f = search(); if (f.length) { e.preventDefault(); location.href = f[0].u; } });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') r.hidden = true;
+      if (e.key === 'ArrowDown') { var a = r.querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+    });
+    r.addEventListener('keydown', function (e) {
+      var a = document.activeElement;
+      if (e.key === 'ArrowDown' && a.nextElementSibling) { e.preventDefault(); a.nextElementSibling.focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (a.previousElementSibling || q).focus(); }
+      if (e.key === 'Escape') { r.hidden = true; q.focus(); }
+    });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target)) r.hidden = true; });
+  });
 })();
-// 상담 신청: data/certs.json 의 site.consultEndpoint (구글 Apps Script 웹 앱 URL)로 전송
-const CONSULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxthvp5pNDFyTum8ClWumXI7FyfKzueldFkNLFb9NRKul7kv9KV-Kb3C3fwKyHDgfiEBw/exec';
-async function applyForm(e){
-  e.preventDefault();
-  const f = e.target, err = f.querySelector('.qerr'), btn = f.querySelector('button');
-  const fd = new FormData(f);
-  const digits = String(fd.get('phone') || '').replace(/[^0-9]/g, '');
-  const fail = m => { err.textContent = m; err.style.display = 'block'; btn.disabled = false; btn.textContent = '무료로 확인받기'; };
-  if (digits.length < 9 || digits.length > 11) return fail('연락처를 정확히 입력해 주세요.');
-  if (fd.get('agree') !== 'Y') return fail('개인정보 수집·이용에 동의해 주세요.');
-  err.style.display = 'none'; btn.disabled = true; btn.textContent = '전송 중…';
-  fd.set('page', location.href);
-  if (!CONSULT_ENDPOINT || CONSULT_ENDPOINT.startsWith('{{')) return fail('상담 신청 접수를 준비 중입니다. 잠시 후 다시 시도해 주세요.');
-  try {
-    const r = await fetch(CONSULT_ENDPOINT, { method: 'POST', body: new URLSearchParams(fd) });
-    const j = await r.json().catch(() => ({ ok: r.ok }));
-    if (!j.ok) return fail(j.error === 'phone' ? '연락처를 정확히 입력해 주세요.' : '전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
-  } catch (_) { return fail('전송에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); }
-  f.querySelector('.fields').style.display = 'none'; f.querySelector('.done').style.display = 'block';
-  return false;
-}
 </script>
-<script>(()=>{const root=document.querySelector('.ci-banner'), slides=[...root.querySelectorAll('.ci-slide')],tabs=[...root.querySelectorAll('[data-slide]')],pause=root.querySelector('.ci-pause');let index=0,timer,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;function show(n){index=(n+slides.length)%slides.length;slides.forEach((el,i)=>{el.hidden=i!==index;el.classList.toggle('is-entering',i===index)});tabs.forEach((el,i)=>el.setAttribute('aria-current',String(i===index)))}function clear(){clearInterval(timer)}function start(){clear();if(!stopped)timer=setInterval(()=>show(index+1),5000)}function sync(){pause.textContent=stopped?'▶ 재생':'Ⅱ 일시정지';pause.setAttribute('aria-pressed',String(stopped))}tabs.forEach((b,i)=>b.addEventListener('click',()=>{show(i);start()}));root.querySelector('.ci-prev').onclick=()=>{show(index-1);start()};root.querySelector('.ci-next').onclick=()=>{show(index+1);start()};pause.onclick=()=>{stopped=!stopped;sync();start()};root.addEventListener('mouseenter',clear);root.addEventListener('mouseleave',start);root.addEventListener('focusin',clear);root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))start()});document.addEventListener('visibilitychange',()=>document.hidden?clear():start());sync();start()})();</script>
-<script>(()=>{const b=document.querySelector(".ci-banner");if(!b)return;let x0=null,y0=0;b.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});b.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))b.querySelector(dx<0?".ci-next":".ci-prev").click()},{passive:true})})();</script>
 </body>
 </html>

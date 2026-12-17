@@ -2,8 +2,9 @@
 // 같은 링크를 읽어 서랍 메뉴를 만듭니다. 메뉴를 고칠 때는 build.mjs / src/index.html 의 nav.gnb 만 고치면 돼요.
 // 스타일: assets/footer.css 의 .mnav-*
 (function () {
-  var wrap = document.querySelector('header .wrap');
-  var nav = wrap && wrap.querySelector('nav.gnb');
+  // 버튼 자리: 홈처럼 헤더가 여러 줄이면 data-mnav-host 줄에, 아니면 메뉴가 있는 줄에 넣어요.
+  var nav = document.querySelector('header nav.gnb');
+  var wrap = nav && (document.querySelector('header [data-mnav-host]') || nav.closest('.wrap'));
   if (!nav || document.querySelector('.mnav-btn')) return;
 
   var btn = document.createElement('button');
@@ -57,7 +58,7 @@
     }
   });
   // 상담 버튼: 헤더의 무료 상담 링크를 그대로 사용
-  var cta = wrap.querySelector('.headercta a.btn:not(.btn-line), .hdr-cta a.btn:not(.btn-line)');
+  var cta = document.querySelector('header .headercta a.btn:not(.btn-line), header .hdr-cta a.btn:not(.btn-line), header [data-mnav-cta]');
   if (cta) html += '<a class="mnav-cta" href="' + cta.getAttribute('href') + '">무료 상담 신청</a>';
   html += '</div></div>';
   panel.innerHTML = html;

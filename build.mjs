@@ -271,6 +271,59 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
       description: cfg.site.definition, logo: SITE + '/assets/brand/mark-192.png', image: SITE + '/assets/brand/logo.png', parentOrganization: { '@type': 'Organization', name: BIZ.name },
       ...(MANAGERS.length ? { employee: MANAGERS.map(m => ({ '@type': 'Person', '@id': `${SITE}/managers/#${m.id}`, name: m.name })) } : {}),
       sameAs: [...CHANNELS.map(c => c.url), ...(cfg.site.sameAs || []), String(cfg.site.kakaoChat || '').replace(/\/chat$/, '')].filter(Boolean) });
+  // ── 메인 홈 내용 (2026-12 개편 시안 구조). 모두 data/·content/ 에서 자동으로 채워요. ──
+  const F = id => cfg.fields.find(f => f.id === id) || {};
+  // 시험일정: 기사·산업기사 정기 회차 중 아직 끝나지 않은 가장 가까운 일정 (schedule-manual.json 보충 포함)
+  const schApi = fs.existsSync('data/schedule.json') ? JSON.parse(fs.readFileSync('data/schedule.json', 'utf8')) : { rounds: [] };
+  const schMan = fs.existsSync('data/schedule-manual.json') ? JSON.parse(fs.readFileSync('data/schedule-manual.json', 'utf8')) : { rounds: [] };
+  const apiDesc = new Set(schApi.rounds.map(r => r.description));
+  const engRounds = [...schApi.rounds, ...schMan.rounds.filter(r => !apiDesc.has(r.description))]
+    .filter(r => r.qualgbCd === 'T' && /기사 \(/.test(r.description) && !/기능|기술사/.test(r.description));
+  const kst = new Date(NOW + 9 * 3600e3);
+  const today = kst.toISOString().slice(0, 10).replace(/-/g, '');
+  const DD = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));
+  const md = s => `${+s.slice(4, 6)}월 ${+s.slice(6, 8)}일(${'일월화수목금토'[DD(s).getDay()]})`;
+  const ev = engRounds.flatMap(r => [
+    ['필기 원서접수', r.docReg?.[0]?.[0], r.docReg?.[0]?.[1]], ['필기시험', r.docExamStartDt, r.docExamEndDt], ['필기 합격자 발표', r.docPassDt],
+    ['실기 원서접수', r.pracReg?.[0]?.[0], r.pracReg?.[0]?.[1]], ['실기시험', r.pracExamStartDt, r.pracExamEndDt], ['최종 합격자 발표', r.pracPassDt],
+  ].filter(([, a]) => a).map(([t, a, b]) => ({ r, t, a, b: b || a }))).filter(e => e.b >= today).sort((x, y) => x.a.localeCompare(y.a));
+  const nextEv = ev[0];
+  const examYear = nextEv ? nextEv.r.implYy : String(kst.getUTCFullYear() + (kst.getUTCMonth() >= 9 ? 1 : 0));
+  // 히어로 슬라이드: 분야(data/certs.json fields) 순서대로, 사진은 assets/home/<분야 id>.webp
+  const SLIDES = cfg.fields.map((f, i) => {
+    const items = cfg.certs.filter(c => c.field === f.id);
+    return `<article class="slide${i ? '' : ' active'}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${cfg.fields.length} ${esc(f.name)}"${i ? ' aria-hidden="true"' : ''}><img src="./assets/home/${f.id}.webp" alt="" width="883" height="292"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"><div class="slide-copy"><span class="kicker">${examYear} 자격증 준비</span><h2>${esc(f.name)} 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, ${NAME}와 함께.</p><div class="chips">${items.map(c => `<a href="${certUrl('./', c)}">${esc(c.name)}</a>`).join('')}</div><a class="hb hb-primary" href="./certs/#${f.id}">${esc(f.name)} 자격증 자세히 보기</a></div></article>`;
+  }).join('\n');
+  const SLIDE_TABS = cfg.fields.map((f, i) => `<button type="button" aria-current="${!i}">${esc(f.name)}</button>`).join('');
+  // 지금 확인해야 할 일정: 상단 고정 공지(분류별 최신 1개씩, 최대 2개) + 다가오는 기사 시험일정
+  const noticeParts = t => { const m = String(t).match(/^\s*\[([^\]]+)\]\s*(.*)$/); const rest = (m ? m[2] : t).replace(/^그대로 따라 하면 되는\s*/, ''); return { pre: m ? m[1] : '', rest }; };
+  const pickCats = new Set();
+  const upNotices = [...NOTICES.filter(n => n.pinned), ...NOTICES.filter(n => !n.pinned)].filter(n => n.category !== '공지' && !pickCats.has(n.category) && pickCats.add(n.category)).slice(0, 2);
+  const updates = upNotices.map(n => { const p = noticeParts(n.title);
+    return `<a class="update" href="./notices/${n.slug}/"><small>${esc(n.category)}${p.pre ? ' · ' + esc(p.pre) : ''}</small><h3>${esc(p.rest)}</h3><strong>자세히 보기 →</strong></a>`; });
+  updates.push(nextEv
+    ? `<a class="update" href="./schedule/"><small>국가기술자격 · 기사·산업기사</small><h3>${nextEv.r.implYy}년 제${nextEv.r.implSeq}회 ${nextEv.t}<br>${md(nextEv.a)}${nextEv.b !== nextEv.a ? ` ~ ${md(nextEv.b)}` : ''}</h3><strong>시험일정 전체 →</strong></a>`
+    : `<a class="update" href="./schedule/"><small>국가기술자격 · 기사·산업기사</small><h3>${examYear}년 기사·산업기사<br>정기 시험일정</h3><strong>시험일정 전체 →</strong></a>`);
+  // 분야별 자격증
+  const CATS = cfg.fields.map(f => { const items = cfg.certs.filter(c => c.field === f.id);
+    return `<div class="cat"><h3><a href="./certs/#${f.id}">${esc(f.name)}</a><span>${items.length}개</span></h3>${items.map(c => `<a href="${certUrl('./', c)}">${esc(c.name)}</a>`).join('')}</div>`; }).join('');
+  // 주요 자격증 준비: 아래 목록의 순서대로 카드가 나와요. 최근 합격률은 data/stats.json·manual-stats.json 에서.
+  const FEATURED = ['industrial-safety-engineer', 'electrical-engineer', 'fire-protection-engineer-electrical', 'information-processing-engineer'];
+  const COURSES = FEATURED.map(s => cfg.certs.find(c => c.slug === s)).filter(Boolean).map(c => {
+    const f = F(c.field), s = statOf(c);
+    const line = s ? `${s.lastL} 합격률 ${s.k1} <b>${s.last.written.passRate}%</b> · ${s.k2} <b>${s.last.practical.passRate}%</b>` : '시험정보 · 합격률 · 응시자격';
+    return `<a class="course" href="${certUrl('./', c)}"><img src="./assets/home/${f.id}.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div><small style="color:${f.color}">${esc(f.name)}</small><h3>${esc(c.name)}</h3><p>${line}</p><strong>자격증 정보 확인 →</strong></div></a>`;
+  }).join('');
+  // 멘토: data/managers.json
+  const MENTORS = MANAGERS.map(m => `<a class="mentor" href="./managers/#${m.id}"><img src="./assets/managers/${m.id}-480.webp" alt="${esc(m.name)} 멘토" width="480" height="600" loading="lazy" decoding="async"><div><h3>${esc(m.name)} 멘토</h3><p class="role">${esc(m.title || '')}</p><p class="yrs">상담 경력 ${m.years}년</p><strong>멘토 소개 →</strong></div></a>`).join('');
+  // 최신 칼럼 · 공지
+  const dt = d => d.slice(2).replace(/-/g, '.');
+  const COLUMN_LIST = COLUMNS.slice(0, 4).map(x => `<li><a href="./columns/${x.slug}/"><span class="t">${esc(x.title)}</span><time datetime="${x.date}">${dt(x.date)}</time></a></li>`).join('');
+  const NOTICE_LIST = NOTICES.slice(0, 4).map(x => `<li><a href="./notices/${x.slug}/"><span class="tag${x.pinned ? ' pin' : ''}">${esc(x.category)}</span><span class="t">${esc(x.title)}</span><time datetime="${x.date}">${dt(x.date)}</time></a></li>`).join('');
+  // 검색 목록: 자격증 이름 + 분야 + 등급
+  const SEARCH_DATA = JSON.stringify(cfg.certs.map(c => ({ n: c.name, f: F(c.field).name, k: c.grade || '', u: certUrl('./', c) }))).replace(/</g, '\\u003c');
+  h = h.replaceAll('{{TITLE}}', esc(title)).replaceAll('{{FIRST_IMG}}', cfg.fields[0].id).replaceAll('{{SLIDES}}', SLIDES).replaceAll('{{SLIDE_TABS}}', SLIDE_TABS).replaceAll('{{UPDATES}}', updates.join(''))
+    .replaceAll('{{CATS}}', CATS).replaceAll('{{COURSES}}', COURSES).replaceAll('{{MENTORS}}', MENTORS).replaceAll('{{COLUMN_LIST}}', COLUMN_LIST).replaceAll('{{NOTICE_LIST}}', NOTICE_LIST).replaceAll('{{SEARCH_DATA}}', SEARCH_DATA);
   h = h.replaceAll('{{DESC}}', esc(desc)).replaceAll('{{HEAD}}', head).replaceAll('{{GNB}}', GNB('./')).replaceAll('{{MEGA_COLS}}', megaCols(R)).replaceAll('{{FOOTER}}', siteFooter('./')).replaceAll('{{KAKAO}}', esc(cfg.site.kakaoChat || '#')).replaceAll('{{CONSULT_ENDPOINT}}', String(cfg.site.consultEndpoint || '').replace(/[^A-Za-z0-9:/._\-?=&]/g, '')).replaceAll('{{ROOT}}', R === '' ? './' : R);
   // {{ROOT}}certs/ → ./certs/ 가 되므로 그대로 동작합니다.
   write('index.html', h);
