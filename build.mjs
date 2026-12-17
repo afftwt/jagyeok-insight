@@ -224,7 +224,8 @@ const bizLine = () => [`상호 ${BIZ.name}`, `대표 ${BIZ.ceo}`, `사업자등�
 const CHANNELS = (cfg.site.channels || []).filter(c => c && c.url);
 // 목차·바로가기로 이동할 때 상단 고정 바(헤더 + 페이지별 고정 탭)에 내용이 가리지 않도록,
 // 실제 고정 바 높이를 재서 scroll-padding-top 으로 둡니다. 화면 크기가 바뀌면 다시 잽니다.
-const SCROLL_FIX = `<script>(function(){var d=document.documentElement;function f(){var h=0;document.querySelectorAll('header,.toc,.tabbar,[data-sticky]').forEach(function(e){var s=getComputedStyle(e);if((s.position==='sticky'||s.position==='fixed')&&e.offsetHeight&&e.offsetHeight<160)h=Math.max(h,(parseFloat(s.top)||0)+e.offsetHeight)});d.style.scrollPaddingTop=(h+16)+'px'}f();addEventListener('resize',f);addEventListener('load',f)})();</script>`;
+// 새 상단(header.sh)은 키가 162px이지만 top:-98px 이라 스크롤 중에는 아래 64px만 남아요. 그래서 '남는 높이'(top + 높이)로 계산해요.
+const SCROLL_FIX = `<script>(function(){var d=document.documentElement;function f(){var h=0;document.querySelectorAll('header,.toc,.tabbar,[data-sticky]').forEach(function(e){var s=getComputedStyle(e);var b=(parseFloat(s.top)||0)+e.offsetHeight;if((s.position==='sticky'||s.position==='fixed')&&e.offsetHeight&&b>0&&b<240)h=Math.max(h,b)});d.style.scrollPaddingTop=(h+16)+'px'}f();addEventListener('resize',f);addEventListener('load',f)})();</script>`;
 const FOOTER_CSS = R => `<link rel="stylesheet" href="${R}assets/footer.css"><link rel="stylesheet" href="${R}assets/header.css">`;
 const link2 = (R, slug, t) => `<a href="${R}certs/${slug}/" style="text-decoration:underline">${t}</a>`;
 const siteFooter = R => `<footer class="site-footer"><div class="wrap">
