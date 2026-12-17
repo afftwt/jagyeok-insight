@@ -345,7 +345,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
   // 히어로 슬라이드: 분야(data/certs.json fields) 순서대로, 사진은 assets/home/<분야 id>.webp
   const SLIDES = cfg.fields.map((f, i) => {
     const items = cfg.certs.filter(c => c.field === f.id);
-    return `<article class="slide${i ? '' : ' active'}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${cfg.fields.length} ${esc(f.name)}"${i ? ' aria-hidden="true"' : ''}><div class="slide-art"><img src="./assets/home/${f.id}.webp" alt="" width="883" height="292"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></div><div class="slide-copy"><span class="kicker">${examYear} 자격증 준비</span><h2>${esc(f.name)} 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, ${NAME}와 함께.</p><div class="chips">${items.map(c => `<a href="${certUrl('./', c)}">${esc(c.name)}</a>`).join('')}</div><a class="hb hb-primary" href="./certs/#${f.id}">${esc(f.name)} 자격증 자세히 보기</a></div></article>`;
+    return `<article class="slide${i ? '' : ' active'}" aria-roledescription="슬라이드" aria-label="${i + 1} / ${cfg.fields.length} ${esc(f.name)}"${i ? ' aria-hidden="true"' : ''}><div class="slide-art"><img src="./assets/home/${f.id}.webp" alt="" width="1800" height="595"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></div><div class="slide-copy"><span class="kicker">${examYear} 자격증 준비</span><h2>${esc(f.name)} 분야의<br>새로운 시작</h2><p>응시자격부터 시험 준비까지, ${NAME}와 함께.</p><div class="chips">${items.map(c => `<a href="${certUrl('./', c)}">${esc(c.name)}</a>`).join('')}</div><a class="hb hb-primary" href="./certs/#${f.id}">${esc(f.name)} 자격증 자세히 보기</a></div></article>`;
   }).join('\n');
   const SLIDE_TABS = cfg.fields.map((f, i) => `<button type="button" aria-current="${!i}">${esc(f.name)}</button>`).join('');
   // 지금 확인해야 할 일정: 상단 고정 공지(분류별 최신 1개씩, 최대 2개) + 다가오는 기사 시험일정
@@ -365,7 +365,7 @@ const crumbLd = items => ld({ '@context': 'https://schema.org', '@type': 'Breadc
   const COURSES = FEATURED.map(s => cfg.certs.find(c => c.slug === s)).filter(Boolean).map(c => {
     const f = F(c.field), s = statOf(c);
     const line = s ? `${s.lastL} 합격률 ${s.k1} <b>${s.last.written.passRate}%</b> · ${s.k2} <b>${s.last.practical.passRate}%</b>` : '시험정보 · 합격률 · 응시자격';
-    return `<a class="course" href="${certUrl('./', c)}"><img src="./assets/home/${f.id}.webp" alt="" width="883" height="292" loading="lazy" decoding="async"><div><small style="color:${f.color}">${esc(f.name)}</small><h3>${esc(c.name)}</h3><p>${line}</p><strong>자격증 정보 확인 →</strong></div></a>`;
+    return `<a class="course" href="${certUrl('./', c)}"><img src="./assets/home/${f.id}.webp" alt="" width="1800" height="595" loading="lazy" decoding="async"><div><small style="color:${f.color}">${esc(f.name)}</small><h3>${esc(c.name)}</h3><p>${line}</p><strong>자격증 정보 확인 →</strong></div></a>`;
   }).join('');
   // 멘토: data/managers.json
   const MENTORS = MANAGERS.map(m => `<a class="mentor" href="./managers/#${m.id}"><img src="./assets/managers/${m.id}-480.webp" alt="${esc(m.name)} 멘토" width="480" height="600" loading="lazy" decoding="async"><div><h3>${esc(m.name)} 멘토</h3><p class="role">${esc(m.title || '')}</p><p class="yrs">상담 경력 ${m.years}년</p><strong>멘토 소개 →</strong></div></a>`).join('');
