@@ -1,6 +1,6 @@
 /* 선임 기준 페이지 (elig.css 위에 추가) */
 .ap-tabs{display:flex;gap:8px;margin:0 0 16px}
-.ap-tabs button{flex:1;border:1px solid #e9c9b3;background:#fff;border-radius:10px;padding:12px;font-weight:700;color:#5f6675;cursor:pointer}
+.ap-tabs button{flex:1;border:1px solid #e9c9b3;background:#fff;border-radius:6px;padding:12px;font-weight:700;color:#5f6675;cursor:pointer}
 .ap-tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent);background:#fff1e8}
 .ap-pane form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;align-items:start}
 .ap-pane .btn-cell label{visibility:hidden}
@@ -8,7 +8,7 @@
 .ap-pane .chk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
 .ap-pane .chk label{display:flex;gap:6px;align-items:center;font-weight:600;margin:0}
 .ap-pane .chk input{width:auto}
-.ap-res{background:#fff;border-radius:12px;padding:18px 20px;border-left:5px solid var(--navy);margin-top:18px}
+.ap-res{background:#fff;border-radius:8px;padding:18px 20px;border-left:5px solid var(--navy);margin-top:18px}
 .ap-res .st{font-size:18px;display:block;margin-bottom:8px}
 .ap-res ul{list-style:none;padding:0;margin:0 0 12px}
 .ap-res li{position:relative;padding:8px 0 8px 30px;border-bottom:1px dashed var(--line);font-size:14.5px;color:#384054}
@@ -20,7 +20,7 @@
 .lg{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px}
 .lg.y{background:#e3f3e9;color:#1f7a4d}.lg.c{background:#fbf0dc;color:#8a5200}.lg.n{background:#eef0f5;color:#5f6675}
 .mgr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.mgr{border:1px solid var(--line);border-radius:12px;padding:16px;display:block}
+.mgr{border:1px solid var(--line);border-radius:8px;padding:16px;display:block}
 .mgr:hover{border-color:var(--accent)}
 .mgr b{display:block;font-size:16px;margin-bottom:4px}
 .mgr span{font-size:13.5px;color:var(--muted)}

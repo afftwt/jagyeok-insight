@@ -1,10 +1,10 @@
 /* 시험일정 페이지 (elig.css 위에 추가) */
 .nx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.nx{background:#fff;border:1px solid #ffd9c2;border-radius:12px;padding:14px 16px}
+.nx{background:#fff;border:1px solid #ffd9c2;border-radius:8px;padding:14px 16px}
 .nx .dd{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;margin-bottom:6px}
 .nx b{display:block;font-size:16px}
 .nx span:last-child{font-size:13.5px;color:var(--muted)}
-.sch-round{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.sch-round{border:1px solid var(--line);border-radius:8px;margin:14px 0;overflow:hidden}
 .sch-round h3{margin:0;padding:14px 16px;background:#f3f5f9;font-size:16.5px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sch-round h3 button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;color:var(--navy)}
 .sch-round table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -13,7 +13,7 @@
 .sch-round td small{display:block;color:var(--muted);font-size:12.5px}
 .st{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;vertical-align:1px}
 .st.done{background:#eef0f5;color:#8a91a1}.st.now{background:var(--accent);color:#fff}.st.soon{background:#e3f3e9;color:#1f7a4d}
-.sch-pending{border:1px dashed #cfd5e0;border-radius:12px;padding:16px;color:var(--muted);font-size:14.5px;background:#fafbfc;margin:14px 0}
+.sch-pending{border:1px dashed #cfd5e0;border-radius:8px;padding:16px;color:var(--muted);font-size:14.5px;background:#fafbfc;margin:14px 0}
 .tip-list{margin:0;padding-left:20px;font-size:14.5px;color:#384054}
 .tip-list li{margin:6px 0}
 @media(max-width:960px){.nx-grid{grid-template-columns:1fr 1fr}.sch-round th{width:34%}}

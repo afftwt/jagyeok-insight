@@ -1028,7 +1028,7 @@ ${FONT}
 ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/elig.css">
 <link rel="stylesheet" href="${R}assets/appoint.css">
-<style>.job-card h2{display:flex;align-items:center;gap:10px}.job-card .dot{width:12px;height:12px}.job-card .certs{font-size:14px;color:var(--muted);margin:0 0 14px}.job-card .certs a{text-decoration:underline}.job-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.job-cols h3{font-size:15.5px;margin:0 0 8px;color:var(--field)}.job-cols ul{margin:0 0 6px;padding-left:20px;font-size:14.5px;color:#384054}.job-cols li{margin:4px 0}.job-cols p{font-size:14.5px;color:#384054;margin:0 0 14px}.job-cols p a{text-decoration:underline;font-weight:700}.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}.pay div{background:#f3f5f9;border-radius:10px;padding:10px 12px}.pay div.mid{background:var(--field-soft);outline:1px solid var(--field)}.pay span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}.pay b{font-size:17px;color:var(--ink,#1b1f29)}.pay .mid b{color:var(--field)}.pay-answer{margin:0 0 10px!important}.pay-src{font-size:12.5px!important;color:var(--muted)!important;margin:0!important}.pending-pay{border:1px dashed #cfd5e0;border-radius:10px;padding:10px 12px;background:#fafbfc;color:var(--muted)!important;font-size:13.5px!important}@media(max-width:960px){.job-cols{grid-template-columns:1fr}}</style>
+<style>.job-card h2{display:flex;align-items:center;gap:10px}.job-card .dot{width:12px;height:12px}.job-card .certs{font-size:14px;color:var(--muted);margin:0 0 14px}.job-card .certs a{text-decoration:underline}.job-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.job-cols h3{font-size:15.5px;margin:0 0 8px;color:var(--field)}.job-cols ul{margin:0 0 6px;padding-left:20px;font-size:14.5px;color:#384054}.job-cols li{margin:4px 0}.job-cols p{font-size:14.5px;color:#384054;margin:0 0 14px}.job-cols p a{text-decoration:underline;font-weight:700}.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}.pay div{background:#f3f5f9;border-radius:6px;padding:10px 12px}.pay div.mid{background:var(--field-soft);outline:1px solid var(--field)}.pay span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}.pay b{font-size:17px;color:var(--ink,#1b1f29)}.pay .mid b{color:var(--field)}.pay-answer{margin:0 0 10px!important}.pay-src{font-size:12.5px!important;color:var(--muted)!important;margin:0!important}.pending-pay{border:1px dashed #cfd5e0;border-radius:6px;padding:10px 12px;background:#fafbfc;color:var(--muted)!important;font-size:13.5px!important}@media(max-width:960px){.job-cols{grid-template-columns:1fr}}</style>
 </head><body>
 ${HEADER(R, 'jobs', '', 'consult/?from=header')}
 <section class="hero"><div class="wrap">
@@ -1095,12 +1095,12 @@ ${FOOTER_CSS(R)}
 .cl-hero h1{font-size:36px;letter-spacing:-1px;margin:10px 0 10px;line-height:1.3}.cl-hero h1 em{font-style:normal;color:#ffb27f}
 .cl-hero .lead{color:#c9d2e8;font-size:16px;margin:0 0 22px}
 .cl-points{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.cl-points li{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;font-size:14.5px;color:#dfe5f3}
+.cl-points li{background:rgba(255,255,255,.08);border-radius:8px;padding:14px 16px;font-size:14.5px;color:#dfe5f3}
 .cl-points b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
-.cl-form{background:#fff;color:#1b1f29;border-radius:16px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.cl-form{background:#fff;color:#1b1f29;border-radius:8px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .cl-form h2{margin:0 0 4px;font-size:20px}.cl-form .qs{margin:0 0 16px;color:var(--muted);font-size:13.5px}
 .cl-form label{display:block;font-size:13px;font-weight:700;color:#384054;margin:12px 0 6px}
-.cl-form select,.cl-form input,.cl-form textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cl-form select,.cl-form input,.cl-form textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .cl-form textarea{min-height:84px;resize:vertical}
 .cl-form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cl-form .agree{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13.5px;margin-top:14px}
@@ -1110,7 +1110,7 @@ ${FOOTER_CSS(R)}
 .cl-form .qerr{color:#c24e0c;font-size:13.5px;margin:10px 0 0}
 .cl-done{text-align:center;padding:30px 10px}.cl-done b{display:block;font-size:20px;margin-bottom:6px}.cl-done p{color:var(--muted);margin:0 0 16px}
 .cl-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cl-steps li{border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;font-size:14px;color:#384054}
+.cl-steps li{border:1px solid var(--line);border-radius:8px;padding:16px;position:relative;font-size:14px;color:#384054}
 .cl-steps li::before{counter-increment:s;content:"STEP " counter(s);display:block;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:6px}
 .cl-steps b{display:block;color:#1b1f29;font-size:15.5px;margin-bottom:4px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -1136,7 +1136,7 @@ ${HEADER(R, '', '', '#cf')}
     <form id="cf" data-endpoint="${endpoint}" data-track-start="${BIZ.privacyEffective}" novalidate>
       <h2>무료 상담 신청</h2>
       <p class="qs">1분이면 충분해요. 상담은 무료예요.</p>
-      <p id="cf-manager" hidden style="align-items:center;gap:10px;background:#fff7f1;border:1px solid #ffd9c2;border-radius:10px;padding:8px 12px;margin:0 0 4px;font-size:14px"></p>
+      <p id="cf-manager" hidden style="align-items:center;gap:10px;background:#fff7f1;border:1px solid #ffd9c2;border-radius:6px;padding:8px 12px;margin:0 0 4px;font-size:14px"></p>
       <label for="cf-cert">관심 자격</label><select id="cf-cert" name="cert">${certOpts}</select>
       <div class="row">
         <div><label for="cf-edu">최종 학력</label><select id="cf-edu" name="edu"><option>고등학교 졸업</option><option>전문대 졸업</option><option>4년제 졸업</option><option>대학 중퇴</option><option>학점은행제 진행 중</option></select></div>
@@ -1600,7 +1600,7 @@ ${FONT}
 <link rel="stylesheet" href="${R}assets/hub.css">
 ${FOOTER_CSS(R)}
 <link rel="stylesheet" href="${R}assets/elig.css">
-<style>.dp-principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dp-principles div{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.dp-principles b{display:block;font-size:15.5px;margin-bottom:4px;color:var(--navy)}.dp-principles span{font-size:13.5px;color:var(--muted);line-height:1.6}.el-table td:first-child{font-weight:700;color:#1b1f29}.el-sec ul{margin:0;padding-left:20px;font-size:14.5px;color:#384054}.el-sec li{margin:6px 0;line-height:1.7}.el-sec p{font-size:14.5px;color:#384054;line-height:1.75}@media(max-width:960px){.dp-principles{grid-template-columns:1fr 1fr}.el-table{display:block;overflow-x:auto}}@media(max-width:600px){.dp-principles{grid-template-columns:1fr}}</style>
+<style>.dp-principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.dp-principles div{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fff}.dp-principles b{display:block;font-size:15.5px;margin-bottom:4px;color:var(--navy)}.dp-principles span{font-size:13.5px;color:var(--muted);line-height:1.6}.el-table td:first-child{font-weight:700;color:#1b1f29}.el-sec ul{margin:0;padding-left:20px;font-size:14.5px;color:#384054}.el-sec li{margin:6px 0;line-height:1.7}.el-sec p{font-size:14.5px;color:#384054;line-height:1.75}@media(max-width:960px){.dp-principles{grid-template-columns:1fr 1fr}.el-table{display:block;overflow-x:auto}}@media(max-width:600px){.dp-principles{grid-template-columns:1fr}}</style>
 </head><body>
 ${HEADER(R, '', '', 'consult/?from=header')}
 <section class="hero"><div class="wrap">
@@ -1682,7 +1682,7 @@ ${FOOTER_CSS(R)}
 <style>
 .mg-list{display:flex;flex-direction:column;align-items:center;gap:34px;margin:34px 0 16px}
 .bc-item{width:100%;max-width:760px}
-.bc{display:grid;grid-template-columns:270px 1fr;aspect-ratio:9/5;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 4px rgba(20,33,61,.06),0 18px 40px rgba(20,33,61,.12);position:relative}
+.bc{display:grid;grid-template-columns:270px 1fr;aspect-ratio:9/5;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 4px rgba(20,33,61,.06),0 18px 40px rgba(20,33,61,.12);position:relative}
 .bc::before{content:"";position:absolute;left:270px;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--accent),#ff9a5c)}
 .bc::after{content:"";position:absolute;right:-46px;bottom:-46px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(242,107,29,.10);pointer-events:none}
 .bc-photo{background:#e9edf4}
@@ -1716,7 +1716,7 @@ html.bc-export .bc{border-radius:0;box-shadow:none;width:760px;height:422px;aspe
 .bc-cols b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
 .bc-cols a{display:block;color:#c24e0c;text-decoration:underline;padding:2px 0}
 .mg-how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.mg-how div{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.mg-how div{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fff}
 .mg-how b{display:block;font-size:15.5px;margin-bottom:4px}
 .mg-how span{font-size:14px;color:var(--muted);line-height:1.6}
 @media(max-width:700px){.bc{grid-template-columns:1fr;aspect-ratio:auto}.bc::before{left:0;right:0;top:auto;bottom:auto;width:auto;height:6px}.bc-photo img{aspect-ratio:4/3;object-position:center 22%}.bc-photo{position:relative}.bc::before{top:calc((100vw - 40px) * .75)}.bc-main{padding:22px 22px 18px}.bc-name{margin-top:14px}.bc-intro{-webkit-line-clamp:unset}.bc-foot{flex-direction:column;gap:2px;margin-top:14px}.mg-how{grid-template-columns:1fr}.bc-actions .btn{width:100%}}
@@ -1784,7 +1784,7 @@ ${headTags({ title, desc, path: '/privacy/' })}
 ${FONT}
 <link rel="stylesheet" href="${R}assets/hub.css">
 ${FOOTER_CSS(R)}
-<style>.pv-wrap{max-width:860px}.pv-lead{font-size:15.5px;color:#384054}.pv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:14px 0}.pv h2{font-size:18px;margin:0 0 10px}.pv p,.pv li{font-size:14.5px;color:#384054}.pv ul{padding-left:20px;margin:6px 0}.pv table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.pv th,.pv td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.pv th{background:#f3f5f9;width:32%;font-weight:700;color:#384054}.pv a{text-decoration:underline}</style>
+<style>.pv-wrap{max-width:860px}.pv-lead{font-size:15.5px;color:#384054}.pv{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 24px;margin:14px 0}.pv h2{font-size:18px;margin:0 0 10px}.pv p,.pv li{font-size:14.5px;color:#384054}.pv ul{padding-left:20px;margin:6px 0}.pv table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.pv th,.pv td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.pv th{background:#f3f5f9;width:32%;font-weight:700;color:#384054}.pv a{text-decoration:underline}</style>
 </head><body>
 ${HEADER(R, '', '', 'consult/?from=header')}
 <section class="hero"><div class="wrap pv-wrap"><div class="crumb"><a href="${R}">홈</a> › 개인정보처리방침</div><h1>개인정보처리방침</h1><p>시행일 ${esc(BIZ.privacyEffective)}</p></div></section>
@@ -1825,11 +1825,11 @@ let KN_CSS = '', KN_JS = ''; // 채널 초안 페이지(카카오·블로그·�
   <div class="kn-row"><label for="l${p.i}">링크</label><button type="button" class="kn-btn" data-copy="#l${p.i}">복사</button></div>
   <input id="l${p.i}" readonly value="${esc(p.url)}">
 </section>`;
-  const css = KN_CSS = '.kn-wrap{max-width:860px}.kn-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:16px 0}.kn-how h2{font-size:17px;margin:0 0 8px}.kn-how ol{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#384054;line-height:1.8}.kn-how p{margin:6px 0 0;font-size:13.5px;color:#5f6675;line-height:1.7}.kn-how a{color:#c24e0c;text-decoration:underline}'
-    + '.kn-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0}.kn-card h2{font-size:18px;margin:2px 0 12px;line-height:1.5}.kn-meta{font-size:13px;color:#5f6675}.kn-meta a{color:#c24e0c;text-decoration:underline}'
+  const css = KN_CSS = '.kn-wrap{max-width:860px}.kn-how{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin:16px 0}.kn-how h2{font-size:17px;margin:0 0 8px}.kn-how ol{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#384054;line-height:1.8}.kn-how p{margin:6px 0 0;font-size:13.5px;color:#5f6675;line-height:1.7}.kn-how a{color:#c24e0c;text-decoration:underline}'
+    + '.kn-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:14px 0}.kn-card h2{font-size:18px;margin:2px 0 12px;line-height:1.5}.kn-meta{font-size:13px;color:#5f6675}.kn-meta a{color:#c24e0c;text-decoration:underline}'
     + '.kn-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.kn-row label{font-weight:700;font-size:14px}.kn-row small{font-weight:600;color:#5f6675;margin-left:6px}.kn-row small.over{color:#b4372a}'
-    + '.kn-card input,.kn-card textarea{width:100%;border:1px solid #cfd5e0;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;line-height:1.7;color:#1b1f29;background:#f9fafc;resize:vertical}'
-    + '.kn-img{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.kn-img img{width:140px;height:140px;border-radius:12px;border:1px solid var(--line);flex:none}.kn-img b{display:block;font-size:14px}.kn-img span{display:block;font-size:13px;color:#5f6675;margin:2px 0 10px}.kn-img .kn-btn{display:inline-block;text-decoration:none}.kn-btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}.kn-btn.ok{background:#1f7a4d}.kn-empty{background:#fff;border:1px dashed #cfd5e0;border-radius:14px;padding:30px;text-align:center;color:#5f6675}';
+    + '.kn-card input,.kn-card textarea{width:100%;border:1px solid #cfd5e0;border-radius:6px;padding:10px 12px;font:inherit;font-size:14.5px;line-height:1.7;color:#1b1f29;background:#f9fafc;resize:vertical}'
+    + '.kn-img{display:flex;gap:16px;align-items:center;margin:14px 0 4px}.kn-img img{width:140px;height:140px;border-radius:8px;border:1px solid var(--line);flex:none}.kn-img b{display:block;font-size:14px}.kn-img span{display:block;font-size:13px;color:#5f6675;margin:2px 0 10px}.kn-img .kn-btn{display:inline-block;text-decoration:none}.kn-btn{font:inherit;font-size:13.5px;font-weight:700;border:0;border-radius:8px;padding:7px 14px;background:var(--accent);color:#fff;cursor:pointer}.kn-btn.ok{background:#1f7a4d}.kn-empty{background:#fff;border:1px dashed #cfd5e0;border-radius:8px;padding:30px;text-align:center;color:#5f6675}';
   const js = KN_JS = "document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var el=document.querySelector(b.getAttribute('data-copy'));var done=function(){b.textContent='복사됨';b.classList.add('ok');setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)};var fb=function(){el.focus();el.select();try{document.execCommand('copy');done()}catch(_){}};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(el.value).then(done,fb)}else{fb()}});";
   write('kakao-news/index.html', `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1957,7 +1957,7 @@ ${siteFooter(R)}
 </section>`;
   };
   const mine = posts.filter(p => String(p.x.author || '').includes(BR_MENTOR)), others = posts.filter(p => !String(p.x.author || '').includes(BR_MENTOR));
-  const brCss = css + '.kn-q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fcfcfe}.kn-q summary{cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.6}.kn-warn{background:#fff4ec;border:1px solid #f3cdb2;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px;color:#6b3a14;line-height:1.7}.kn-sec{font-size:16px;margin:26px 0 4px}.kn-sec small{font-weight:600;color:#5f6675;margin-left:6px;font-size:13px}';
+  const brCss = css + '.kn-q{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0;background:#fcfcfe}.kn-q summary{cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.6}.kn-warn{background:#fff4ec;border:1px solid #f3cdb2;border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;color:#6b3a14;line-height:1.7}.kn-sec{font-size:16px;margin:26px 0 4px}.kn-sec small{font-weight:600;color:#5f6675;margin-left:6px;font-size:13px}';
   const brTitle = `브런치 초안 | ${NAME}`, brDesc = '박가영 멘토 브런치에 올릴 글의 뼈대입니다.';
   write('brunch-posts/index.html', `<!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">

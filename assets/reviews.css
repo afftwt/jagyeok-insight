@@ -1,6 +1,6 @@
 /* 학습자 후기 (notices.css 위에 추가) */
 .rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rv-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.rv-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .rv-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,33,61,.10);border-color:#ffd2b8}
 .rv-card[hidden]{display:none}
 .rv-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

@@ -1,8 +1,8 @@
 /* 응시자격 페이지 (허브 스타일 위에 추가) */
 .hero .jump{display:flex;gap:10px;flex-wrap:wrap}
-.hero .jump a{background:#fff;color:var(--navy);border-radius:10px;padding:10px 16px;font-weight:700;font-size:14.5px}
+.hero .jump a{background:#fff;color:var(--navy);border-radius:6px;padding:10px 16px;font-weight:700;font-size:14.5px}
 .hero .jump a.primary{background:var(--accent);color:#fff}
-.el-sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin:18px 0}
+.el-sec{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px;margin:18px 0}
 .el-sec h2{font-size:23px;margin:0 0 6px;letter-spacing:-.3px}
 .el-sec > p.sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
 
@@ -10,16 +10,16 @@
 .ec{background:#fff7f1;border:2px solid #ffd9c2}
 .ec form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;align-items:start}
 .ec label{display:block;font-size:13px;font-weight:700;color:#384054;margin-bottom:6px}
-.ec select,.ec input{height:46px;width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #e9c9b3;border-radius:9px;background:#fff}
+.ec select,.ec input{height:46px;width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #e9c9b3;border-radius:6px;background:#fff}
 .ec .full{grid-column:1/-1}
 .ec .seg3{display:flex;gap:8px}
-.ec .seg3 label{flex:1;margin:0;font-weight:600;font-size:14px;border:1px solid #e9c9b3;background:#fff;border-radius:9px;padding:10px;text-align:center;cursor:pointer}
+.ec .seg3 label{flex:1;margin:0;font-weight:600;font-size:14px;border:1px solid #e9c9b3;background:#fff;border-radius:6px;padding:10px;text-align:center;cursor:pointer}
 .ec .seg3 input{display:none}
 .ec .seg3 label:has(input:checked){border-color:var(--accent);color:var(--accent);background:#fff1e8}
 .ec button{grid-column:1/-1;justify-self:start}
 .ec .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
 #ec-out{margin-top:18px}
-.ec-res{background:#fff;border-radius:12px;padding:18px 20px;border-left:5px solid}
+.ec-res{background:#fff;border-radius:8px;padding:18px 20px;border-left:5px solid}
 .ec-res .st{font-size:18px;display:block;margin-bottom:6px}
 .ec-res.ok{border-color:#1f7a4d}.ec-res.ok .st{color:#1f7a4d}
 .ec-res.maybe{border-color:#b26a00}.ec-res.maybe .st{color:#b26a00}
@@ -31,7 +31,7 @@
 
 /* 학력별 카드 */
 .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.edu{border:1px solid var(--line);border-radius:12px;padding:18px}
+.edu{border:1px solid var(--line);border-radius:8px;padding:18px}
 .edu h3{font-size:17px;margin:0 0 10px}
 .edu dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 10px;font-size:14px}
 .edu dt{font-weight:800;color:var(--navy);white-space:nowrap}
@@ -44,7 +44,7 @@
 .el-table th,.el-table td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
 .el-table th{background:#f3f5f9;font-size:13.5px;color:#384054}
 .el-steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.el-steps li{border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 54px;position:relative;font-size:14.5px;color:#384054}
+.el-steps li{border:1px solid var(--line);border-radius:8px;padding:16px 16px 16px 54px;position:relative;font-size:14.5px;color:#384054}
 .el-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
 .el-steps b{display:block;color:var(--ink,#1b1f29);margin-bottom:2px}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
