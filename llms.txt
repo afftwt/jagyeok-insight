@@ -10,7 +10,7 @@
 - [기사·산업기사 응시자격](https://xn--i89an39a22eoa2j285e.kr/eligibility/): 학력별 응시자격 정리와 자가진단
 - [시험 일정](https://xn--i89an39a22eoa2j285e.kr/schedule/)
 - [취업·연봉](https://xn--i89an39a22eoa2j285e.kr/jobs/)
-- [담당 멘토](https://xn--i89an39a22eoa2j285e.kr/managers/): 노희진(8년 차), 박가영(7년 차), 조재희(7년 차), 윤진섭(10년 차)
+- [담당 멘토](https://xn--i89an39a22eoa2j285e.kr/managers/): 윤진섭(10년 차), 노희진(8년 차), 박가영(7년 차), 조재희(7년 차)
 - [칼럼](https://xn--i89an39a22eoa2j285e.kr/columns/): 응시자격·시험 준비·취업 이야기
 - [데이터 정책](https://xn--i89an39a22eoa2j285e.kr/data-policy/): 통계 출처와 기준일
 

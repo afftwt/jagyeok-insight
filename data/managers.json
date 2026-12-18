@@ -2,6 +2,19 @@
   "note": "담당 멘토 소개 페이지(/managers/) 데이터. 칼럼의 작성자 이름에 멘토 이름이 들어가면 칼럼과 멘토가 서로 연결됩니다.",
   "managers": [
     {
+      "id": "yoon-jinseop",
+      "name": "윤진섭",
+      "title": "학점은행제 학습설계 멘토",
+      "years": 10,
+      "areas": [
+        "기사·산업기사 응시자격 상담",
+        "학점은행제 학습설계"
+      ],
+      "intro": "10년 동안 쌓아 온 상담 경험을 바탕으로, 학습자님의 학력과 목표에 맞는 가장 현실적인 응시자격 준비 순서를 함께 정리합니다.",
+      "photo": "/assets/managers/yoon-jinseop.webp",
+      "phone": "010-2639-4222"
+    },
+    {
       "id": "noh-heejin",
       "name": "노희진",
       "title": "학점은행제 학습설계 멘토",
@@ -42,18 +55,6 @@
       "photo": "/assets/managers/cho-jaehee.webp",
       "phone": "010-2881-5902",
       "email": "mdok5149@naver.com"
-    },
-    {
-      "id": "yoon-jinseop",
-      "name": "윤진섭",
-      "title": "학점은행제 학습설계 멘토",
-      "years": 10,
-      "areas": [
-        "기사·산업기사 응시자격 상담",
-        "학점은행제 학습설계"
-      ],
-      "intro": "10년 동안 쌓아 온 상담 경험을 바탕으로, 학습자님의 학력과 목표에 맞는 가장 현실적인 응시자격 준비 순서를 함께 정리합니다.",
-      "photo": "/assets/managers/yoon-jinseop.webp"
     }
   ]
 }
