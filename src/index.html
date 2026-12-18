@@ -102,9 +102,9 @@ section{padding:52px 0}
 .course:hover h3{text-decoration:underline;text-underline-offset:4px}
 
 /* 멘토 */
-.mentors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.mentor{display:flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:8px;padding:16px;gap:16px}
-.mentor img{width:100px;height:125px;object-fit:cover;object-position:top;border-radius:6px;flex:none;background:var(--bg)}
+.mentors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mentor{display:flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px;gap:14px;min-width:0}
+.mentor img{width:88px;height:110px;object-fit:cover;object-position:top;border-radius:6px;flex:none;background:var(--bg)}
 .mentor h3{font-size:20px}
 .mentor .role{font-size:13.5px;color:var(--muted);margin:4px 0 2px}
 .mentor .yrs{font-size:13.5px;color:var(--navy);font-weight:700;margin-bottom:12px}
@@ -140,7 +140,7 @@ section{padding:52px 0}
   .cats{grid-template-columns:repeat(3,1fr)}
   .cat{border-bottom:1px solid var(--line)}
   .courses{grid-template-columns:repeat(2,1fr)}
-  .mentors{grid-template-columns:1fr}
+  .mentors{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:960px){
   .m-search{display:block;padding-top:12px;padding-bottom:12px;position:relative;z-index:25}
@@ -170,6 +170,7 @@ section{padding:52px 0}
 }
 @media(max-width:640px){
   .wrap{padding-left:16px;padding-right:16px}
+  .mentors{grid-template-columns:1fr}
   section{padding:34px 0}
   .heading h2{font-size:22px}
   .slide{min-height:300px}

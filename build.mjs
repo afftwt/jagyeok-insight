@@ -1728,7 +1728,7 @@ ${HEADER(R, 'managers', '', 'consult/?from=header')}
 <section class="hero"><div class="wrap">
   <div class="crumb"><a href="${R}">홈</a> › 담당 멘토</div>
   <h1>담당 멘토 소개</h1>
-  <p>학점은행제 학습설계 경력 7~8년 차 멘토가 응시자격 확인부터 이수 계획, 시험 일정까지 함께 챙겨요.</p>
+  <p>학점은행제 학습설계 경력 7~10년 차 멘토 4명이 응시자격 확인부터 이수 계획, 시험 일정까지 함께 챙겨요.</p>
 </div></section>
 <main class="wrap" style="padding-bottom:50px">
   <div class="mg-list">${MANAGERS.map(cardHtml).join('\n')}</div>
