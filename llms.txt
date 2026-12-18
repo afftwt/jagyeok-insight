@@ -36,6 +36,7 @@
 ## 최근 칼럼
 - [산업안전산업기사 응시자격, 군 경력 서류는 무엇이 필요할까](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-military-career-documents/)
 - [전기기사 필기 합격 기준, 과목별 점수와 평균은 어떻게 계산할까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-engineer-written-score-calculation/)
+- [식물보호기사 응시자격, 4년제 비전공 졸업자는 어떻게 준비할까?](https://xn--i89an39a22eoa2j285e.kr/columns/plant-protection-engineer-non-major-graduate/)
 - [나무의사 시험과목, 1차와 2차에서 각각 무엇을 평가할까?](https://xn--i89an39a22eoa2j285e.kr/columns/tree-doctor-exam-first-second-subjects/)
 - [소방시설관리사 1차에 붙고 2차에서 떨어지면 다음 회에 1차를 다시 봐야 할까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-facility-manager-first-exam-exemption/)
 - [정보처리기사와 정보처리산업기사의 실기 범위는 어떻게 다를까?](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-industrial-practical-comparison/)
@@ -43,7 +44,6 @@
 - [건설안전산업기사 필기에서 평균 점수가 높아도 과락으로 떨어질 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-industrial-engineer-written-passing-score/)
 - [위험물기능사 취득 후 위험물산업기사 응시자격은?](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-materials-industrial-engineer-work-experience/)
 - [산업안전기사 실기 필답형·작업형, 각각 무엇을 평가할까](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-engineer-practical-written-vs-task/)
-- [대학 휴학 중인 사람이 이미 이수한 학점을 학점은행제로 가져올 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/college-leave-credit-transfer/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
