@@ -9,7 +9,7 @@
 
 header.sh{background:#fff;position:sticky;top:-98px;z-index:30;border-bottom:0!important;height:auto;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;line-height:1.5}
 header.sh .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-header.sh .hd-main{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:44px;height:98px}
+header.sh .hd-main{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:44px;height:98px;min-height:0}
 header.sh .logo{display:block}
 header.sh .logo img{width:184px;height:auto;display:block}
 header.sh .search{position:relative;display:flex;border:2px solid #14213d;border-radius:6px;height:48px;max-width:560px;margin:0;background:#fff}
@@ -24,17 +24,20 @@ header.sh .hd-links a{white-space:nowrap;color:inherit;text-decoration:none}
 header.sh .hd-links a:hover{color:#f26b1d}
 
 header.sh .hd-nav{border-top:1px solid #e4e7ee;border-bottom:1px solid #e4e7ee;background:#fff}
-header.sh .hd-nav .wrap{display:flex;align-items:stretch;height:62px;gap:0}
-header.sh nav.gnb{display:flex;align-items:stretch;gap:30px;font-size:16px;font-weight:700;color:#22304a;flex:1;align-self:stretch}
-header.sh nav.gnb>a,header.sh nav.gnb .has-drop>a{display:flex;align-items:center;color:inherit;text-decoration:none}
-header.sh nav.gnb a:hover,header.sh nav.gnb a.on,header.sh nav.gnb .dtrigger.on{color:#f26b1d}
-header.sh .has-mega{display:flex;align-items:stretch;height:auto}
-header.sh .has-mega .mtrigger{display:flex;align-items:center;gap:10px;background:#14213d;color:#fff!important;padding:0 20px;margin-right:4px;text-decoration:none}
-header.sh .has-mega .mtrigger::before{content:"";width:16px;height:12px;background:linear-gradient(#fff,#fff) 0 0/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 5px/100% 2px no-repeat,linear-gradient(#fff,#fff) 0 10px/100% 2px no-repeat}
-header.sh .has-mega .mtrigger .caret{color:#aeb9d3!important}
+header.sh .hd-nav .wrap{display:flex;align-items:stretch;height:62px!important;min-height:0!important;gap:0!important}
+/* 메뉴 탭: 지금 보고 있는 메뉴만 남색 칸으로 칠해요 (자격증 포함 모든 탭 같은 모양). */
+header.sh nav.gnb{display:flex;align-items:stretch;gap:0!important;font-size:16px;font-weight:700;color:#22304a;flex:1;align-self:stretch;height:auto}
+header.sh nav.gnb>a,header.sh nav.gnb .has-drop>a,header.sh .has-mega .mtrigger{display:flex;align-items:center;gap:6px;padding:0 20px;margin:0;color:#22304a;background:transparent;text-decoration:none;transition:background .15s,color .15s}
+header.sh nav.gnb .has-drop,header.sh .has-mega{display:flex;align-items:stretch;height:auto}
+header.sh nav.gnb>a:hover,header.sh nav.gnb .has-drop:hover>a,header.sh .has-mega:hover .mtrigger{color:#14213d;background:#f1f3f8}
+header.sh nav.gnb>a.on,header.sh nav.gnb .dtrigger.on,header.sh .has-mega .mtrigger.on{background:#14213d!important;color:#fff!important}
+header.sh nav.gnb .caret{font-size:11px;color:#9aa1b1;margin-left:0}
+header.sh nav.gnb .on .caret{color:#aeb9d3}
+header.sh .has-mega .mtrigger::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 5px/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 10px/100% 2px no-repeat}
+header.sh nav.gnb .drop{left:0}
 header.sh .mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:0;border-bottom:1px solid #e4e7ee;box-shadow:0 16px 28px rgba(20,33,61,.10);display:none;font-weight:500}
 header.sh .has-mega:hover .mega,header.sh .has-mega:focus-within .mega{display:block}
-header.sh .mega .wrap{display:grid!important;grid-template-columns:repeat(3,1fr) 1.2fr;gap:28px;height:auto!important;padding-top:24px;padding-bottom:28px;align-items:start}
+header.sh .mega .wrap{display:grid!important;grid-template-columns:repeat(3,1fr) 1.2fr;gap:28px!important;height:auto!important;padding-top:24px;padding-bottom:28px;align-items:start}
 header.sh .mcol{display:flex;flex-direction:column;gap:2px}
 header.sh .mcol a{font-size:14.5px;color:#384054;padding:6px 8px;border-radius:6px;text-decoration:none}
 header.sh .mcol a:hover{background:#f6f7fa;color:#14213d}
@@ -53,7 +56,8 @@ header.sh .hd-consult:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1100px){
   header.sh .hd-main{grid-template-columns:170px minmax(0,1fr) auto;gap:24px}
   header.sh .logo img{width:160px}
-  header.sh nav.gnb{gap:20px!important;font-size:15px}
+  header.sh nav.gnb{font-size:15px}
+  header.sh nav.gnb>a,header.sh nav.gnb .has-drop>a,header.sh .has-mega .mtrigger{padding:0 14px}
 }
 @media(max-width:960px){
   .sh-util{display:none}
