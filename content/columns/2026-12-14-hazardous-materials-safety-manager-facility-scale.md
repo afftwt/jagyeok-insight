@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 위험물산업기사 취득부터 선임 준비까지 차근차근 함께할게요!
 certs:
   - hazardous-materials-industrial-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
