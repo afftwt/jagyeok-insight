@@ -10,7 +10,7 @@ author: 조재희 멘토
 mentorNote: 실기까지 차근차근 준비하실 수 있게 함께할게요!
 certs:
   - electrical-construction-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
