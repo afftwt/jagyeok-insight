@@ -11,7 +11,7 @@ author: 조재희 멘토
 mentorNote: 바뀐 시험과목에 맞춰 소방시설관리사 준비 계획을 세워 보세요!
 certs:
   - fire-facility-manager
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
