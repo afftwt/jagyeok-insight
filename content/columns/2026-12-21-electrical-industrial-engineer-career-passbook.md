@@ -9,7 +9,7 @@ mentorNote: 전기공사산업기사 취득부터 경력수첩 발급까지, 차
 certs:
   - electrical-construction-industrial-engineer
 category: []
-draft: true
+draft: false
 ---
 :::answer 결론
 전기공사산업기사를 취득하면 전기공사기술자 경력수첩을 발급받을 수 있습니다. 전기공사산업기사는 전기공사기술자 초급 등급의 국가기술자격 인정 기준에 해당하기 때문입니다. 전기공사업법 시행령 별표 4의2에 따르면 산업기사 자격을 취득한 사람은 초급 전기공사기술자 인정 대상입니다(국가법령정보센터, 2026년 12월 확인).
