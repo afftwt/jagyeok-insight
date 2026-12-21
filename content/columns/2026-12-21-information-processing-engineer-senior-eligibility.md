@@ -11,7 +11,7 @@ author: 조재희 멘토
 mentorNote: 졸업 전에도 응시 조건을 꼼꼼히 확인하고 정보처리기사 준비를 시작해 보세요!
 certs:
   - information-processing-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
