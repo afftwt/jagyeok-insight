@@ -242,7 +242,7 @@ ${footerCols(R)}
 
 // 공식 로고 (assets/brand/, tools/make-brand.mjs 로 생성)
 const LOGO = R => `<img src="${R}assets/brand/logo.webp" alt="${NAME}" width="673" height="189">`;
-function headTags({ title, desc, path, index = true, type = 'website', image = SITE + '/assets/brand/og-default.png' }) {
+function headTags({ title, desc, path, index = true, type = 'website', image = SITE + '/assets/brand/og-default.png?v=2' }) { // v: 이미지를 바꾸면 올려서 카카오·구글이 새 이미지를 가져가게
   const url = SITE + encodeURI(path);
   return [
     '<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/mark-32.png">',

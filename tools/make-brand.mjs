@@ -34,7 +34,16 @@ const square = await sharp(markRaw).extend({
 for (const n of [32, 48, 192]) await sharp(square).resize(n, n).png().toFile(`${OUT}mark-${n}.png`);
 // 홈 화면 아이콘은 투명 배경이 검게 보일 수 있어 흰 배경으로
 await sharp(square).resize(180, 180).flatten({ background: '#ffffff' }).png().toFile(OUT + 'apple-touch-icon.png');
-// 공유 미리보기(카카오톡·카페·SNS) 기본 이미지 1200×630
+// 공유 미리보기(카카오톡·카페·SNS·구글 인용 카드) 기본 이미지 1200×630
+// 정사각형으로 잘리는 곳(구글 AI 개요 카드 등)이 많아, 심볼 위·글자 아래로 쌓아 가운데 630×630 안에 모두 들어가게 둬요.
+const meta = await sharp(full).metadata();
+const word = await sharp(await sharp(full).extract({ left: 230, top: 0, width: meta.width - 230, height: meta.height }).toBuffer()).trim().toBuffer(); // 세로선 오른쪽 글자 부분
+const markImg = await sharp(markRaw).trim().resize({ height: 200 }).toBuffer();
+const wordImg = await sharp(word).resize({ width: 500 }).toBuffer();
+const mH = (await sharp(markImg).metadata()).height, mW = (await sharp(markImg).metadata()).width;
+const wH = (await sharp(wordImg).metadata()).height, wW = (await sharp(wordImg).metadata()).width;
+const gap = 44, top = Math.round((630 - (mH + gap + wH)) / 2);
 await sharp({ create: { width: 1200, height: 630, channels: 4, background: '#ffffff' } })
-  .composite([{ input: await sharp(full).resize({ width: 760 }).toBuffer(), gravity: 'center' }]).png().toFile(OUT + 'og-default.png');
+  .composite([{ input: markImg, left: Math.round((1200 - mW) / 2), top }, { input: wordImg, left: Math.round((1200 - wW) / 2), top: top + mH + gap }])
+  .flatten({ background: '#ffffff' }).png({ compressionLevel: 9 }).toFile(OUT + 'og-default.png');
 console.log('done');
