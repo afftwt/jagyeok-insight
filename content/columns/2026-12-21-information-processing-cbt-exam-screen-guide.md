@@ -11,7 +11,7 @@ author: 조재희 멘토
 mentorNote: CBT 화면과 답안 제출 순서를 미리 익히면 시험장이 훨씬 편안해요. 함께 준비해요!
 certs:
   - information-processing-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
