@@ -11,7 +11,7 @@ author: 조재희 멘토
 mentorNote: 정보처리기사로 전산직 가산점까지, 차근차근 함께 준비해 드릴게요!
 certs:
   - information-processing-engineer
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
