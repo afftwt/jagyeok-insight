@@ -1822,7 +1822,8 @@ let KN_CSS = '', KN_JS = ''; // 채널 초안 페이지(카카오·블로그·�
     const url = `${SITE}/columns/${x.slug}/?utm_source=kakao&utm_medium=channel&utm_campaign=news`;
     const tags = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])].slice(0, 4).map(tagOf).join(' ');
     const head = `[자격 칼럼] ${x.title}`;
-    const bodyText = [answerOf(x), '', `전체 내용 보기: ${url}`, ...(tags ? ['', tags] : [])].join('\n');
+    // 소식 작성 화면은 제목 칸 없이 "내용" 하나라서, 제목 줄을 내용 맨 위에 합쳐 한 번에 복사하게 해요
+    const bodyText = [head, '', answerOf(x), '', `전체 내용 보기: ${url}`, ...(tags ? ['', tags] : [])].join('\n');
     const tagList = [...new Set([...x.category, ...x.certs.map(certBySlug).filter(Boolean).map(c => c.name)])].slice(0, 3);
     const img = makeColumnImages({ slug: x.slug, title: x.title, tags: tagList, mentor: managerOf(x.author) });
     return { i, x, url, head, bodyText, img };
@@ -1831,10 +1832,8 @@ let KN_CSS = '', KN_JS = ''; // 채널 초안 페이지(카카오·블로그·�
   <div class="kn-meta">${p.x.date}${p.x.author ? ` · ${esc(p.x.author)}` : ''} · <a href="${R}columns/${p.x.slug}/" target="_blank" rel="noopener">칼럼 열어 보기</a></div>
   <h2>${esc(p.x.title)}</h2>
   ${p.img ? `<div class="kn-img"><img src="${R}assets/og/${p.x.slug}-card.png?v=${p.img.v}" alt="" width="140" height="140" loading="lazy"><div><b>카드형 소식 이미지</b><span>1080×1080 (1:1)</span><a class="kn-btn" href="${R}assets/og/${p.x.slug}-card.png?v=${p.img.v}" download="${p.x.slug}-card.png">이미지 받기</a></div></div>` : ''}
-  <div class="kn-row"><label for="t${p.i}">소식 제목 <small>블로그형에서 사용</small></label><button type="button" class="kn-btn" data-copy="#t${p.i}">복사</button></div>
-  <input id="t${p.i}" readonly value="${esc(p.head)}">
-  <div class="kn-row"><label for="b${p.i}">본문 <small class="${p.bodyText.length > MAX ? 'over' : ''}">${p.bodyText.length.toLocaleString('ko-KR')} / ${MAX.toLocaleString('ko-KR')}자</small></label><button type="button" class="kn-btn" data-copy="#b${p.i}">복사</button></div>
-  <textarea id="b${p.i}" readonly rows="7">${esc(p.bodyText)}</textarea>
+  <div class="kn-row"><label for="b${p.i}">내용 <small class="${p.bodyText.length > MAX ? 'over' : ''}">${p.bodyText.length.toLocaleString('ko-KR')} / ${MAX.toLocaleString('ko-KR')}자</small></label><button type="button" class="kn-btn" data-copy="#b${p.i}">복사</button></div>
+  <textarea id="b${p.i}" readonly rows="9">${esc(p.bodyText)}</textarea>
   <div class="kn-row"><label for="l${p.i}">링크</label><button type="button" class="kn-btn" data-copy="#l${p.i}">복사</button></div>
   <input id="l${p.i}" readonly value="${esc(p.url)}">
 </section>`;
@@ -1857,8 +1856,7 @@ ${HEADER(R, '', '', 'consult/?from=header')}
 <section class="hero"><div class="wrap kn-wrap"><div class="crumb"><a href="${R}">홈</a> › 카카오톡 채널 소식 초안</div><h1>카카오톡 채널 소식 초안</h1><p>발행한 칼럼마다 소식에 붙여 넣을 글을 만들어 두었어요. 복사 버튼으로 가져가세요.</p></div></section>
 <main class="wrap kn-wrap">
 <div class="kn-how"><h2>올리는 방법 (카드형 소식)</h2>
-<ol><li><a href="https://center-pf.kakao.com/" target="_blank" rel="noopener">카카오톡 채널 관리자센터</a> → 소식 → 새 소식 만들기에서 <b>카드형</b>을 고릅니다.</li><li>아래 카드에서 <b>이미지 받기</b>로 받은 이미지를 첨부합니다. 이 이미지가 소식의 대표 이미지와 목록 썸네일이 됩니다.</li><li><b>본문</b>을 복사해 붙여 넣고, <b>링크</b>를 복사해 링크 칸에 붙여 넣은 뒤 연결 상태를 확인합니다.</li><li>발행 옵션과 공개 설정(예약 발행)을 정하고 등록합니다.</li></ol>
-<p>블로그형으로 올릴 때는 <b>소식 제목</b>과 본문을 붙여 넣고, 첨부에서 <b>링크</b>를 고르세요(블로그형은 첨부를 한 가지만 고를 수 있어 이미지와 링크를 같이 쓸 수 없어요).</p>
+<ol><li><a href="https://center-pf.kakao.com/" target="_blank" rel="noopener">카카오톡 채널 관리자센터</a> → 소식 → 새 소식 만들기에서 <b>카드형</b>을 고릅니다.</li><li>아래 카드에서 <b>이미지 받기</b>로 받은 이미지를 첨부합니다. 이 이미지가 소식의 대표 이미지와 목록 썸네일이 됩니다.</li><li><b>내용</b>을 복사해 내용 칸에 그대로 붙여 넣습니다. 맨 윗줄에 [자격 칼럼] 제목이 들어 있어 따로 제목을 쓸 필요가 없어요.</li><li><b>링크</b>를 복사해 링크 칸에 붙여 넣고 <b>연결 확인</b>을 누릅니다.</li><li>발행 옵션과 공개 설정(예약 발행)을 정하고 등록합니다.</li></ol>
 <p>발행 옵션의 <b>AI 콘텐츠 표시</b>는 팀에서 정한 기준대로 설정하세요. 본문은 최대 ${MAX.toLocaleString('ko-KR')}자, 링크는 1개까지 넣을 수 있어요. 소식 사진은 1:1 비율에 720×720px 이상을 권장해요. 이 페이지는 검색에 노출되지 않고, 칼럼을 발행하면 자동으로 갱신돼요.</p></div>
 ${posts.length ? posts.map(card).join('\n') : '<div class="kn-empty">아직 발행한 칼럼이 없어요.</div>'}
 </main>
