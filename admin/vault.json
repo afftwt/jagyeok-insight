@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iter": 600000,
+  "salt": "Xd/9sfOf8xNP7P9aVOLSFA==",
+  "iv": "VuOjGT3aGqEGVMdB",
+  "ct": "8pGs2ZXEwnXpIkrHCvl5kpj5CMFtv5DTkzEoAtr36pvm1PkiSwVrGpZYn87h8fksmSCjIij98jZVMrgkcLN8P1X0cJRV+TVkBv1JEXRFIqQJISIyxANKp0ACxJYwEGBVTs/aaY/rZDteCDolEA==",
+  "repo": "afftwt/jagyeok-insight",
+  "created": "2026-12-21"
+}
