@@ -1388,6 +1388,52 @@ addEventListener('scroll',on,{passive:true});on();})();
     }],
   };
   fs.writeFileSync('.pages.yml', '# 자격 인사이트 관리자 화면(Pages CMS) 설정 — build.mjs 가 자동 생성합니다. 직접 고치지 마세요.\n' + YAML.stringify(pagesYml));
+
+  // 사이트 안 관리자 화면(/admin, Sveltia CMS) 설정: 위 Pages CMS 설정을 그대로 옮겨요. 두 화면 모두 같은 파일을 고쳐요.
+  // 로그인은 GitHub 토큰(Sign In with Token). 본문 칸 이름이 body 라 프런트매터 아래 본문으로 저장돼요.
+  const toSveltiaField = f => {
+    const o = { name: f.name, label: f.label };
+    if (f.description) o.hint = f.description;
+    o.required = !!f.required;
+    if (f.default !== undefined) o.default = f.default;
+    if (f.type === 'string') o.widget = 'string';
+    else if (f.type === 'text') o.widget = 'text';
+    else if (f.type === 'date') { o.widget = 'datetime'; o.type = 'date'; o.picker_utc = true; }
+    else if (f.type === 'boolean') o.widget = 'boolean';
+    else if (f.type === 'image') o.widget = 'image';
+    else if (f.type === 'code') { o.widget = 'markdown'; o.modes = ['raw']; }   // :::answer 블록이 깨지지 않도록 마크다운 원문 입력만
+    else if (f.type === 'rich-text') o.widget = 'markdown';
+    else if (f.type === 'select') {
+      o.widget = 'select';
+      if (f.options.multiple) o.multiple = true;
+      o.options = f.options.values;
+    }
+    if (f.pattern) o.pattern = [f.pattern.regex, f.pattern.message];
+    return o;
+  };
+  const sveltia = {
+    backend: { name: 'github', repo: 'afftwt/jagyeok-insight', branch: 'main', auth_methods: ['token'] },
+    site_url: SITE,
+    media_folder: '/' + pagesYml.media.input,
+    public_folder: pagesYml.media.output,
+    collections: pagesYml.content.map(c => ({
+      name: c.name, label: c.label, folder: c.path, create: true,
+      extension: 'md', format: 'frontmatter',
+      // 파일 이름은 Pages CMS 와 같은 모양: 날짜-주소.md / 날짜-시분초.md (날짜는 발행일 칸 기준)
+      slug: c.filename.replace('.md', '').replace(/\{(year|month|day|hour|minute|second)\}/g, '{{$1}}').replace('{fields.slug}', '{{fields.slug}}'),
+      summary: '{{title}}  ·  {{date}}' + (c.fields.some(f => f.name === 'time') ? ' {{time}}' : '') + (c.name === 'columns' ? '  ·  {{author}}' : ''),
+      sortable_fields: { fields: ['date', 'title'], default: { field: 'date', direction: 'descending' } },
+      fields: c.fields.map(toSveltiaField),
+    })),
+  };
+  fs.mkdirSync('admin', { recursive: true });
+  fs.writeFileSync('admin/config.yml', '# 자격 인사이트 관리자 화면(/admin, Sveltia CMS) 설정 — build.mjs 가 .pages.yml 과 같은 내용으로 자동 생성합니다. 직접 고치지 마세요.\n' + YAML.stringify(sveltia));
+  fs.writeFileSync('admin/index.html', `<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>관리자 · 자격 인사이트</title>
+<link rel="icon" href="/assets/favicon.svg"></head>
+<body><script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script></body></html>
+`);
 }
 
 // 3-0f2) 공지사항 (목록 + 글) ---------------------------------------------
