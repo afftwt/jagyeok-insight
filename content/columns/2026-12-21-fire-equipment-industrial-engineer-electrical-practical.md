@@ -11,7 +11,7 @@ author: 조재희 멘토
 mentorNote: 실기 과목과 방식부터 차근차근 확인하고 함께 준비해요!
 certs:
   - fire-protection-industrial-engineer-electrical
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
