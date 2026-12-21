@@ -34,6 +34,7 @@
 - [식물보호기사](https://xn--i89an39a22eoa2j285e.kr/certs/plant-protection-engineer/)
 
 ## 최근 칼럼
+- [정보처리기사 4학년 응시 가능할까? 졸업예정자 기준 정리](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-senior-eligibility/)
 - [전기공사기사 실기 시험과목과 방식, 합격기준 정리](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-construction-engineer-practical-exam/)
 - [큐넷 자가진단에서 응시 가능으로 나오면 산업안전기사 서류심사도 끝난 걸까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-engineer-self-diagnosis-document-review/)
 - [위험물안전관리자 선임, 시설 종류와 규모가 중요한 이유](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-materials-safety-manager-facility-scale/)
@@ -43,7 +44,6 @@
 - [식물보호기사 응시자격, 4년제 비전공 졸업자는 어떻게 준비할까?](https://xn--i89an39a22eoa2j285e.kr/columns/plant-protection-engineer-non-major-graduate/)
 - [나무의사 시험과목, 1차와 2차에서 각각 무엇을 평가할까?](https://xn--i89an39a22eoa2j285e.kr/columns/tree-doctor-exam-first-second-subjects/)
 - [소방시설관리사 1차에 붙고 2차에서 떨어지면 다음 회에 1차를 다시 봐야 할까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-facility-manager-first-exam-exemption/)
-- [정보처리기사와 정보처리산업기사의 실기 범위는 어떻게 다를까?](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-industrial-practical-comparison/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
