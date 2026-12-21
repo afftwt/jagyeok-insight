@@ -11,7 +11,7 @@ author: 조재희 멘토
 mentorNote: 비전공이라도 응시 경로가 있어요. 내 학력·경력으로 확인부터 해 보세요!
 certs:
   - fire-protection-engineer-electrical
-draft: true
+draft: false
 category: []
 ---
 :::answer 결론
