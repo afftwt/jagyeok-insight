@@ -34,7 +34,7 @@ category: []
 
 종목 페이지에서 소방설비기사 전기 분야의 시험과목, 합격기준, 연도별 합격률을 확인할 수 있습니다.
 
-:::cta fire-equipment-engineer-electrical
+:::cta fire-protection-engineer-electrical
 :::
 
 ## 응시자격은 어떤 경로로 갖출 수 있나요?
