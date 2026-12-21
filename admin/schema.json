@@ -1,0 +1,655 @@
+{
+ "site": "https://xn--i89an39a22eoa2j285e.kr",
+ "repo": "afftwt/jagyeok-insight",
+ "branch": "main",
+ "media": {
+  "input": "assets/uploads",
+  "output": "/assets/uploads"
+ },
+ "certs": [
+  {
+   "slug": "industrial-safety-engineer",
+   "name": "산업안전기사"
+  },
+  {
+   "slug": "industrial-safety-industrial-engineer",
+   "name": "산업안전산업기사"
+  },
+  {
+   "slug": "construction-safety-engineer",
+   "name": "건설안전기사"
+  },
+  {
+   "slug": "construction-safety-industrial-engineer",
+   "name": "건설안전산업기사"
+  },
+  {
+   "slug": "electrical-engineer",
+   "name": "전기기사"
+  },
+  {
+   "slug": "electrical-industrial-engineer",
+   "name": "전기산업기사"
+  },
+  {
+   "slug": "electrical-construction-engineer",
+   "name": "전기공사기사"
+  },
+  {
+   "slug": "electrical-construction-industrial-engineer",
+   "name": "전기공사산업기사"
+  },
+  {
+   "slug": "fire-protection-engineer-electrical",
+   "name": "소방설비기사(전기)"
+  },
+  {
+   "slug": "fire-protection-engineer-mechanical",
+   "name": "소방설비기사(기계)"
+  },
+  {
+   "slug": "fire-protection-industrial-engineer-electrical",
+   "name": "소방설비산업기사(전기)"
+  },
+  {
+   "slug": "fire-protection-industrial-engineer-mechanical",
+   "name": "소방설비산업기사(기계)"
+  },
+  {
+   "slug": "fire-facility-manager",
+   "name": "소방시설관리사"
+  },
+  {
+   "slug": "information-processing-engineer",
+   "name": "정보처리기사"
+  },
+  {
+   "slug": "hazardous-materials-industrial-engineer",
+   "name": "위험물산업기사"
+  },
+  {
+   "slug": "tree-doctor",
+   "name": "나무의사"
+  },
+  {
+   "slug": "plant-protection-engineer",
+   "name": "식물보호기사"
+  }
+ ],
+ "collections": [
+  {
+   "name": "columns",
+   "label": "자격 칼럼",
+   "type": "collection",
+   "path": "content/columns",
+   "filename": "{year}-{month}-{day}-{fields.slug}.md",
+   "view": {
+    "fields": [
+     "title",
+     "date",
+     "time",
+     "author",
+     "draft"
+    ],
+    "primary": "title",
+    "sort": [
+     "date"
+    ],
+    "default": {
+     "sort": "date",
+     "order": "desc"
+    }
+   },
+   "fields": [
+    {
+     "name": "title",
+     "label": "제목",
+     "type": "string",
+     "required": true,
+     "description": "검색 결과에 나오는 제목이에요. 30~40자 안에서 핵심 검색어를 앞에 두세요."
+    },
+    {
+     "name": "slug",
+     "label": "주소(영문)",
+     "type": "string",
+     "required": true,
+     "pattern": {
+      "regex": "^[a-z0-9-]+$",
+      "message": "영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요"
+     },
+     "description": "예: industrial-safety-eligibility-highschool → 자격인사이트.kr/columns/industrial-safety-eligibility-highschool/"
+    },
+    {
+     "name": "description",
+     "label": "요약(검색 설명)",
+     "type": "text",
+     "required": true,
+     "description": "검색 결과 제목 아래에 나오는 2문장 요약이에요. 80~120자를 권장해요."
+    },
+    {
+     "name": "summary",
+     "label": "3줄 요약",
+     "type": "text",
+     "description": "새 형식(:::answer 직답 블록)으로 쓰는 글은 비워 두세요. 직답 블록과 내용이 겹쳐요. 예전 형식 글에만 써요."
+    },
+    {
+     "name": "date",
+     "label": "발행일",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "time",
+     "label": "발행 시간",
+     "type": "select",
+     "options": {
+      "values": [
+       "00:00",
+       "01:00",
+       "02:00",
+       "03:00",
+       "04:00",
+       "05:00",
+       "06:00",
+       "07:00",
+       "08:00",
+       "09:00",
+       "10:00",
+       "11:00",
+       "12:00",
+       "13:00",
+       "14:00",
+       "15:00",
+       "16:00",
+       "17:00",
+       "18:00",
+       "19:00",
+       "20:00",
+       "21:00",
+       "22:00",
+       "23:00"
+      ]
+     },
+     "description": "예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을 수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요."
+    },
+    {
+     "name": "updated",
+     "label": "수정일",
+     "type": "date",
+     "description": "내용을 크게 고쳤을 때만 넣어 주세요."
+    },
+    {
+     "name": "author",
+     "label": "작성자",
+     "type": "select",
+     "required": true,
+     "default": "자격 인사이트 편집팀",
+     "options": {
+      "values": [
+       "윤진섭 멘토",
+       "노희진 멘토",
+       "박가영 멘토",
+       "조재희 멘토",
+       "자격 인사이트 편집팀"
+      ]
+     },
+     "description": "멘토를 고르면 글 아래에 멘토 명함이 붙고, 멘토 소개 페이지에도 이 글이 연결돼요."
+    },
+    {
+     "name": "mentorNote",
+     "label": "멘토의 한마디",
+     "type": "string",
+     "description": "글 맨 아래 멘토 카드에 나와요. 이 글과 관련된 응원 한두 문장(60자 이내)을 멘토 말투로 적어 주세요. 예: 꼼꼼하게 정보처리기사 응시, 취득까지 함께해 드릴게요! (작성자가 멘토일 때만 보여요. 합격 보장 표현은 쓰지 않아요)"
+    },
+    {
+     "name": "authorBio",
+     "label": "작성자 소개 (편집팀 글용)",
+     "type": "string",
+     "description": "작성자가 편집팀일 때만 쓰여요. 멘토 글은 위의 멘토의 한마디를 써 주세요."
+    },
+    {
+     "name": "certs",
+     "label": "관련 자격",
+     "type": "select",
+     "options": {
+      "multiple": true,
+      "values": [
+       {
+        "value": "industrial-safety-engineer",
+        "label": "산업안전기사"
+       },
+       {
+        "value": "industrial-safety-industrial-engineer",
+        "label": "산업안전산업기사"
+       },
+       {
+        "value": "construction-safety-engineer",
+        "label": "건설안전기사"
+       },
+       {
+        "value": "construction-safety-industrial-engineer",
+        "label": "건설안전산업기사"
+       },
+       {
+        "value": "electrical-engineer",
+        "label": "전기기사"
+       },
+       {
+        "value": "electrical-industrial-engineer",
+        "label": "전기산업기사"
+       },
+       {
+        "value": "electrical-construction-engineer",
+        "label": "전기공사기사"
+       },
+       {
+        "value": "electrical-construction-industrial-engineer",
+        "label": "전기공사산업기사"
+       },
+       {
+        "value": "fire-protection-engineer-electrical",
+        "label": "소방설비기사(전기)"
+       },
+       {
+        "value": "fire-protection-engineer-mechanical",
+        "label": "소방설비기사(기계)"
+       },
+       {
+        "value": "fire-protection-industrial-engineer-electrical",
+        "label": "소방설비산업기사(전기)"
+       },
+       {
+        "value": "fire-protection-industrial-engineer-mechanical",
+        "label": "소방설비산업기사(기계)"
+       },
+       {
+        "value": "fire-facility-manager",
+        "label": "소방시설관리사"
+       },
+       {
+        "value": "information-processing-engineer",
+        "label": "정보처리기사"
+       },
+       {
+        "value": "hazardous-materials-industrial-engineer",
+        "label": "위험물산업기사"
+       },
+       {
+        "value": "tree-doctor",
+        "label": "나무의사"
+       },
+       {
+        "value": "plant-protection-engineer",
+        "label": "식물보호기사"
+       }
+      ]
+     },
+     "description": "고른 자격의 상세 페이지에 이 칼럼이 함께 나와요."
+    },
+    {
+     "name": "category",
+     "label": "카테고리",
+     "type": "select",
+     "options": {
+      "multiple": true,
+      "values": [
+       "학점은행제"
+      ]
+     },
+     "description": "관련 자격이 없거나 학점은행제 제도를 다루는 글이면 \"학점은행제\"를 고르세요. 칼럼 목록의 분류 버튼과 글 위쪽 태그에 나와요."
+    },
+    {
+     "name": "cover",
+     "label": "대표 이미지",
+     "type": "image",
+     "description": "가로형(16:9)을 권장해요. 없으면 제목 카드가 자동으로 만들어져요."
+    },
+    {
+     "name": "draft",
+     "label": "임시저장(사이트에 안 보이게)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "body",
+     "label": "본문 (마크다운)",
+     "type": "code",
+     "options": {
+      "language": "markdown"
+     },
+     "required": true,
+     "description": "칼럼 작성 프롬프트(tools/column-prompt.md)로 만든 마크다운을 그대로 붙여 넣으세요. :::answer 같은 블록이 깨지지 않도록 이 칸은 마크다운 입력입니다."
+    }
+   ]
+  },
+  {
+   "name": "notices",
+   "label": "공지사항",
+   "type": "collection",
+   "path": "content/notices",
+   "filename": "{year}-{month}-{day}-{hour}{minute}{second}.md",
+   "view": {
+    "fields": [
+     "title",
+     "category",
+     "date",
+     "time",
+     "pinned",
+     "draft"
+    ],
+    "primary": "title",
+    "sort": [
+     "date"
+    ],
+    "default": {
+     "sort": "date",
+     "order": "desc"
+    }
+   },
+   "fields": [
+    {
+     "name": "title",
+     "label": "제목",
+     "type": "string",
+     "required": true,
+     "description": "예: 2027년 1학기 학점은행제 개강반 모집 안내"
+    },
+    {
+     "name": "category",
+     "label": "분류",
+     "type": "select",
+     "required": true,
+     "default": "공지",
+     "options": {
+      "values": [
+       "공지",
+       "행정절차",
+       "개강반 안내",
+       "이벤트"
+      ]
+     }
+    },
+    {
+     "name": "date",
+     "label": "게시일",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "time",
+     "label": "발행 시간",
+     "type": "select",
+     "options": {
+      "values": [
+       "00:00",
+       "01:00",
+       "02:00",
+       "03:00",
+       "04:00",
+       "05:00",
+       "06:00",
+       "07:00",
+       "08:00",
+       "09:00",
+       "10:00",
+       "11:00",
+       "12:00",
+       "13:00",
+       "14:00",
+       "15:00",
+       "16:00",
+       "17:00",
+       "18:00",
+       "19:00",
+       "20:00",
+       "21:00",
+       "22:00",
+       "23:00"
+      ]
+     },
+     "description": "예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을 수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요."
+    },
+    {
+     "name": "pinned",
+     "label": "상단 고정",
+     "type": "boolean",
+     "default": false,
+     "description": "켜면 목록 맨 위에 고정돼요. 중요한 공지 1~3개만 고정하는 것을 권장해요."
+    },
+    {
+     "name": "description",
+     "label": "한 줄 요약",
+     "type": "string",
+     "description": "목록과 검색 결과에 나오는 짧은 설명이에요. 비워 두면 본문 앞부분이 쓰여요."
+    },
+    {
+     "name": "slug",
+     "label": "주소(영문, 선택)",
+     "type": "string",
+     "pattern": {
+      "regex": "^[a-z0-9-]*$",
+      "message": "영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요"
+     },
+     "description": "비워 두면 파일 이름(날짜-시간)이 주소가 돼요. 예: 2027-spring-class → 자격인사이트.kr/notices/2027-spring-class/"
+    },
+    {
+     "name": "draft",
+     "label": "임시저장(사이트에 안 보이게)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "body",
+     "label": "본문",
+     "type": "rich-text",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "reviews",
+   "label": "학습자 후기",
+   "type": "collection",
+   "path": "content/reviews",
+   "filename": "{year}-{month}-{day}-{hour}{minute}{second}.md",
+   "view": {
+    "fields": [
+     "title",
+     "name",
+     "cert",
+     "consent",
+     "draft"
+    ],
+    "primary": "title",
+    "sort": [
+     "date"
+    ],
+    "default": {
+     "sort": "date",
+     "order": "desc"
+    }
+   },
+   "fields": [
+    {
+     "name": "consent",
+     "label": "게시 동의 받음",
+     "type": "boolean",
+     "default": false,
+     "description": "실제 학습자에게 후기 게시 동의를 받았을 때만 켜 주세요. 꺼져 있으면 사이트에 나오지 않아요. 지어낸 후기나 대가를 주고 받은 후기를 그 사실을 알리지 않고 올리면 표시광고법 위반이 될 수 있어요."
+    },
+    {
+     "name": "title",
+     "label": "한 줄 후기(제목)",
+     "type": "string",
+     "required": true,
+     "description": "예: 고졸 생산직 5년 차, 1년 만에 산업안전기사 응시자격을 갖췄어요"
+    },
+    {
+     "name": "name",
+     "label": "표시 이름",
+     "type": "string",
+     "required": true,
+     "default": "김○○ 님",
+     "description": "실명 대신 성과 ○ 표시로 적어 주세요. 예: 김○○ 님"
+    },
+    {
+     "name": "cert",
+     "label": "목표 자격",
+     "type": "select",
+     "options": {
+      "values": [
+       {
+        "value": "industrial-safety-engineer",
+        "label": "산업안전기사"
+       },
+       {
+        "value": "industrial-safety-industrial-engineer",
+        "label": "산업안전산업기사"
+       },
+       {
+        "value": "construction-safety-engineer",
+        "label": "건설안전기사"
+       },
+       {
+        "value": "construction-safety-industrial-engineer",
+        "label": "건설안전산업기사"
+       },
+       {
+        "value": "electrical-engineer",
+        "label": "전기기사"
+       },
+       {
+        "value": "electrical-industrial-engineer",
+        "label": "전기산업기사"
+       },
+       {
+        "value": "electrical-construction-engineer",
+        "label": "전기공사기사"
+       },
+       {
+        "value": "electrical-construction-industrial-engineer",
+        "label": "전기공사산업기사"
+       },
+       {
+        "value": "fire-protection-engineer-electrical",
+        "label": "소방설비기사(전기)"
+       },
+       {
+        "value": "fire-protection-engineer-mechanical",
+        "label": "소방설비기사(기계)"
+       },
+       {
+        "value": "fire-protection-industrial-engineer-electrical",
+        "label": "소방설비산업기사(전기)"
+       },
+       {
+        "value": "fire-protection-industrial-engineer-mechanical",
+        "label": "소방설비산업기사(기계)"
+       },
+       {
+        "value": "fire-facility-manager",
+        "label": "소방시설관리사"
+       },
+       {
+        "value": "information-processing-engineer",
+        "label": "정보처리기사"
+       },
+       {
+        "value": "hazardous-materials-industrial-engineer",
+        "label": "위험물산업기사"
+       },
+       {
+        "value": "tree-doctor",
+        "label": "나무의사"
+       },
+       {
+        "value": "plant-protection-engineer",
+        "label": "식물보호기사"
+       }
+      ]
+     }
+    },
+    {
+     "name": "start",
+     "label": "시작 상황",
+     "type": "string",
+     "description": "예: 고졸 · 제조업 생산직 5년"
+    },
+    {
+     "name": "period",
+     "label": "준비 기간",
+     "type": "string",
+     "description": "예: 1년 2개월"
+    },
+    {
+     "name": "result",
+     "label": "결과",
+     "type": "string",
+     "description": "예: 응시자격 취득, 필기 합격, 최종 합격"
+    },
+    {
+     "name": "date",
+     "label": "게시일",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "time",
+     "label": "발행 시간",
+     "type": "select",
+     "options": {
+      "values": [
+       "00:00",
+       "01:00",
+       "02:00",
+       "03:00",
+       "04:00",
+       "05:00",
+       "06:00",
+       "07:00",
+       "08:00",
+       "09:00",
+       "10:00",
+       "11:00",
+       "12:00",
+       "13:00",
+       "14:00",
+       "15:00",
+       "16:00",
+       "17:00",
+       "18:00",
+       "19:00",
+       "20:00",
+       "21:00",
+       "22:00",
+       "23:00"
+      ]
+     },
+     "description": "예약 발행: 발행일과 이 시간(한국 시간)이 되면 사이트에 자동으로 올라가요(보통 정시 후 5~15분, 붐비면 더 늦을 수 있어요). 임시저장은 꺼 두세요. 비워 두면 발행일 0시예요."
+    },
+    {
+     "name": "slug",
+     "label": "주소(영문, 선택)",
+     "type": "string",
+     "pattern": {
+      "regex": "^[a-z0-9-]*$",
+      "message": "영문 소문자, 숫자, 하이픈(-)만 쓸 수 있어요"
+     },
+     "description": "비워 두면 파일 이름(날짜-시간)이 주소가 돼요."
+    },
+    {
+     "name": "draft",
+     "label": "임시저장(사이트에 안 보이게)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "body",
+     "label": "후기 본문",
+     "type": "rich-text",
+     "required": true
+    }
+   ]
+  }
+ ]
+}

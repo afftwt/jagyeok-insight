@@ -1,5 +1,48 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>관리자 · 자격 인사이트</title>
-<link rel="icon" href="/assets/favicon.svg"></head>
-<body><script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script></body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>관리자 · 자격 인사이트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<!-- 관리자 화면: 칸 구성은 schema.json(빌드가 Pages CMS 설정에서 만듦), 로그인은 vault.json(비밀번호로 잠근 GitHub 토큰) -->
+<div id="login" class="login" hidden>
+  <form class="login-card" id="login-form" autocomplete="off">
+    <img src="/assets/brand/logo.webp" alt="자격 인사이트" class="login-logo">
+    <h1>관리자 로그인</h1>
+    <p class="muted">칼럼·공지사항·후기를 쓰고 고치는 화면이에요.</p>
+    <label class="fl">비밀번호<input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+    <button class="btn primary wide" id="login-btn">로그인</button>
+    <p class="err" id="login-err" role="alert"></p>
+    <p class="muted small">이 탭을 닫으면 자동으로 로그아웃돼요.</p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <a class="brand" href="#/columns"><span class="brand-logo"><img src="/assets/brand/logo.webp" alt="자격 인사이트"></span><small>관리자</small></a>
+    <nav id="side-nav"></nav>
+    <div class="side-sec">바로가기</div>
+    <a class="side-link" id="site-link" href="/" target="_blank" rel="noopener"><span class="ico">↗</span>사이트 보기</a>
+    <a class="side-link" href="https://github.com/afftwt/jagyeok-insight/blob/main/tools/column-prompt.md" target="_blank" rel="noopener"><span class="ico">✎</span>칼럼 작성 가이드</a>
+    <a class="side-link" href="https://github.com/afftwt/jagyeok-insight/actions" target="_blank" rel="noopener"><span class="ico">⟳</span>사이트 반영 상황</a>
+    <button class="side-link" id="logout" type="button"><span class="ico">⏻</span>로그아웃</button>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="메뉴">☰</button>
+      <h1 id="top-title">게시판 관리</h1>
+      <span class="top-note" id="top-note"></span>
+    </header>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
