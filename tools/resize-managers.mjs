@@ -20,5 +20,7 @@ for (const m of managers) {
   const side = Math.round(Math.min(width, height) * 0.62);
   await sharp(src).extract({ left: Math.round((width - side) / 2), top: Math.round(height * 0.08), width: side, height: side })
     .resize(160, 160, { kernel: 'lanczos3' }).sharpen({ sigma: 0.5 }).webp({ quality: 90 }).toFile(`assets/managers/${m.id}-160.webp`);
+  // 칼럼 카드 이미지(tools/column-images.mjs)는 PNG만 읽어요. 없으면 카드에 사진·이름이 빠집니다.
+  await sharp(`assets/managers/${m.id}-160.webp`).png().toFile(`assets/managers/${m.id}-160.png`);
   console.log(m.id, 'ok');
 }
