@@ -4,7 +4,7 @@ slug: electrical-industrial-engineer-electrical-safety-manager
 description: 전기산업기사 취득 후 전기안전관리자로 선임되려면 설비용량과 실무경력을 어떻게 확인해야 할까요? 전기안전관리법 시행규칙
   별표 8의 선임 기준, 1,500kW·2,000kW 용량별 경력 요건, 수전설비 용량 확인 방법과 경력증명 절차를 정리합니다.
 date: 2026-12-23
-author: 자격 인사이트 편집팀
+author: 윤진섭 멘토
 mentorNote: 전기산업기사 취득 후 전기안전관리자 선임까지, 경력과 설비 기준을 꼼꼼히 확인해 드릴게요!
 certs:
   - electrical-industrial-engineer
