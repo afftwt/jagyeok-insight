@@ -35,6 +35,7 @@
 
 ## 최근 칼럼
 - [정보처리기사 필기 CBT, 진행 순서와 시험 화면·답안 제출 방법](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-cbt-exam-screen-guide/)
+- [전기산업기사 전기안전관리자 선임 기준과 설비용량·실무경력 확인하기](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-industrial-engineer-electrical-safety-manager/)
 - [위험물기능사와 위험물산업기사 필기과목, 무엇부터 준비할까?](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-materials-written-subjects-technician-vs-industrial/)
 - [소방시설관리사 시험과목 2027 변경, 1차 4과목·2차 2과목](https://xn--i89an39a22eoa2j285e.kr/columns/fire-facility-manager-exam-subjects-2027/)
 - [건설안전기사 취득 후 공사금액에 따라 건설현장 안전관리자 선임 기준은 어떻게 달라질까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-engineer-appointment-criteria/)
@@ -43,7 +44,6 @@
 - [학점은행제 전문학사에서 학사 학위연계, 기존 학점은 몇 학점 인정될까?](https://xn--i89an39a22eoa2j285e.kr/columns/credit-bank-associate-to-bachelor-credit-recognition/)
 - [전기공사산업기사를 취득하면 전기공사기술자 경력수첩을 발급받을 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-industrial-engineer-career-passbook/)
 - [소방설비산업기사 기계 분야 필기에는 어떤 과목이 나오고 합격 기준은 무엇일까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-protection-industrial-engineer-mechanical-written-exam/)
-- [정보처리기사 4학년 응시 가능할까? 졸업예정자 기준 정리](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-senior-eligibility/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
