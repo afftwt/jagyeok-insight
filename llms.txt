@@ -34,6 +34,7 @@
 - [식물보호기사](https://xn--i89an39a22eoa2j285e.kr/certs/plant-protection-engineer/)
 
 ## 최근 칼럼
+- [정보처리기사 가산점, 국가직 9급 전산직은 몇 %일까?](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-9th-grade-it-bonus-points/)
 - [4년제 비전공자 소방설비기사 전기 응시자격, 어떻게 확인할까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-equipment-engineer-electrical-eligibility-check/)
 - [독학사 1단계 합격하면 학점은행제에서 몇 학점 인정될까?](https://xn--i89an39a22eoa2j285e.kr/columns/dokhaksa-stage1-credit-bank-credits/)
 - [산업안전산업기사 실기, 필답형 55점·작업형 45점은 어떻게 치를까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-industrial-engineer-practical-score/)
@@ -43,7 +44,6 @@
 - [전기산업기사 전기안전관리자 선임 기준과 설비용량·실무경력 확인하기](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-industrial-engineer-electrical-safety-manager/)
 - [위험물기능사와 위험물산업기사 필기과목, 무엇부터 준비할까?](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-materials-written-subjects-technician-vs-industrial/)
 - [소방시설관리사 시험과목 2027 변경, 1차 4과목·2차 2과목](https://xn--i89an39a22eoa2j285e.kr/columns/fire-facility-manager-exam-subjects-2027/)
-- [건설안전기사 취득 후 공사금액에 따라 건설현장 안전관리자 선임 기준은 어떻게 달라질까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-engineer-appointment-criteria/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
