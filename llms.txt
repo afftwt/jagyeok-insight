@@ -36,6 +36,7 @@
 ## 최근 칼럼
 - [산업안전기사 학점은행제 학점인정, 몇 학점일까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-engineer-credit-bank-credits/)
 - [고졸 무경력자가 전기공사기사 시험에 응시하려면 학점은행제 학점을 어떻게 갖춰야 할까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-construction-engineer-credit-bank/)
+- [위험물산업기사 실무경력, 여러 회사 경력을 합산해 증명할 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-materials-industrial-engineer-multiple-employers-experience/)
 - [정보처리기사 가산점, 국가직 9급 전산직은 몇 %일까?](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-9th-grade-it-bonus-points/)
 - [고졸 취업준비생은 건설안전기사와 건설안전산업기사 중 어떤 응시 경로를 선택할까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-engineer-vs-industrial-engineer/)
 - [전기기사 응시자격, 4년제 비전공 졸업자의 학점은행제 타전공 준비법](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-engineer-non-major-graduate-other-major/)
@@ -43,7 +44,6 @@
 - [독학사 1단계 합격하면 학점은행제에서 몇 학점 인정될까?](https://xn--i89an39a22eoa2j285e.kr/columns/dokhaksa-stage1-credit-bank-credits/)
 - [산업안전산업기사 실기, 필답형 55점·작업형 45점은 어떻게 치를까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-industrial-engineer-practical-score/)
 - [나무의사 자격증을 취득하면 혼자 나무병원을 개업할 수 있을까? 등록 기준은 무엇일까?](https://xn--i89an39a22eoa2j285e.kr/columns/tree-doctor-clinic-registration-requirements/)
-- [정보처리기사 필기 CBT, 진행 순서와 시험 화면·답안 제출 방법](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-cbt-exam-screen-guide/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
