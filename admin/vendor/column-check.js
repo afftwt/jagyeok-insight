@@ -55,6 +55,8 @@ export function checkColumn(raw, certSlugs, YAML) {
       if (o[1] === 'cta') for (const sl of o[2].split(',').map(t => t.trim()).filter(Boolean)) if (!certSlugs.has(sl)) add(`${n}행: :::cta 의 종목 "${sl}" 가 data/certs.json 에 없습니다`);
       if (o[1] === 'faq') { faqQ = 0; faqA = 0; }
     } else if (closeLine) {
+      // 여는 줄 바로 다음에 닫으면 build.mjs 가 블록으로 못 읽어 ":::" 가 화면에 그대로 보입니다
+      if (open && !lines.slice(open.line, i).some(l => l.trim())) add(`${open.line}행: "${open.type}" 블록 안이 비어 있습니다. 여는 줄과 닫는 ":::" 사이에 내용을 한 줄 이상 넣으세요 (비우면 화면에 ":::" 가 보입니다)`);
       if (!open) add(`${n}행: 닫는 ":::" 가 있는데 열린 블록이 없습니다`);
       else { if (open.type === 'faq' && (faqQ !== faqA || faqQ < 2)) add(`${open.line}행 faq: 질문(Q.) ${faqQ}개, 답(A.) ${faqA}개입니다. 질문마다 답이 있어야 하고 2개 이상 필요합니다`); open = null; }
     } else if (open && open.type === 'faq') {
