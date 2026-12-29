@@ -35,6 +35,7 @@
 
 ## 최근 칼럼
 - [4년제 관련학과 대학에서 2학년까지 수료하면 건설안전산업기사에 응시할 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-industrial-engineer-2year-completion/)
+- [전기공사기사 공무원 가산점, 9급 공업직 전기는 몇 %일까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-construction-engineer-civil-service-bonus/)
 - [식물보호기사·식물보호산업기사 응시자격과 시험과목 차이](https://xn--i89an39a22eoa2j285e.kr/columns/plant-protection-engineer-industrial-engineer-difference/)
 - [전기기능사 취득 후 전기산업기사 응시하려면 실무경력 1년 필요할까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-craftsman-to-industrial-engineer-career/)
 - [소방설비기사 기계 자격증은 소방시설공사업 기술인력 등록에 어떻게 활용될까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-protection-engineer-mechanical-technical-personnel/)
@@ -43,7 +44,6 @@
 - [소방설비산업기사 전기 실기 과목과 시험 방식, 필답형 2시간 30분](https://xn--i89an39a22eoa2j285e.kr/columns/fire-equipment-industrial-engineer-electrical-practical/)
 - [정보처리기사 자격증을 학점은행제에서 전공학점으로 인정받으려면 어떤 전공과 기준을 확인해야 할까?](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-major-credits/)
 - [식물보호기사로 농약 판매관리인이 될 수 있을까? 법령 요건](https://xn--i89an39a22eoa2j285e.kr/columns/plant-protection-engineer-pesticide-sales-manager/)
-- [산업안전기사 학점은행제 학점인정, 몇 학점일까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-engineer-credit-bank-credits/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
