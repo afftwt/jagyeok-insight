@@ -10,7 +10,7 @@ certs:
   - industrial-safety-industrial-engineer
 category:
   - 학점은행제
-draft: true
+draft: false
 ---
 :::answer 결론
 4년제 비전공 졸업자는 학점은행제 학점 취득, 관련 전공의 타전공 학위취득, 동일 및 유사 직무분야의 실무경력 등을 통해 산업안전산업기사 응시자격을 준비할 수 있습니다. 기존 대학의 전공과 보유 자격증, 실무경력을 먼저 확인한 뒤 자신에게 적합한 학습 과정과 시험 일정을 설계하는 것이 좋습니다.
