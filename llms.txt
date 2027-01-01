@@ -34,6 +34,9 @@
 - [식물보호기사](https://xn--i89an39a22eoa2j285e.kr/certs/plant-protection-engineer/)
 
 ## 최근 칼럼
+- [학점은행제 온라인 과목 학점인정, 출석률 80%와 60점 기준](https://xn--i89an39a22eoa2j285e.kr/columns/credit-bank-online-course-attendance-score/)
+- [산업안전산업기사 취득 후 산업안전기사 응시자격, 실무경력 1년](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-industrial-to-engineer-one-year-experience/)
+- [식물보호기사 응시자격에서 학과 이름이 관련학과 목록에 없으면 관련학과 지정을 어떻게 신청할까?](https://xn--i89an39a22eoa2j285e.kr/columns/plant-protection-engineer-major-designation/)
 - [건설안전기사 자격증으로 학점은행제 학위를 준비할 때 인정학점과 전공은 어떻게 확인할까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-engineer-credit-recognition/)
 - [소방설비기사·산업기사 기계분야 실기 출제범위와 시험시간 차이](https://xn--i89an39a22eoa2j285e.kr/columns/fire-protection-mechanical-practical-exam-difference/)
 - [위험물산업기사 실기 계산기, 가져가도 될까? 준비물과 주의사항](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-material-industrial-practical-calculator-items/)
@@ -41,9 +44,6 @@
 - [전적대 중복과목 학점은행제에서 다시 들으면 모두 인정될까?](https://xn--i89an39a22eoa2j285e.kr/columns/duplicate-college-courses-credit-bank-recognition/)
 - [전기기사와 전기산업기사 필기 차이, 과목과 출제범위는?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-engineer-vs-industrial-written-subjects/)
 - [소방시설관리사 점검인력 역할, 자체점검에서 무엇을 맡을까?](https://xn--i89an39a22eoa2j285e.kr/columns/fire-facility-manager-inspection-staff-role/)
-- [4년제 비전공 졸업자는 산업안전산업기사 응시자격을 어떤 방법으로 갖출 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/industrial-safety-industrial-engineer-non-major-graduate/)
-- [4년제 관련학과 대학에서 2학년까지 수료하면 건설안전산업기사에 응시할 수 있을까?](https://xn--i89an39a22eoa2j285e.kr/columns/construction-safety-industrial-engineer-2year-completion/)
-- [전기공사기사 공무원 가산점, 9급 공업직 전기는 몇 %일까?](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-construction-engineer-civil-service-bonus/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
