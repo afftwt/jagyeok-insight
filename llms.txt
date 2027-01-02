@@ -34,6 +34,7 @@
 - [식물보호기사](https://xn--i89an39a22eoa2j285e.kr/certs/plant-protection-engineer/)
 
 ## 최근 칼럼
+- [전기산업기사 필기 과락 기준, 과목별 40점과 평균 60점 계산법](https://xn--i89an39a22eoa2j285e.kr/columns/electrical-industrial-engineer-written-subject-cutoff/)
 - [고졸 IT 취업준비생은 프로그래밍기능사(구 정보처리기능사)와 정보처리기사 중 어떤 자격부터 준비할까?](https://xn--i89an39a22eoa2j285e.kr/columns/programming-craftsman-vs-information-processing-engineer/)
 - [나무의사 보수교육, 3년간 20시간과 미이수 과태료](https://xn--i89an39a22eoa2j285e.kr/columns/tree-doctor-continuing-education-3-years-20-hours/)
 - [학점은행제 온라인 과목 학점인정, 출석률 80%와 60점 기준](https://xn--i89an39a22eoa2j285e.kr/columns/credit-bank-online-course-attendance-score/)
@@ -43,7 +44,6 @@
 - [소방설비기사·산업기사 기계분야 실기 출제범위와 시험시간 차이](https://xn--i89an39a22eoa2j285e.kr/columns/fire-protection-mechanical-practical-exam-difference/)
 - [위험물산업기사 실기 계산기, 가져가도 될까? 준비물과 주의사항](https://xn--i89an39a22eoa2j285e.kr/columns/hazardous-material-industrial-practical-calculator-items/)
 - [정보처리기사 2년제 전문대 졸업자 응시자격, 부족 학점은?](https://xn--i89an39a22eoa2j285e.kr/columns/information-processing-engineer-junior-college-credits/)
-- [전적대 중복과목 학점은행제에서 다시 들으면 모두 인정될까?](https://xn--i89an39a22eoa2j285e.kr/columns/duplicate-college-courses-credit-bank-recognition/)
 
 ## 참고
 - 합격률 등 통계는 한국산업인력공단 국가기술자격 통계(공공데이터포털) 기준이며 기준일은 2026-12-02입니다.
